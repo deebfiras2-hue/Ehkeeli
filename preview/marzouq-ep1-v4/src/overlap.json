@@ -1,5 +1,5 @@
 {
- "frames": 1306,
+ "frames": 1315,
  "rules": {
   "zones": {
    "top": [
@@ -26,14 +26,14 @@
  "max_visible_seen": 2,
  "frames_with_element": {
   "hook": 24,
-  "caption": 971,
+  "caption": 980,
   "plate": 806,
   "tag1": 44,
   "tag2": 33,
   "tag3": 47,
   "tag4": 75,
   "calc": 62,
-  "rule": 135,
+  "rule": 144,
   "yutba": 35,
   "end-title": 80,
   "end-follow": 80

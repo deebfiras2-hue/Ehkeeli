@@ -1,10 +1,10 @@
 # «قهوة مرزوق» · الحلقة 1 (v4): PREVIEW, not for posting
 
-**Reel:** 43.5 s · 1080x1920 · 30 fps · H.264 + AAC · −14.3 LUFS integrated, −1.1 dBFS peak. Voice 0.00–42.77 s, then 0.75 s of end card.
+**Reel:** 43.8 s · 1080x1920 · 30 fps · H.264 + AAC · −14.2 LUFS integrated, −1.1 dBFS peak. Voice 0.00–43.06 s, then 0.75 s of end card.
 **Voices:** config/voice.json unchanged (eleven_v4, stability .5, sim .75, style 0, speed 1.05). Fadi = Marzouq. Ghaida = narrator + حسّوبة Hassouba. أم مرزوق has no spoken line in this script (she appears in the flashback and as the shadow). One TTS call per line, with timestamps. **No speed or pitch change.** Silences: every pause over 0.14 s inside a line is cut to 0.12 s (sample cuts); lines are butted 0.10–0.26 s apart; the (beat) before line 10 is **0.45 s** of silence + a fly buzzing.
 
 ## What changed vs v3 (owner: "funnier, more educational, friendly, no words over each other")
-- 70 s → **43.5 s**. No chalkboard: the lesson is THE MONEY JAR on the counter. Revenue fills it, four cost "characters" grab money out, and the counter on the jar runs 300 → 150 → 50 → 0 → −30.
+- 70 s → **43.8 s**. No chalkboard: the lesson is THE MONEY JAR on the counter. Revenue fills it, four cost "characters" grab money out, and the counter on the jar runs 300 → 150 → 50 → 0 → −30.
 - Comic beats: the freeze-frame record scratch mid-jump · hugging the jar with hearts · cradling and kissing the jar like a baby while Hassouba stares deadpan · the landlord's hand with keys · a coffee-bean sack with greedy eyes hopping in · a grumpy storm cloud whose lightning hand zaps the jar (Marzouq's hair stands up) · broken tea glasses that glue themselves back together, wearing a plaster, to charge him 30$ · sad trombone, crack, cobweb, a fly out of the empty jar · the deadpan calculator · a forehead slap while «أبو شكري» laughs silently through the glass door with a shawarma · hiding from the mother's shadow.
 - Rig upgrades (assets/series/marzouq-human/rig.js): IK arms with cartoon stretch, eyes that pop, bigger mouths, a 3/4 body turn, a hand drawn over the head (slap, whisper), Hassouba's half-lidded deadpan, a **new mother** (natural proportions, head the same scale as Hassouba's, warm smile, bun with a grey streak, cardigan, gold bangles), and Abu Shukri. Props in props.js. Cast sheet: assets/series/marzouq-human/cast-v4.png.
 - Text system: every text element is tagged and checked on every frame (see the overlap check below).
@@ -25,16 +25,22 @@
 | beat | 28.25–28.70 | — | (silence) | A fly buzzes out of the empty jar. Hassouba gives a slow blink. No music. |
 | 10 | 28.70–30.76 | حسّوبة | ولا شي. خسرت تلاتين دولار. | Fast push into a close-up of Hassouba, deadpan. She raises a big calculator: «0» on «ولا شي», then «-30$» in red on «خسرت». |
 | 11 | 30.86–31.73 | مرزوق | يا إمي. | Whip to Marzouq: he slaps his forehead (impact lines, squash, camera shake), sweat drops. Behind the glass door, «أبو شكري» rises up laughing silently with a shawarma (sight gag). |
-| 12 | 31.99–36.47 | الراوية | قاعدة مرزوق. الإِيراد مش رِبْح. الرِبْح هو اللي بيضل بالجيبة. | The scene dims. The screenshot card stamps in (middle zone, only the caption besides it): «قاعدة مرزوق» / «**الإيراد** مش ربح» (highlighter + red underline), then «الربح = اللي بيضل بالجيبة» on its word. Warm music. |
-| 13 | 36.69–40.50 | الراوية | وبكرا، أم مرزوق جاية تسأل عن ذَهَبها. الحلقة الجاية. | Night falls: blue tint, string lights. Heels sound and the mother's big shadow with her handbag moves across the wall. Marzouq's eyes pop, he ducks behind the counter (gulp), then peeks out sweating. «يُتبع…» stamps in (top zone) on «الحلقة الجاية» with a tense sting. |
-| 14 | 40.70–42.77 | الراوية | تابعنا. احكيلي بزنس. | Iris to the Marker-yellow end card: logo + «قهوة مرزوق · الحلقة 1», «تابعنا 🔔» (the bell wiggles) + «احكيلي بزنس», Marzouq bouncing and waving. |
+| 12 | 31.99–36.76 | الراوية | قاعدة مرزوق. الإِيراد مش رِبْح. الرِبْح هو اللي بيضل بالجيبة. | The scene dims. The screenshot card stamps in (middle zone, only the caption besides it): «قاعدة مرزوق» / «**الإيراد** مش ربح» (highlighter + red underline), then «الربح = اللي بيضل بالجيبة» on its word. Warm music. |
+| 13 | 36.98–40.79 | الراوية | وبكرا، أم مرزوق جاية تسأل عن ذَهَبها. الحلقة الجاية. | Night falls: blue tint, string lights. Heels sound and the mother's big shadow with her handbag moves across the wall. Marzouq's eyes pop, he ducks behind the counter (gulp), then peeks out sweating. «يُتبع…» stamps in (top zone) on «الحلقة الجاية» with a tense sting. |
+| 14 | 40.99–43.06 | الراوية | تابعنا. احكيلي بزنس. | Iris to the Marker-yellow end card: logo + «قهوة مرزوق · الحلقة 1», «تابعنا 🔔» (the bell wiggles) + «احكيلي بزنس», Marzouq bouncing and waving. |
 
 Maths on screen: 300 − 150 − 100 − 50 − 30 = **−30** (150 + 100 + 50 + 30 = 330, and 300 − 330 = −30). The counter only shows in-between numbers while it rolls (about 0.45 s per grab).
 
 ## Final words
-- **No word changed.** I only added tashkeel: «قاعِدِة» in line 12 and «أُمّ مَرْزوق» in line 13.
+- **No word changed.** I only added tashkeel or spelling hints: «أُمّ مَرْزوق» in line 13 and **«قَاااعدة»** in line 12.
 - Line 13: the first takes were heard as «أم رزق». With the tashkeel, Scribe heard «أم مرزوق».
-- Line 12: Scribe kept hearing «قعدة» for قاعدة (6 takes across two tashkeel variants). I kept the one take Scribe heard as «قاعدة». Scribe writes its «الإيراد» as «الإراد», which is a short ي (iraad). **A native ear should confirm this take.** In the final-mix STT the same audio comes back as «قاعده … الإيراد», which is correct.
+- **Line 12 (owner check after the first v4 cut):** the owner heard «قعدة» instead of «قاعدة». The model was swallowing the long ā. I tested 16 new takes across 4 spellings:
+  - «قَاعِدَة» came back as «كاعدة» 4 of 4 times.
+  - «قاعِدِةْ» came back as «قعدة/أعدئ» 3 of 4 times.
+  - Adding «هاي» before it worked, but it adds a word.
+  - **«قَاااعدة» (stretched alif)** was heard as «قاعدة» in 4 of 4 takes and on every repeat.
+  
+  I kept the take with the standard voice settings. The first word is now about 0.56 s long (the old take was 0.44 s) and the extra length sits in the «قا» vowel. The voice speed was not changed. The caption still shows «قاعدة», because the stretched spelling is for the voice only.
 
 ## Speech-to-text per line (ElevenLabs Scribe v2, kept take; normalised word match)
 Spelling-only equivalences: digits = number words, «على ال» = عال, «الكهرباء» = الكهربا, «business» = بزنس, «احكي لي» = احكيلي, «بكرة» = بكرا.
@@ -51,15 +57,17 @@ Spelling-only equivalences: digits = number words, «على ال» = عال, «�
 | 09 | 1.0 | يعني ربحت قديش؟ |
 | 10 | 1.0 | ولا شي خسرت 30 دولار |
 | 11 | 1.0 | يا أمي |
-| 12 | 0.9 | قاعدة مرزوق الإراد مش ربح. الربح هو اللي بيضل بالجيبة |
+| 12 | 0.9* | قاعدة مرزوق: الإيراد مش ربح، الربح هو اللي بيضل بالجيبة |
 | 13 | 1.0 | وبكرة أم مرزوق جاية تسأل عن ذهبها. الحلقة الجاية |
 | 14 | 1.0 | تابعنا. احكي لي business |
 
-**Final mix STT** (src/final-audio-stt.txt) matches the script word for word, with the same spelling variants. Music and sfx mask no word.
-> مرزوق باع ذهب أمه وفتح قهوة. أول يوم 300 دولار بس طلع خسران. يا أمي صرنا أغنياء. استنى يا مرزوق هدول إيراد مش ربح. شو الفرق؟ المصاري مصاري. الإيراد revenue هو كل اللي دخل على الصندوق. بس شوف الإيجار مية وخمسين. البن مية. الكهرباء خمسين. وكاسات الشاي اللي كسرتها تلاتين. يعني ربحت قديش؟ ولا شي. خسرت 30 دولار. يا أمي. قاعده مرزوق الإيراد مش ربح. الربح هو اللي بضل بالجيبة. وبكرا أم مرزوق جاية تسأل عن ذهبها. الحلقة الجاي. تابعنا. احكي لي business.
+\* 0.9 only because the script text is spelled «قَاااعدة» (a hint for the voice). Every word is right.
+
+**Final mix STT** (src/final-audio-stt.txt, two runs) matches the script word for word, with the same spelling variants. Line 12 is heard as **«قاعدة مرزوق الإيراد مش ربح»** both times. Music and sfx mask no word.
+> مرزوق باع ذهب أمه وفتح قهوة. أول يوم 300 دولار. بس طلع خسران. يا أمي صرنا أغنياء. استنى يا مرزوق. هدول إيراد مش ربح. شو الفرق؟ المصاري مصاري. الإيراد revenue هو كل اللي دخل على الصندوق. بس شوف الإيجار 150. البن 100. الكهرباء 50. وكاسات الشاي اللي كسرتها 30. يعني ربحت قديش؟ ولا شي. خسرت 30 دولار. يا أمي. قاعدة مرزوق الإيراد مش ربح. الربح هو اللي بضل بالجيبة. وبكرة أم مرزوق جاية تسأل عن ذهبها. الحلقة الجاية. تابعنا. احكي لي business.
 
 ## AUTOMATED OVERLAP CHECK: **PASS** (src/overlap.json)
-- tools/series/v4/render.js reads `getBoundingClientRect()` of every visible text element (class `tx`) on **all 1306 frames**. It fails the render (exit code 2) when any of these happens: two elements intersect; more than 2 are visible; one leaves the frame or the safe area (x 40–1040, y 100–1720); or one leaves its zone (top 120–420, middle 420–1330, captions 1330–1500).
+- tools/series/v4/render.js reads `getBoundingClientRect()` of every visible text element (class `tx`) on **all 1315 frames**. It fails the render (exit code 2) when any of these happens: two elements intersect; more than 2 are visible; one leaves the frame or the safe area (x 40–1040, y 100–1720); or one leaves its zone (top 120–420, middle 420–1330, captions 1330–1500).
 - Result: **0 violations, max 2 text elements visible at once.** The check failed 3 times during the build, and I fixed each by changing the layout and re-rendering:
   - a caption was lingering under the first tag (3 elements);
   - the tags poked above the middle zone during the zoom-punches;
@@ -93,7 +101,7 @@ Spelling-only equivalences: digits = number words, «على ال» = عال, «�
   - **Would I send it:** yes, to a friend who just opened a shop. It is stronger than v3 on story, length and readability.
 
 ## Honest weak points
-1. **Line 12 «قاعدة»:** Ghaida's v4 reading tends to sound like «قعدة» to Scribe. I kept the best take, but it needs a native listen. If it sounds off, the fix is one regenerate with a different seed. Changing the word (e.g. «درس مرزوق») would break the series' named-rule format.
+1. **Line 12 «قاعدة»** is fixed after the owner's check («قعدة» → «قاعدة»). The new «قا» is a little longer than the rest of Ghaida's delivery. It sounds deliberate, not wrong, but a native listen is still the final check.
 2. **Small, quick gags:** the landlord's hand and the bean sack enter from the frame edge and are on screen only about 1.3 s each. They read, but they are small on a phone (the sack sits at the left edge). The broken-glass assembly is a busy cloud of shards for about 1 s before it becomes the glass.
 3. **The mother's shadow at night** is a big dark silhouette on the house wall at the left. It reads as "someone with a handbag is coming", but it is soft and partly at the frame edge.
 4. **Jar plate after the punchline:** the text on the plate is hidden from line 10 on (so no text slides out of frame during the camera moves). The paper label is blank in the close-ups, at night and on the rule card.

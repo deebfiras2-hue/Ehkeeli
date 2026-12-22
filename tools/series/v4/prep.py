@@ -7,7 +7,7 @@ import json,sys,subprocess,re
 import numpy as np
 lines=json.load(open(sys.argv[1]));vd=sys.argv[2];out=sys.argv[3];SR=48000
 GAP={"l02":0.14,"l04":0.16,"l10":0.45,"l12":0.26,"l13":0.22,"l14":0.2}  # l10: the (beat) before the punchline
-CAP={"تلاتمية":"300","مية":"100","خمسين":"50","تلاتين":"30"}
+CAP={"قاااعدة":"قاعدة","تلاتمية":"300","مية":"100","خمسين":"50","تلاتين":"30"}
 def fix150(W):
     out=[]
     for w in W:

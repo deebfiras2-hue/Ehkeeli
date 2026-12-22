@@ -1,5 +1,5 @@
 {
- "END": 43.52,
+ "END": 43.81,
  "CUES": [
   {
    "t": 0,
@@ -252,47 +252,47 @@
    "db": -9
   },
   {
-   "t": 33.78,
+   "t": 34.03,
    "f": "assets/sfx/snap.mp3",
    "db": -16
   },
   {
-   "t": 34.49,
+   "t": 34.85,
    "f": "assets/sfx/pop.mp3",
    "db": -16
   },
   {
-   "t": 36.47,
+   "t": 36.76,
    "f": "assets/sfx/whoosh-deep.mp3",
    "db": -16
   },
   {
-   "t": 37.12,
+   "t": 37.41,
    "f": "assets/series/marzouq/sfx/heels.mp3",
    "db": -12
   },
   {
-   "t": 37.52,
+   "t": 37.81,
    "f": "assets/series/marzouq/sfx/gulp.mp3",
    "db": -14
   },
   {
-   "t": 38.27,
+   "t": 38.56,
    "f": "assets/sfx/whoosh-fast.mp3",
    "db": -16
   },
   {
-   "t": 39.57,
+   "t": 39.86,
    "f": "assets/series/marzouq/sfx/stamp.mp3",
    "db": -11
   },
   {
-   "t": 40.62,
+   "t": 40.91,
    "f": "assets/sfx/whoosh.mp3",
    "db": -15
   },
   {
-   "t": 41.12,
+   "t": 41.41,
    "f": "assets/sfx/pop.mp3",
    "db": -15
   }
@@ -315,8 +315,8 @@
   "WHIP11": 30.78,
   "SLAP": 31.18,
   "RULE": 31.959999999999997,
-  "NIGHT": 36.47,
-  "ENDC": 40.620000000000005,
+  "NIGHT": 36.76,
+  "ENDC": 40.910000000000004,
   "GR": [
    [
     18.84,
@@ -354,21 +354,21 @@
    ],
    [
     32.11,
-    36.57,
+    36.86,
     "assets/music/uplifting-1.mp3",
     4,
     0.3
    ],
    [
-    36.47,
-    40.67,
+    36.76,
+    40.96,
     "assets/music/tense-1.mp3",
     0,
     0.2
    ],
    [
-    40.620000000000005,
-    43.52,
+    40.910000000000004,
+    43.81,
     "assets/music/upbeat-1.mp3",
     8,
     0.4
@@ -376,7 +376,7 @@
   ],
   "stings": [
    [
-    39.550000000000004,
+    39.84,
     "assets/series/marzouq/sfx/sting-tense.mp3",
     -11
    ]
