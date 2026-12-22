@@ -1,0 +1,57 @@
+{
+ "frames": 1344,
+ "rules": {
+  "zones": {
+   "top": [
+    120,
+    420
+   ],
+   "mid": [
+    420,
+    1330
+   ],
+   "bot": [
+    1330,
+    1500
+   ],
+   "board": [
+    150,
+    960
+   ]
+  },
+  "safe": [
+   40,
+   100,
+   1040,
+   1720
+  ],
+  "max_visible": 2
+ },
+ "max_visible_seen": 2,
+ "frames_with_element": {
+  "hook": 140,
+  "caption": 1110,
+  "b-title": 243,
+  "b-en": 240,
+  "b-amount": 204,
+  "b-row0": 189,
+  "b-amt0": 184,
+  "b-row1": 146,
+  "b-amt1": 141,
+  "b-row2": 124,
+  "b-amt2": 123,
+  "b-row3": 105,
+  "b-amt3": 65,
+  "b-total": 51,
+  "b-total-en": 45,
+  "b-total-q": 10,
+  "b-total-amt": 31,
+  "r-head": 125,
+  "r-a": 124,
+  "r-b": 90,
+  "r-sub": 68,
+  "follow": 161
+ },
+ "violations": 0,
+ "list": []
+}
