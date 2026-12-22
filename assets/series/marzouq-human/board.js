@@ -27,7 +27,7 @@
     s += pop(T('b-total-en', 4560, 952, q.en, 54, mk, { dir: 'ltr' }), 4560, 930, t, q.tLine + .35);
     if (t < q.tAmt) s += pop(T('b-total-q', LEFT + 60, 956, '؟', 88, mk), LEFT + 60, 925, t, q.tLine + .5);
     else {
-      const k = 1 + 1.1 * (1 - E.out((t - q.tAmt) / .2)), c = E.out((t - q.tAmt - .22) / .4);
+      const k = 1 + .3 * (1 - E.out((t - q.tAmt) / .2)), c = E.out((t - q.tAmt - .22) / .4);
       s += `<g transform="translate(${LEFT + 84} 925) scale(${k.toFixed(3)}) translate(${-(LEFT + 84)} -925)">${T('b-total-amt', LEFT, 956, q.amt, 92, q.bad ? '#FF5A5A' : green, { a: 'start', dir: 'ltr' })}</g>`;
       if (c > 0) s += `<ellipse cx="${LEFT + 88}" cy="926" rx="128" ry="56" fill="none" stroke="#FF5A5A" stroke-width="7" stroke-dasharray="620" stroke-dashoffset="${(620 * (1 - c)).toFixed(0)}" transform="rotate(-3 ${LEFT + 88} 926)"/>`;
     }

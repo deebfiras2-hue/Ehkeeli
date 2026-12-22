@@ -8,9 +8,9 @@ These characters come back in later episodes. Always draw them from the shared f
 | حسّوبة | smart best friend, deadpan, always has her calculator | Ghaida | `RIG.hassouba(p)` (`calc`, `chalk`: 'L' or 'R') |
 | أم مرزوق | his mother, sold her gold for the café | Ghaida, softer | `RIG.mother(p)` (`bag: 1`) |
 | أبو شكري | shawarma neighbour, laughs at everything | silent for now | `RIG.abuShukri(p)` (`laugh`, `shawarma`) |
-| أبو الإيجار | the landlord, appears whenever rent is due | silent for now | `RIG.landlord(p)` (`grin`, `keys`) |
-| شوال البنّ | greedy coffee sack = cost of coffee | silent | `PROPS.sack(...)` |
-| غيمة الكهربا | grumpy storm cloud = electricity bill | silent | `PROPS.bolt(...)` |
+| أبو الإيجار | the landlord, appears whenever rent is due | Khaled, smug | `RIG.landlord(p)` (`grin`, `keys`) |
+| شوال البنّ | greedy coffee sack = cost of coffee | Shami, sarcastic | `PROPS.sack(...)` |
+| غيمة الكهربا | grumpy storm cloud = electricity bill; switches the lights off | Khaled, angry | `PROPS.bolt(...)` |
 | كاسة الشاي | broken tea glass = breakage / surprise costs | silent | `PROPS.teaGlass(...)` |
 | الزباين | customers | silent | `RIG.person(i, p)` |
 

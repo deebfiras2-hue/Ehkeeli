@@ -11,6 +11,8 @@
                  },
     "output_format":  "mp3_44100_128",
     "voices":  {
+        "khaled": {"voice_id": "drMurExmkWVIH5nW8snR", "name": "Khaled Alnajjar (male, Palestinian; series only)", "model_id": "eleven_v4", "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.05}},
+        "shami": {"voice_id": "b9Jtx0JAQKCarYaJv6rQ", "name": "Shami (male, Levantine; series only)", "model_id": "eleven_v4", "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.05}},
                    "ghaida":  {
                                   "voice_id":  "Wim44P0dU9HtjyzNnFsv",
                                   "name":  "Ghaida (female, Syrian)",
@@ -52,6 +54,9 @@
                    ],
     "format":  "Normal reels: a natural two-friends conversation between Ghaida and Fadi. One voices what the viewer is thinking or reacts (e.g. Fadi: استنّي، كيف يعني؟), the other explains; alternate who opens the hook day by day. Generate each speaker\u0027s lines separately with timestamps and cut them tight together.",
     "series_roles":  {
+        "landlord": "khaled",
+        "cloud": "khaled (angry)",
+        "sack": "shami",
                          "marzouq":  "fadi",
                          "hassouba":  "ghaida",
                          "narrator":  "ghaida",

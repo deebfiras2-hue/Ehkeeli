@@ -55,4 +55,5 @@ The owner rejected two pilots. v2 problems to fix: poses popped from one to the 
 - NOTHING COVERS ANYTHING: the board owns the top, people and cost characters stand below it, captions sit low in the middle. No text over text, faces or the shop sign (render.js checks all three on every frame).
 - The hook stays on screen for at least 2 seconds.
 - THE CHARACTERS ARE RECURRING: draw every one from the shared files; see assets/series/marzouq-human/CAST.md. Never restyle them per episode.
-- END CARD (owner): always say and show «إذا بدّك تعرف أكتر عن البزنس ومصطلحاته، تابعنا!» with the username @ehkeeli.business under the follow button.
+- ENDING (owner): always say «إذا بدّك تعرف أكتر عن البزنس ومصطلحاته، تابعنا!» and show «تابعنا» with @ehkeeli.business. Since v6 Marzouq says it inside the story (no separate still end card).
+- SINCE v6: open on the disaster (a chase), not on a calm shot; cost characters talk (voices in CAST.md, chosen by the owner); cut to close-ups on whoever talks or reacts; no shot stays still for long.
