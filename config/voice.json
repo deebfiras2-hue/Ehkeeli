@@ -1,16 +1,60 @@
 {
-  "voice_id": "Wim44P0dU9HtjyzNnFsv",
-  "name": "Ghaida (Syrian female, young, warm) - MAIN voice",
-  "model_id": "eleven_v4",
-  "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": true, "speed": 1.05 },
-  "cohost": {
-    "voice_id": "oJQlz7pz2yWd7MRmDUXm",
-    "name": "Fadi - Lebanese Conversational (young male)",
-    "model_id": "eleven_v4",
-    "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": true, "speed": 1.05 }
-  },
-  "series_roles": { "marzouq": "cohost (Fadi)", "lulu": "main (Ghaida)", "narrator": "main (Ghaida)", "mother": "main (Ghaida), softer, slower line" },
-  "output_format": "mp3_44100_128",
-  "why": "Owner chose by ear on 22 Dec 2026 from 6 samples (preview/voice-test): Ghaida on eleven_v4 and Fadi on eleven_v4. Never speed up or pitch-shift after recording. Use diacritics on tricky words (ذَهَب، إِيراد، رِبْح، فِنْجان، صَنْدوق ...).",
-  "previous": { "model_id": "eleven_multilingual_v2", "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": true, "speed": 1.15 } }
+    "voice_id":  "Wim44P0dU9HtjyzNnFsv",
+    "name":  "Ghaida - Friendly, Charming and Caring (Syrian female, young, conversational)",
+    "model_id":  "eleven_v4",
+    "settings":  {
+                     "stability":  0.5,
+                     "similarity_boost":  0.75,
+                     "style":  0.0,
+                     "use_speaker_boost":  true,
+                     "speed":  1.05
+                 },
+    "output_format":  "mp3_44100_128",
+    "voices":  {
+                   "ghaida":  {
+                                  "voice_id":  "Wim44P0dU9HtjyzNnFsv",
+                                  "name":  "Ghaida (female, Syrian)",
+                                  "model_id":  "eleven_v4",
+                                  "settings":  {
+                                                   "stability":  0.5,
+                                                   "similarity_boost":  0.75,
+                                                   "style":  0.0,
+                                                   "use_speaker_boost":  true,
+                                                   "speed":  1.05
+                                               }
+                              },
+                   "fadi":  {
+                                "voice_id":  "oJQlz7pz2yWd7MRmDUXm",
+                                "name":  "Fadi - Lebanese Conversational (male, young)",
+                                "model_id":  "eleven_v4",
+                                "settings":  {
+                                                 "stability":  0.5,
+                                                 "similarity_boost":  0.75,
+                                                 "style":  0.0,
+                                                 "use_speaker_boost":  true,
+                                                 "speed":  1.05
+                                             }
+                            }
+               },
+    "why":  "Owner choice 22 Dec 2026 after preview/voice-test: Ghaida v4 and Fadi v4 both used for the page (default Ghaida; Fadi via tts.py --voice fadi). Replaces the earlier multilingual_v2 setup (kept in git history: stability .45, sim .8, style .3, speed 1.15). Scribe round trip kept ذهب/فنجان/إيراد/ربح correct.",
+    "script_rules":  [
+                         "Write for the ear: short sentences (max ~8 words), one idea each, end every sentence with . ! or ؟ so the voice drops/lifts correctly.",
+                         "Use ، for a breath. Avoid … (it creates 0.5-1 s dead pauses; the v2 pilot ran 60 s because of it): at most ONE … per reel, only right before the big reveal. No ؛ no ( ) no dashes, no quotation marks, no emojis, no hashtags in the voice text.",
+                         "Add tashkeel only on risky words (ذَهَب، إِمّه، فِنْجان، صَنْدوق، إِيراد، رِبْح) and on any word the speech-to-text check gets wrong, then regenerate only that line. Write dialect as spoken: عالصندوق، تلاتمية، شو، هاد.",
+                         "English terms stay in Latin letters (Revenue, Profit) with a comma/pause before them.",
+                         "Numbers as words in the voice text (تلاتمية دولار), Western digits only on screen.",
+                         "Never speed up, slow down or pitch-shift after recording; no atempo. After assembling, trim any silence longer than 0.3 s between lines instead."
+                     ],
+    "hook_rules":  [
+                       "First sentence (0-3 s) must lock the viewer: a shocking number, a direct question about their money, or a \u0027you\u0027ve been wrong\u0027 line. No greeting, no intro, no logo before the hook.",
+                       "Open a loop in sentence 1 and pay it off in the LAST sentence; last line flows back to the first frame so the reel loops.",
+                       "Rotate hook formulas daily (see data/lessons.md); target 20-35 s total, ~600 characters of voice text."
+                   ],
+    "format":  "Normal reels: a natural two-friends conversation between Ghaida and Fadi. One voices what the viewer is thinking or reacts (e.g. Fadi: استنّي، كيف يعني؟), the other explains; alternate who opens the hook day by day. Generate each speaker\u0027s lines separately with timestamps and cut them tight together.",
+    "series_roles":  {
+                         "marzouq":  "fadi",
+                         "lulu":  "ghaida",
+                         "narrator":  "ghaida",
+                         "mother":  "ghaida (softer, calmer line)"
+                     }
 }
