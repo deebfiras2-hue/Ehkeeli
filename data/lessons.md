@@ -61,4 +61,7 @@ READ data/vision.md FIRST: it is the owner's vision for the page and every decis
 - Sunday quiz: feature the «تعليق الأسبوع» from data/ideas.md (username + comment) on the last content slide (before the follow slide).
 
 ## LESSONS FROM THE NUMBERS (written by the QC job and the nightly owner review; newest first, each with date + evidence)
+- 2026-12-22 (owner review): Reel avg watch time was 2.9 s of 48.2 s (6%) with reach 87; the carousel showed 0 reach/views 6 h after posting (insights may lag). Rules: welcome/intro reels max 20 s, the hook line must promise something concrete (a question or a number), not a greeting; keep every reel under 30 s until avg watch time passes 8 s.
+- 2026-12-22 (owner review): the reel cover (1080x1920 yellow, title at y 1000-1230) survives the 3:4 grid crop and is readable; frame 0 is bright with the hook visible. Keep that layout. Account follower count reads 0 via API (new page): track reach and views, not followers, until the API reports a count.
+- 2026-12-22 (owner review): the website has no page yet for today's term (الإيراد مقابل الربح); docs/ only has index and tools. The desk must add the term page before the next day's post. Only the first comment (by the page itself) exists on both posts; seed one question per post, but never count it as engagement.
 - 2026-12-22: QC found the welcome reel faded in from black over its first 4 frames and fixed it. Rule: render frame 0 fully bright with the hook already on screen; never animate in from black or from transparency.
