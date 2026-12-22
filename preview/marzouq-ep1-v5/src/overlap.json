@@ -1,5 +1,5 @@
 {
- "frames": 1313,
+ "frames": 1369,
  "rules": {
   "zones": {
    "top": [
@@ -52,8 +52,8 @@
   "r-b": 84,
   "r-sub": 61,
   "yutba": 35,
-  "end-title": 80,
-  "end-follow": 80
+  "end-title": 136,
+  "end-follow": 136
  },
  "violations": 0,
  "list": []

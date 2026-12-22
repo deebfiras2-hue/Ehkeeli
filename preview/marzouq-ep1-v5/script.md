@@ -1,6 +1,6 @@
 # «قهوة مرزوق» · الحلقة 1 (v5): PREVIEW, not for posting
 
-43.8 s, 1080x1920, 30 fps, -14.3 LUFS. Same script and voices as v4; only line 12 was re-recorded so «قاعدة» is clearer.
+45.6 s, 1080x1920, 30 fps, -14.3 LUFS. Same script and voices as v4; line 12 was re-recorded so «قاعدة» is clearer, and the closing line is new: «إذا بدّك تعرف أكتر عن البزنس ومصطلحاته، تابعنا!» The end card shows @ehkeeli.business.
 
 ## Changed from v4 (owner feedback)
 - The jar is gone. The lesson is on the café chalkboard: الإيراد stays 300$, costs are listed under it, الربح = -30$.
@@ -9,7 +9,7 @@
 - The hook stays 2.5 s (was 0.8 s). Menu words and prices fit on the menu. Abu Shukri has feet and is no longer hidden behind the door.
 
 ## Checks
-- Overlap check: 0 problems on 1313 frames (src/overlap.json).
+- Overlap check: 0 problems on 1369 frames (src/overlap.json).
 - Speech-to-text of the final mix matches the script (src/final-audio-stt.txt); the tool only spells some dialect words differently.
 - No frozen stretch over 1 s. The four one-frame jumps are the intended scene cuts.
 

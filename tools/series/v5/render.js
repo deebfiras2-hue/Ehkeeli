@@ -32,8 +32,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1B1A2E
 .money{position:absolute;left:50%;top:180px;background:#1B1A2E;color:#FFD23F;border:8px solid #FAFAF7;border-radius:44px;padding:0 50px 16px;font:800 130px/1.15 'Baloo Bhaijaan 2';direction:ltr;white-space:nowrap}
 .tbc{position:absolute;left:50%;top:175px;background:#FFD23F;border:10px solid #1B1A2E;border-radius:36px;padding:0 60px 20px;font:800 120px/1.2 'Baloo Bhaijaan 2';color:#1B1A2E;box-shadow:12px 14px 0 #1B1A2E;white-space:nowrap}
 .endc{position:absolute;inset:0;background:#FFD23F;text-align:center;color:#1B1A2E}
-.endc .eA{position:absolute;left:60px;right:60px;top:470px}.endc .e1{font:800 92px/1.2 'Baloo Bhaijaan 2';margin-top:10px;white-space:nowrap}
-.endc .eB{position:absolute;left:50%;transform:translateX(-50%);top:820px;white-space:nowrap}.endc .e2{display:inline-block;font:800 88px/1.25 'Baloo Bhaijaan 2';background:#1B1A2E;color:#FFD23F;border-radius:60px;padding:0 60px 14px}.endc .e3{font:800 60px/1.3 'Baloo Bhaijaan 2';margin-top:12px}
+.endc .eA{position:absolute;left:60px;right:60px;top:428px}.endc .eq{font:800 68px/1.25 'Baloo Bhaijaan 2';margin-top:10px}.endc .e1{font:800 92px/1.2 'Baloo Bhaijaan 2';margin-top:10px;white-space:nowrap}
+.endc .eB{position:absolute;left:50%;transform:translateX(-50%);top:935px;white-space:nowrap}.endc .e2{display:inline-block;font:800 88px/1.25 'Baloo Bhaijaan 2';background:#1B1A2E;color:#FFD23F;border-radius:60px;padding:0 60px 14px}.endc .e3{font:800 80px/1.3 'Baloo Bhaijaan 2';margin-top:10px}
 </style></head><body><div id="stage"><svg id="svgroot" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"><g id="cam"><g id="ext"></g><g id="dyn"></g></g></svg><div id="tint"></div><div id="vig"></div><div id="flash"></div><div id="ov"></div></div>
 <script>window.LOGO="file://${root}/assets/logo/icon-ink.png";window.TL=${JSON.stringify(TL)};</script>${lib.map(l => `<script>${l}</script>`).join('')}</body></html>`;
 const hp = outD + '/page.html'; fs.writeFileSync(hp, html);

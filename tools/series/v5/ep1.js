@@ -5,7 +5,7 @@
 const R = RIG, Wd = WORLD, P = PROPS, B = BOARD, TL = window.TL, kf = R.kf, E = R.ease, clamp = R.clamp, lerp = R.lerp;
 const LN = id => TL.lines.find(l => l.id === id), WO = (id, k) => TL.words.find(w => w.line === id && w.k === k);
 const ws = (id, k) => WO(id, k).s, we = (id, k) => WO(id, k).e;
-const END = +(LN('l14').e + 0.75).toFixed(2); window.END = END;
+const END = +(LN('l14').e + 1.0).toFixed(2); window.END = END;
 const rnd = i => { const x = Math.sin(i * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
 const mk = '#FFD23F', ink = '#1B1A2E', red = '#D63A3F', green = '#137A52';
 const X = (n, o) => Object.assign({ sk: 0, lid: 0, pop: 0, sw: 0 }, R.EX[n], o || {});
@@ -285,11 +285,11 @@ function setT(tt) {
   // end card (iris)
   if (T >= ENDC) {
     const u = E.io((T - ENDC) / .45), r = lerp(0, 1400, u);
-    const ap = { x: 540, y: 1690, k: .8, jump: Math.abs(Math.sin((T - ENDC) * 5)) * 26, sq: -Math.abs(Math.sin((T - ENDC) * 5)) * .03, breath: T * 2.3, blink: blink(.2), face: X('happy'), look: [0, 0], talk: 0, tilt: Math.sin(T * 3) * 3 };
+    const ap = { x: 540, y: 1730, k: .7, jump: Math.abs(Math.sin((T - ENDC) * 5)) * 26, sq: -Math.abs(Math.sin((T - ENDC) * 5)) * .03, breath: T * 2.3, blink: blink(.2), face: X('happy'), look: [0, 0], talk: 0, tilt: Math.sin(T * 3) * 3 };
     const wv = T > ENDC + .5 ? Math.sin((T - ENDC - .5) * 7) * 30 : 0; arms(ap, [120, 575], kf(T, [[ENDC, [342, 575]], [ENDC + .5, [420, 160], 'back']]).map((v, i) => v + (i === 0 ? wv : 0)));
     const ins = u > .55;
     ov += `<div class="endc" style="clip-path:circle(${r.toFixed(0)}px at 540px 960px)"><svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">${R.marzouq(ap)}</svg>
-      ${ins ? `<div class="eA tx" data-n="end-title" data-z="mid"><img src="${window.LOGO}" width="150"><div class="e1">قهوة مرزوق · الحلقة 1</div></div><div class="eB tx" data-n="end-follow" data-z="mid"><div class="e2" style="transform:scale(${(1 + Math.sin((T - ENDC) * 6) * .04).toFixed(3)})">تابعنا <span style="display:inline-block;transform:rotate(${(Math.sin((T - ENDC) * 14) * 18).toFixed(1)}deg)">🔔</span></div><div class="e3">احكيلي بزنس</div></div>` : ''}</div>`;
+      ${ins ? `<div class="eA tx" data-n="end-title" data-z="mid"><img src="${window.LOGO}" width="150"><div class="e1">قهوة مرزوق · الحلقة 1</div><div class="eq">بدّك تعرف أكتر عن البزنس<br>ومصطلحاته؟</div></div><div class="eB tx" data-n="end-follow" data-z="mid"><div class="e2" style="transform:scale(${(1 + Math.sin((T - ENDC) * 6) * .04).toFixed(3)})">تابعنا <span style="display:inline-block;font-size:.68em;transform:rotate(${(Math.sin((T - ENDC) * 14) * 18).toFixed(1)}deg)">🔔</span></div><div class="e3" dir="ltr">@ehkeeli.business</div></div>` : ''}</div>`;
   }
   ov += captionHTML();
   const camT = `translate(540 960) scale(${cam.z.toFixed(4)}) rotate(${cam.r.toFixed(3)}) translate(${(-cam.x).toFixed(1)} ${(-cam.y).toFixed(1)})`;
