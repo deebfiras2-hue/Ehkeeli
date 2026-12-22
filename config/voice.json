@@ -1,0 +1,19 @@
+{
+  "voice_id": "Wim44P0dU9HtjyzNnFsv",
+  "name": "Ghaida - Friendly, Charming and Caring (Syrian female, young, conversational)",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "output_format": "mp3_44100_128",
+  "why": "Tested 22 Dec 2026 on the same 2 sentences against Salma (Levantine, a1KZUXKFVFDOb33I1uqr), Farah (Jordanian, 4wf10lgibMnboGJGCLrP) and Khaled Alnajjar (Palestinian, male, drMurExmkWVIH5nW8snR). Round-trip transcription (ElevenLabs Scribe) showed Farah drifting into formal Arabic (ماذا / هذا / لم), while Ghaida, Salma and Khaled kept white Levantine (شو / هالشهر / لسا). Ghaida chosen: Levantine dialect kept exactly, warm friendly older-sister delivery, faster pace than Salma. Keep under ~900 characters per day.",
+  "candidates": {
+    "salma": "a1KZUXKFVFDOb33I1uqr",
+    "farah": "4wf10lgibMnboGJGCLrP",
+    "khaled": "drMurExmkWVIH5nW8snR"
+  }
+}

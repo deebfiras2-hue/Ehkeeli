@@ -1,0 +1,602 @@
+[
+ {
+  "n": 1,
+  "ar": "الإيراد والربح",
+  "en": "Revenue vs Profit",
+  "theme": "basics"
+ },
+ {
+  "n": 2,
+  "ar": "المصاريف",
+  "en": "Expenses",
+  "theme": "basics"
+ },
+ {
+  "n": 3,
+  "ar": "التكلفة",
+  "en": "Cost",
+  "theme": "basics"
+ },
+ {
+  "n": 4,
+  "ar": "السعر",
+  "en": "Price",
+  "theme": "basics"
+ },
+ {
+  "n": 5,
+  "ar": "الطلب",
+  "en": "Demand",
+  "theme": "basics"
+ },
+ {
+  "n": 6,
+  "ar": "العرض",
+  "en": "Supply",
+  "theme": "basics"
+ },
+ {
+  "n": 7,
+  "ar": "السوق",
+  "en": "Market",
+  "theme": "basics"
+ },
+ {
+  "n": 8,
+  "ar": "المنافسة",
+  "en": "Competition",
+  "theme": "basics"
+ },
+ {
+  "n": 9,
+  "ar": "الزبون",
+  "en": "Customer",
+  "theme": "basics"
+ },
+ {
+  "n": 10,
+  "ar": "المنتج",
+  "en": "Product",
+  "theme": "basics"
+ },
+ {
+  "n": 11,
+  "ar": "الخدمة",
+  "en": "Service",
+  "theme": "basics"
+ },
+ {
+  "n": 12,
+  "ar": "رأس المال",
+  "en": "Capital",
+  "theme": "basics"
+ },
+ {
+  "n": 13,
+  "ar": "المشروع",
+  "en": "Business",
+  "theme": "basics"
+ },
+ {
+  "n": 14,
+  "ar": "الشريك",
+  "en": "Partner",
+  "theme": "basics"
+ },
+ {
+  "n": 15,
+  "ar": "الموظف والراتب",
+  "en": "Salary",
+  "theme": "basics"
+ },
+ {
+  "n": 16,
+  "ar": "الهامش",
+  "en": "Margin",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 17,
+  "ar": "التكاليف الثابتة والمتغيرة",
+  "en": "Fixed vs Variable Costs",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 18,
+  "ar": "نقطة التعادل",
+  "en": "Break-even",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 19,
+  "ar": "الميزانية العمومية",
+  "en": "Balance Sheet",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 20,
+  "ar": "الأصول",
+  "en": "Assets",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 21,
+  "ar": "الالتزامات",
+  "en": "Liabilities",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 22,
+  "ar": "حقوق المساهمين",
+  "en": "Equity",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 23,
+  "ar": "التدفق النقدي",
+  "en": "Cash Flow",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 24,
+  "ar": "السيولة",
+  "en": "Liquidity",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 25,
+  "ar": "الربح الصافي",
+  "en": "Net Profit",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 26,
+  "ar": "الربح الإجمالي",
+  "en": "Gross Profit",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 27,
+  "ar": "الأرباح الموزعة",
+  "en": "Dividends",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 28,
+  "ar": "الاستهلاك",
+  "en": "Depreciation",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 29,
+  "ar": "الضريبة",
+  "en": "Tax",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 30,
+  "ar": "الفاتورة",
+  "en": "Invoice",
+  "theme": "a company's numbers"
+ },
+ {
+  "n": 31,
+  "ar": "الفائدة",
+  "en": "Interest",
+  "theme": "money and banks"
+ },
+ {
+  "n": 32,
+  "ar": "القرض",
+  "en": "Loan",
+  "theme": "money and banks"
+ },
+ {
+  "n": 33,
+  "ar": "الدين",
+  "en": "Debt",
+  "theme": "money and banks"
+ },
+ {
+  "n": 34,
+  "ar": "الفائدة المركبة",
+  "en": "Compound Interest",
+  "theme": "money and banks"
+ },
+ {
+  "n": 35,
+  "ar": "التضخم",
+  "en": "Inflation",
+  "theme": "money and banks"
+ },
+ {
+  "n": 36,
+  "ar": "سعر الصرف",
+  "en": "Exchange Rate",
+  "theme": "money and banks"
+ },
+ {
+  "n": 37,
+  "ar": "البنك المركزي",
+  "en": "Central Bank",
+  "theme": "money and banks"
+ },
+ {
+  "n": 38,
+  "ar": "الميزانية الشخصية",
+  "en": "Budget",
+  "theme": "money and banks"
+ },
+ {
+  "n": 39,
+  "ar": "الادخار",
+  "en": "Savings",
+  "theme": "money and banks"
+ },
+ {
+  "n": 40,
+  "ar": "الدخل السلبي",
+  "en": "Passive Income",
+  "theme": "money and banks"
+ },
+ {
+  "n": 41,
+  "ar": "صندوق الطوارئ",
+  "en": "Emergency Fund",
+  "theme": "money and banks"
+ },
+ {
+  "n": 42,
+  "ar": "التأمين",
+  "en": "Insurance",
+  "theme": "money and banks"
+ },
+ {
+  "n": 43,
+  "ar": "بطاقة الائتمان",
+  "en": "Credit Card",
+  "theme": "money and banks"
+ },
+ {
+  "n": 44,
+  "ar": "التصنيف الائتماني",
+  "en": "Credit Score",
+  "theme": "money and banks"
+ },
+ {
+  "n": 45,
+  "ar": "الرهن العقاري",
+  "en": "Mortgage",
+  "theme": "money and banks"
+ },
+ {
+  "n": 46,
+  "ar": "السهم",
+  "en": "Stock",
+  "theme": "investing words"
+ },
+ {
+  "n": 47,
+  "ar": "البورصة",
+  "en": "Stock Exchange",
+  "theme": "investing words"
+ },
+ {
+  "n": 48,
+  "ar": "المساهم",
+  "en": "Shareholder",
+  "theme": "investing words"
+ },
+ {
+  "n": 49,
+  "ar": "الاكتتاب العام",
+  "en": "IPO",
+  "theme": "investing words"
+ },
+ {
+  "n": 50,
+  "ar": "القيمة السوقية",
+  "en": "Market Cap",
+  "theme": "investing words"
+ },
+ {
+  "n": 51,
+  "ar": "السند",
+  "en": "Bond",
+  "theme": "investing words"
+ },
+ {
+  "n": 52,
+  "ar": "صندوق الاستثمار",
+  "en": "Mutual Fund",
+  "theme": "investing words"
+ },
+ {
+  "n": 53,
+  "ar": "التنويع",
+  "en": "Diversification",
+  "theme": "investing words"
+ },
+ {
+  "n": 54,
+  "ar": "المخاطرة",
+  "en": "Risk",
+  "theme": "investing words"
+ },
+ {
+  "n": 55,
+  "ar": "العائد",
+  "en": "Return",
+  "theme": "investing words"
+ },
+ {
+  "n": 56,
+  "ar": "السوق الصاعد والهابط",
+  "en": "Bull vs Bear Market",
+  "theme": "investing words"
+ },
+ {
+  "n": 57,
+  "ar": "العقار",
+  "en": "Real Estate",
+  "theme": "investing words"
+ },
+ {
+  "n": 58,
+  "ar": "الذهب كملاذ",
+  "en": "Safe Haven",
+  "theme": "investing words"
+ },
+ {
+  "n": 59,
+  "ar": "مؤشر السوق",
+  "en": "Index",
+  "theme": "investing words"
+ },
+ {
+  "n": 60,
+  "ar": "الناتج المحلي",
+  "en": "GDP",
+  "theme": "economy"
+ },
+ {
+  "n": 61,
+  "ar": "الركود",
+  "en": "Recession",
+  "theme": "economy"
+ },
+ {
+  "n": 62,
+  "ar": "النمو الاقتصادي",
+  "en": "Economic Growth",
+  "theme": "economy"
+ },
+ {
+  "n": 63,
+  "ar": "البطالة",
+  "en": "Unemployment",
+  "theme": "economy"
+ },
+ {
+  "n": 64,
+  "ar": "الميزان التجاري",
+  "en": "Trade Balance",
+  "theme": "economy"
+ },
+ {
+  "n": 65,
+  "ar": "الاستيراد والتصدير",
+  "en": "Import vs Export",
+  "theme": "economy"
+ },
+ {
+  "n": 66,
+  "ar": "الجمارك",
+  "en": "Tariffs",
+  "theme": "economy"
+ },
+ {
+  "n": 67,
+  "ar": "الدعم",
+  "en": "Subsidy",
+  "theme": "economy"
+ },
+ {
+  "n": 68,
+  "ar": "الميزانية العامة",
+  "en": "Government Budget",
+  "theme": "economy"
+ },
+ {
+  "n": 69,
+  "ar": "العجز",
+  "en": "Deficit",
+  "theme": "economy"
+ },
+ {
+  "n": 70,
+  "ar": "الدين العام",
+  "en": "Public Debt",
+  "theme": "economy"
+ },
+ {
+  "n": 71,
+  "ar": "الاحتكار",
+  "en": "Monopoly",
+  "theme": "economy"
+ },
+ {
+  "n": 72,
+  "ar": "القوة الشرائية",
+  "en": "Purchasing Power",
+  "theme": "economy"
+ },
+ {
+  "n": 73,
+  "ar": "اقتصاد الظل",
+  "en": "Informal Economy",
+  "theme": "economy"
+ },
+ {
+  "n": 74,
+  "ar": "الشركة الناشئة",
+  "en": "Startup",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 75,
+  "ar": "التقييم",
+  "en": "Valuation",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 76,
+  "ar": "جولة التمويل",
+  "en": "Funding Round",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 77,
+  "ar": "المستثمر الملاك",
+  "en": "Angel Investor",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 78,
+  "ar": "رأس المال الجريء",
+  "en": "Venture Capital",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 79,
+  "ar": "الحصة",
+  "en": "Equity Stake",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 80,
+  "ar": "الاستحواذ",
+  "en": "Acquisition",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 81,
+  "ar": "الاندماج",
+  "en": "Merger",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 82,
+  "ar": "نموذج العمل",
+  "en": "Business Model",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 83,
+  "ar": "الحرق النقدي",
+  "en": "Burn Rate",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 84,
+  "ar": "الشركة الأسطورية",
+  "en": "Unicorn",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 85,
+  "ar": "المنتج الأولي",
+  "en": "MVP",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 86,
+  "ar": "التوسع",
+  "en": "Scaling",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 87,
+  "ar": "الخروج",
+  "en": "Exit",
+  "theme": "startups and deals"
+ },
+ {
+  "n": 88,
+  "ar": "العلامة التجارية",
+  "en": "Brand",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 89,
+  "ar": "التسويق",
+  "en": "Marketing",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 90,
+  "ar": "الحصة السوقية",
+  "en": "Market Share",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 91,
+  "ar": "تكلفة اكتساب الزبون",
+  "en": "CAC",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 92,
+  "ar": "قيمة الزبون",
+  "en": "Customer Lifetime Value",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 93,
+  "ar": "معدل التحويل",
+  "en": "Conversion Rate",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 94,
+  "ar": "الشريحة المستهدفة",
+  "en": "Target Audience",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 95,
+  "ar": "الاشتراك",
+  "en": "Subscription",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 96,
+  "ar": "الامتياز التجاري",
+  "en": "Franchise",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 97,
+  "ar": "سلسلة التوريد",
+  "en": "Supply Chain",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 98,
+  "ar": "العرض الترويجي",
+  "en": "Promotion",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 99,
+  "ar": "الولاء",
+  "en": "Customer Loyalty",
+  "theme": "marketing and sales"
+ },
+ {
+  "n": 100,
+  "ar": "الميزة التنافسية",
+  "en": "Competitive Advantage",
+  "theme": "marketing and sales"
+ }
+]
