@@ -8,6 +8,17 @@ READ data/vision.md FIRST: it is the owner's vision for the page and every decis
 - PAGE PRIORITY (owner, 22 Dec): «قهوة مرزوق» is only a SMALL part of the page. The core of احكيلي بزنس is the daily educational content (كلمة بزنس, قصة شركة, الصفقة, فلوسك, غلط شائع, الخبر بدقيقة, شو ورا السعر؟, quizzes and the trend formats). When the series is approved it runs at most ONCE a week (one reel slot), never more, and the daily posts never get less care, research or quality because of it.
 - VOICES (owner, 22 Dec, replaces the old 'Ghaida locked' rule): use config/voice.json = Ghaida v4 (default) and Fadi v4 (`tools/tts.py ... --voice fadi`, male). Both on eleven_v4, stability 0.5, similarity 0.75, style 0, speed 1.05. Follow `script_rules` (punctuation, tashkeel on risky words, numbers as words) and `hook_rules` (lock the viewer in the first 3 s, loop ending) in that file. Never add atempo or any speed-up after recording.
 - FORMAT + ROLES (owner, 22 Dec): follow 'format' and 'series_roles' in config/voice.json: normal reels are a two-friends conversation (Ghaida + Fadi, one asks what the viewer thinks, the other explains); in «قهوة مرزوق» Fadi = Marzouq, Ghaida = Lulu + narrator. Avoid … in voice text (max one per reel) and trim silences over 0.3 s instead; the voice speed is never changed. Every Marzouq episode follows data/series/marzouq-production-spec.md.
+## 2026-12-22 · 70% REELS / 30% CAROUSELS FROM MON 29 DEC 2026 (owner decision; overrides the weekly schedule in the content instructions from that date)
+- Until Sun 28 Dec: keep 1 reel (18:00 UTC) + 1 carousel (16:00 UTC) per day.
+- From Mon 29 Dec: 14 posts a week = 10 reels + 4 carousels. queue.json times (UTC):
+  - Mon: carousel 16:00 فلوسك · reel 18:00 كلمة بزنس
+  - Tue: reel 13:00 الخبر بدقيقة · reel 18:00 قصة شركة
+  - Wed: carousel 16:00 «شو ورا السعر؟» · reel 18:00 كلمة بزنس
+  - Thu: reel 13:00 trend format (2016 ضد 2026 / احزر الشركة / قيّم العرض, rotate) · reel 18:00 الصفقة
+  - Fri: carousel 16:00 غلط شائع · reel 18:00 فلوسك
+  - Sat: reel 13:00 «قهوة مرزوق» episode ONLY if data/series/APPROVED.md exists, otherwise قصة شركة · reel 18:00 كلمة بزنس
+  - Sun: carousel 16:00 اختبر نفسك quiz (+ تعليق الأسبوع) · reel 18:00 a «سألتونا» answer or the week's strongest topic
+- Item ids: c1 for the carousel, r1 for the 18:00 reel, r2 for the 13:00 reel. Quality first: if two strong reels can't be made in one run, ship the better one and leave the other out rather than posting a weak reel.
 ## 2026-12-22 · CAROUSELS (owner liked carousel #1, wants more quality)
 - Every carousel follows data/carousel-spec.md: 7-10 slides, a visual on every slide, a real example + the common mistake, a recap slide with the named rule, and FOLLOW US as its OWN separate last slide (logo, @ehkeeli.business, what they get, تابعنا 🔔 arrow, save/share icons; same design every time). Never put the follow call on a content or recap slide.
 
