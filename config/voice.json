@@ -53,7 +53,7 @@
     "format":  "Normal reels: a natural two-friends conversation between Ghaida and Fadi. One voices what the viewer is thinking or reacts (e.g. Fadi: استنّي، كيف يعني؟), the other explains; alternate who opens the hook day by day. Generate each speaker\u0027s lines separately with timestamps and cut them tight together.",
     "series_roles":  {
                          "marzouq":  "fadi",
-                         "lulu":  "ghaida",
+                         "hassouba":  "ghaida",
                          "narrator":  "ghaida",
                          "mother":  "ghaida (softer, calmer line)"
                      }
