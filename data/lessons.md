@@ -1,5 +1,9 @@
 # Lessons and owner directives (read every morning; newest first)
 
+## 2026-12-22 · SERIES PAUSED (owner decision after a failed pilot; overrides everything below and the content instructions)
+- «قهوة مرزوق» is PAUSED. Do NOT make or post any series episode, cast, cameo or Marzouq character until data/series/APPROVED.md exists. The pilot in preview/ was rejected: robotic voices, a boring lesson-first story, and the owner wants Marzouq to be a real human character, not a cup. On Mon/Thu make the normal reels (Mon: كلمة بزنس, Thu: الصفقة).
+- Mascot cameos are cancelled until then too.
+- Ghaida voice: keep her normal settings from config/voice.json WITHOUT any extra atempo speed-up; the pilot's 1.1x speed-up on top made her sound artificial.
 ## 2026-12-22 · TREND FORMATS (owner, from trend research 22 Dec; use them in rotation, max 1 trend format per day)
 - «2016 ضد 2026» (2016 vs 2026): rides the viral '2026 is the new 2016' nostalgia trend. What a shawarma, an iPhone, petrol, a cinema ticket, a coffee or rent cost in 2016 vs now (sourced prices, region named, or clearly labelled estimates) -> explains inflation. Carousel or reel. Great comment question: 'إنت شو بتتذكر كان سعره بـ 2016؟'.
 - NAMED RULES: every lesson gets a short memorable name people can quote and tag, e.g. «قاعدة مرزوق: الإيراد مش ربح». Put the rule name on the last slide / end card.
