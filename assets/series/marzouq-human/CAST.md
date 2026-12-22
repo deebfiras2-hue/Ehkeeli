@@ -1,0 +1,24 @@
+# «قهوة مرزوق» cast: reusable characters
+
+These characters come back in later episodes. Always draw them from the shared files below, never redraw or restyle them inside an episode. Picture: `cast-v5.png` (made by `tools/series/v5/cast_sheet.js`).
+
+| Character | Who | Voice | Draw with |
+|---|---|---|---|
+| مرزوق | café owner, dreamer, loves money | Fadi | `RIG.marzouq(p)` |
+| حسّوبة | smart best friend, deadpan, always has her calculator | Ghaida | `RIG.hassouba(p)` (`calc`, `chalk`: 'L' or 'R') |
+| أم مرزوق | his mother, sold her gold for the café | Ghaida, softer | `RIG.mother(p)` (`bag: 1`) |
+| أبو شكري | shawarma neighbour, laughs at everything | silent for now | `RIG.abuShukri(p)` (`laugh`, `shawarma`) |
+| أبو الإيجار | the landlord, appears whenever rent is due | silent for now | `RIG.landlord(p)` (`grin`, `keys`) |
+| شوال البنّ | greedy coffee sack = cost of coffee | silent | `PROPS.sack(...)` |
+| غيمة الكهربا | grumpy storm cloud = electricity bill | silent | `PROPS.bolt(...)` |
+| كاسة الشاي | broken tea glass = breakage / surprise costs | silent | `PROPS.teaGlass(...)` |
+| الزباين | customers | silent | `RIG.person(i, p)` |
+
+Every person uses the same pose object: `x, y` (feet), `k` (size), `la`/`ra` (arms, use `RIG.ik`), `face` (`RIG.ex('happy')` ...), `look`, `turn`, `tilt`, `jump`, `walk`, `breath`, `blink`, `talk`. Tween poses with `RIG.kf`.
+
+## The board (lesson scene)
+`board.js` writes on the café chalkboard (`WORLD.interior()`):
+- `BOARD.ledger({...})`: money in, costs, what is left. Change the rows and numbers for a new episode.
+- `BOARD.rule({...})`: the «قاعدة مرزوق» card.
+
+Layout inside the café: the board owns the top; Marzouq stands on the right, Hassouba on the left, cost characters in the middle. Everybody stays below the board and nothing covers its text.

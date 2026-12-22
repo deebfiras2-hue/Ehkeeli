@@ -10,6 +10,14 @@
   const coin = (x, y, k = 1, spin = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(k * Math.max(.15, Math.abs(spin))).toFixed(3)} ${k.toFixed(3)})"><circle r="17" fill="#F5B400" stroke="#C98A00" stroke-width="4"/><circle r="9" fill="none" stroke="#C98A00" stroke-width="2.5"/></g>`;
   // fan of bills held at the hand (x,y)
   const billFan = (x, y, k = 1, open = 1) => { let s = ''; for (let i = 0; i < 5; i++) s += bill(x + (i - 2) * 6 * k, y - 30 * k, (i - 2) * 16 * open - 10, k); return s; };
+  // banded bundle of dollars centred on (0,0) (Marzouq hugs it / rocks it like a baby)
+  const bundle = (x, y, r = 0, k = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${k.toFixed(3)})">${[3, 2, 1, 0].map(i => `<rect x="${-78 + i * 3}" y="${-34 + i * 9}" width="156" height="68" rx="9" fill="${i % 2 ? '#6BB571' : '#7BC47F'}" stroke="#3E8E4A" stroke-width="4"/>`).join('')}<rect x="-64" y="-23" width="128" height="46" rx="6" fill="none" stroke="#3E8E4A" stroke-width="3"/><circle r="17" fill="#3E8E4A"/><path d="M-5 -9 h10 M-5 9 h10 M0 -13 v26" stroke="#7BC47F" stroke-width="4"/><rect x="-46" y="-36" width="22" height="98" rx="3" fill="#FAFAF7" stroke="#C9A35B" stroke-width="3"/></g>`;
+  // stool with a pile of money on it; (x,y) = floor point, level 0..1
+  function stool(x, y, level, h = 190) {
+    const top = y - h; let s = `<ellipse cx="${x}" cy="${y + 4}" rx="74" ry="12" fill="#000" opacity=".16"/><path d="M${x - 40} ${top + 16} L${x - 54} ${y} M${x + 40} ${top + 16} L${x + 54} ${y} M${x - 48} ${y - 60} H${x + 48}" stroke="#6B4433" stroke-width="14" stroke-linecap="round"/><rect x="${x - 72}" y="${top}" width="144" height="24" rx="12" fill="#D9A82E" stroke="${ink}" stroke-width="5"/>`;
+    const n = Math.round(level * 12); for (let i = 0; i < n; i++) s += bill(x + (rnd(i) - .5) * 34, top - 12 - i * 13, (rnd(i + 5) - .5) * 16, 1.15);
+    return s;
+  }
   // THE JAR. c = centre x, b = bottom y (sits on the counter), w,h size; fill 0..1 (money level); crack 0..1; web 0..1; hole 0..1; flash 0..1
   function jar(o) {
     const { c, b, w = 340, h = 360, fill = 0, crack = 0, web = 0, flash = 0, rot = 0, t = 0 } = o, x0 = c - w / 2, top = b - h, nw = w * .72;
@@ -92,6 +100,6 @@
   const fly = (x, y, t, k = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"><ellipse cx="-6" cy="-10" rx="10" ry="${(5 + 4 * Math.abs(Math.sin(t * 60))).toFixed(1)}" fill="#fff" opacity=".8" stroke="#9AA" stroke-width="1.5"/><ellipse cx="6" cy="-10" rx="10" ry="${(5 + 4 * Math.abs(Math.cos(t * 60))).toFixed(1)}" fill="#fff" opacity=".8" stroke="#9AA" stroke-width="1.5"/><ellipse cx="0" cy="0" rx="9" ry="7" fill="${ink}"/><circle cx="8" cy="-2" r="4" fill="${red}"/></g>`;
   const heart = (x, y, k = 1, a = 1) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})" opacity="${clamp(a).toFixed(2)}" d="M0 14 C-30 -8 -18 -30 0 -16 C18 -30 30 -8 0 14Z" fill="#FF5C7A" stroke="#C93A55" stroke-width="3"/>`;
   const drop = (x, y, k = 1, a = 1) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})" opacity="${clamp(a).toFixed(2)}" d="M0 -18 Q14 2 0 12 Q-14 2 0 -18Z" fill="#7FC8F8" stroke="#3E9BD6" stroke-width="2"/>`;
-  const api = { bill, coin, billFan, jar, hand, reach, landlord, sack, bolt, teaGlass, fly, heart, drop };
+  const api = { bill, coin, billFan, bundle, stool, jar, hand, reach, landlord, sack, bolt, teaGlass, fly, heart, drop };
   if (typeof module !== 'undefined') module.exports = api; else root.PROPS = api;
 })(typeof window !== 'undefined' ? window : globalThis);

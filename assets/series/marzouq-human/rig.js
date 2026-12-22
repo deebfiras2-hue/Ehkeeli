@@ -221,7 +221,7 @@
     const S = '#D9A27B', W = '#FAFAF7', lgh = clamp(p.laugh || 0), h = p.shake || 0;
     const la = arm(132, 420, -1, p.la || [14, 6], W, '#E4E3E8', S), ra = arm(328, 420, 1, p.ra || [14, 6], W, '#E4E3E8', S, p.shawarma ? (q) => `<g transform="translate(${q.wx.toFixed(1)} ${(q.wy - 40).toFixed(1)}) rotate(-20)"><path d="M-22 -60 L22 -60 L18 40 L-18 40Z" fill="#E8C27A"/><path d="M-22 -60 Q0 -80 22 -60" fill="#8A4520"/><path d="M-18 0 L18 0 L18 40 L-18 40Z" fill="#FAFAF7"/><circle cy="18" r="22" fill="${S}"/></g>` : null);
     const inner = `<path d="M110 420 Q230 360 350 420 L372 640 Q230 690 88 640 Z" fill="${W}"/><path d="M120 560 Q230 600 340 560 L352 650 Q230 690 108 650Z" fill="#F0E6D6"/><rect x="200" y="330" width="60" height="70" rx="18" fill="#C48B64"/>
-      <path d="M150 600 L310 600 L318 720 L142 720Z" fill="#2E2C47"/>
+      <rect x="172" y="640" width="48" height="74" rx="14" fill="#1F1D33"/><rect x="240" y="640" width="48" height="74" rx="14" fill="#1F1D33"/><ellipse cx="190" cy="717" rx="42" ry="15" fill="${C.ink}"/><ellipse cx="270" cy="717" rx="42" ry="15" fill="${C.ink}"/><path d="M150 600 L310 600 L316 682 L144 682Z" fill="#2E2C47"/>
       ${la.sleeve}${ra.sleeve}${la.hand}${ra.hand}
       <g transform="translate(${(Math.sin(h * 40) * 4).toFixed(1)} ${(Math.abs(Math.sin(h * 40)) * -6).toFixed(1)}) rotate(${(lgh * -6).toFixed(1)} 230 330)">
       <path d="M128 200 Q128 96 230 96 Q332 96 332 200 L332 240 Q332 352 230 352 Q128 352 128 240 Z" fill="${S}"/><ellipse cx="128" cy="226" rx="20" ry="28" fill="#C48B64"/><ellipse cx="332" cy="226" rx="20" ry="28" fill="#C48B64"/>
@@ -232,6 +232,21 @@
       <ellipse cx="230" cy="236" rx="22" ry="18" fill="#C48B64"/>
       ${mouth(230, 286, 90, 1, .3 + lgh * 1.0)}
       <path d="M160 262 Q196 236 230 254 Q264 236 300 262 Q296 280 268 272 Q246 264 230 270 Q214 264 192 272 Q164 280 160 262Z" fill="#2B211C"/></g>`;
+    return place(inner, p);
+  }
+
+  // ---------- ABU EL-IJAR «أبو الإيجار»: the landlord (recurring): grey suit, tie, thin moustache, slick hair, big key ring ----------
+  // p: pose like the others (x,y,k,la,ra,walk,breath,tilt,jump) + grin 0..1, keys: 'L'|'R'|null, propR (svg fn at the hand)
+  function landlord(p) {
+    const S = '#E0AC80', SD = '#C48B64', G = '#5B5F73', GD = '#474A5C', lg = p.walk == null ? 0 : Math.sin(p.walk), b = clamp(p.blink || 0), lx = (p.look || [0, 0])[0] * 6, ly = (p.look || [0, 0])[1] * 5;
+    const keys = (q) => `<g transform="translate(${q.wx.toFixed(1)} ${(q.wy + 8).toFixed(1)}) rotate(${(Math.sin((p.breath || 0) * 4) * 14).toFixed(1)})"><circle cy="26" r="22" fill="none" stroke="#C9A35B" stroke-width="7"/>${[-32, 0, 32].map(a => `<g transform="translate(0 44) rotate(${a})"><rect x="-5" width="10" height="48" rx="4" fill="#C9A35B"/><rect x="-5" y="32" width="19" height="9" fill="#C9A35B"/><circle r="11" fill="#C9A35B"/></g>`).join('')}</g>`;
+    const la = arm(140, 402, -1, p.la || [12, 4], G, GD, S, p.keys === 'L' ? keys : null), ra = arm(320, 402, 1, p.ra || [12, 4], G, GD, S, p.keys === 'R' ? keys : p.propR);
+    const leg = (x, r) => `<g transform="rotate(${(r * 12).toFixed(1)} ${x} 580)"><rect x="${x - 24}" y="570" width="48" height="144" rx="16" fill="${GD}"/><ellipse cx="${x}" cy="716" rx="42" ry="15" fill="${C.ink}"/></g>`;
+    const eye = (cx) => b > .7 ? `<path d="M${cx - 15} 204 H${cx + 15}" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>` : `<circle cx="${cx + lx}" cy="${204 + ly}" r="10" fill="${C.ink}"/><path d="M${cx - 20} 190 H${cx + 20}" stroke="${SD}" stroke-width="8" stroke-linecap="round"/>`;
+    const inner = `${leg(196, lg)}${leg(264, -lg)}<path d="M134 398 Q230 362 326 398 L338 612 Q230 636 122 612Z" fill="${G}"/><path d="M196 384 L230 500 L264 384Z" fill="#FAFAF7"/><path d="M220 396 H240 L248 470 L230 494 L212 470Z" fill="${C.drop}"/><path d="M196 382 L230 504 L176 440Z M264 382 L230 504 L284 440Z" fill="${GD}"/><circle cx="230" cy="540" r="7" fill="${C.ink}"/><circle cx="230" cy="576" r="7" fill="${C.ink}"/><rect x="206" y="322" width="48" height="64" rx="16" fill="${SD}"/>
+      ${la.sleeve}${ra.sleeve}${la.hand}${ra.hand}<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 340)"><ellipse cx="142" cy="216" rx="17" ry="25" fill="${SD}"/><ellipse cx="318" cy="216" rx="17" ry="25" fill="${SD}"/><path d="M146 190 Q146 96 230 96 Q314 96 314 190 L314 246 Q308 338 230 342 Q152 338 146 246Z" fill="${S}"/>
+      <path d="M142 196 Q134 84 236 80 Q332 84 318 196 Q308 142 262 134 Q196 128 160 150 Q148 168 142 196Z" fill="#4A4A55"/><path d="M176 112 Q230 92 286 116" stroke="#7A7A88" stroke-width="6" fill="none" stroke-linecap="round"/>
+      ${eye(194)}${eye(266)}<path d="M168 168 L212 178 M292 168 L248 178" stroke="#33333D" stroke-width="10" stroke-linecap="round"/><path d="M230 206 Q250 240 226 244" stroke="${SD}" stroke-width="7" fill="none" stroke-linecap="round"/>${mouth(230, 284, 70, .9, .1 + .4 * clamp(p.grin == null ? .5 : p.grin))}<path d="M184 268 Q206 252 230 262 Q254 252 276 268" stroke="#33333D" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
     return place(inner, p);
   }
 
@@ -266,6 +281,6 @@
     if (steam > .02) for (let i = 0; i < 3; i++) { const ph = (t * .9 + i / 3) % 1; s += `<path d="M${-10 + i * 10} ${-44 - ph * 60} q-8 -12 0 -24 q8 -12 0 -24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="${(steam * Math.sin(ph * Math.PI) * .8).toFixed(2)}"/>`; }
     return s + `</g>`;
   }
-  const api = { C, EX, ex, kf, mix, ease, clamp, lerp, marzouq, hassouba, mother, abuShukri, ik, person, gold, sparkle, fenjan, mouth, place, armPts };
+  const api = { C, EX, ex, kf, mix, ease, clamp, lerp, marzouq, hassouba, mother, abuShukri, landlord, ik, person, gold, sparkle, fenjan, mouth, place, armPts };
   if (typeof module !== 'undefined') module.exports = api; else root.RIG = api;
 })(typeof window !== 'undefined' ? window : globalThis);
