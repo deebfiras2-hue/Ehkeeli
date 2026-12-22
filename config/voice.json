@@ -11,6 +11,7 @@
                  },
     "output_format":  "mp3_44100_128",
     "voices":  {
+        "rabah": {"voice_id": "9PfjTmxnWpKz0dwWbaa1", "name": "Rabah (female, Syrian, middle-aged; series only)", "model_id": "eleven_v4", "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.05}},
         "khaled": {"voice_id": "drMurExmkWVIH5nW8snR", "name": "Khaled Alnajjar (male, Palestinian; series only)", "model_id": "eleven_v4", "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.05}},
         "shami": {"voice_id": "b9Jtx0JAQKCarYaJv6rQ", "name": "Shami (male, Levantine; series only)", "model_id": "eleven_v4", "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.05}},
                    "ghaida":  {
@@ -60,6 +61,6 @@
                          "marzouq":  "fadi",
                          "hassouba":  "ghaida",
                          "narrator":  "ghaida",
-                         "mother":  "ghaida (softer, calmer line)"
+                         "mother":  "rabah (loud, bossy; since v8)"
                      }
 }

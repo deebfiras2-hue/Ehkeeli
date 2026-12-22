@@ -190,7 +190,7 @@
   // ---------- UMM MARZOUQ «أم مرزوق»: natural proportions (head like Hassouba's), warm smile, bun with a grey streak, cardigan, gold bangles ----------
   // p: pose like marzouq (x,y,k,la,ra,face,blink,talk,look,tilt,lean,breath,walk) + prop/propTop (svg in box coords) + bag (handbag on the screen-left arm)
   function mother(p) {
-    const DR = '#B4505E', DRD = '#8C3B47', CG = '#EAD7B5', CGD = '#D2BC95', S = '#C68E63', H = '#3A2A24', f = p.face || EX.happy, b = clamp(p.blink || 0), lk = p.look || [0, 0];
+    const rb = p.robe, ag = p.angry || 0, DR = rb ? '#F4F1E8' : '#B4505E', DRD = '#8C3B47', CG = rb ? '#33314D' : '#EAD7B5', CGD = rb ? '#1F1D33' : '#D2BC95', S = '#C68E63', H = '#3A2A24', f = p.face || EX.happy, b = clamp(p.blink || 0), lk = p.look || [0, 0];
     const la = arm(162, 408, -1, p.la || [14, 6], CG, CGD, S), ra = arm(298, 408, 1, p.ra || [14, 6], CG, CGD, S);
     const bang = (q) => `<ellipse cx="${q.wx.toFixed(1)}" cy="${(q.wy - 16).toFixed(1)}" rx="20" ry="7" fill="none" stroke="#F5B400" stroke-width="5"/><ellipse cx="${q.wx.toFixed(1)}" cy="${(q.wy - 24).toFixed(1)}" rx="19" ry="6" fill="none" stroke="#FFC72C" stroke-width="4"/>`;
     const lg = p.walk == null ? 0 : Math.sin(p.walk);
@@ -204,15 +204,19 @@
     const fringe = `<path d="M148 214 Q140 118 230 112 Q320 118 312 214 Q300 160 268 148 Q236 168 204 146 Q166 158 148 214Z" fill="${H}"/><path d="M190 140 Q212 126 240 132" stroke="#B9AFA8" stroke-width="7" fill="none" stroke-linecap="round"/>`;
     const tx = (p.turn || 0) * 12, lx = lk[0] * 6, ly = lk[1] * 5;
     const eye = (cx) => f.eh > .5 || b > .7 ? `<path d="M${cx - 15} 214 Q${cx} 200 ${cx + 15} 214" stroke="${C.ink}" stroke-width="7" fill="none" stroke-linecap="round"/>` : `<g transform="translate(${cx} 210) scale(1 ${(1 - b).toFixed(2)}) translate(${-cx} -210)"><ellipse cx="${(cx + lx).toFixed(1)}" cy="${(210 + ly).toFixed(1)}" rx="10" ry="12" fill="${C.ink}"/><circle cx="${(cx + lx + 4).toFixed(1)}" cy="${(206 + ly).toFixed(1)}" r="3.4" fill="#fff"/></g>`;
-    const face = `<path d="M${172 + tx} ${184 + f.by} Q${192 + tx} ${174 + f.by} ${212 + tx} ${182 + f.by} M${248 + tx} ${182 + f.by} Q${268 + tx} ${174 + f.by} ${288 + tx} ${184 + f.by}" stroke="#5A3A2A" stroke-width="7" fill="none" stroke-linecap="round"/>
+    const face = `<path d="M${172 + tx} ${184 + f.by - ag * 10} Q${192 + tx} ${174 + f.by + ag * 4} ${212 + tx} ${182 + f.by + ag * 12} M${248 + tx} ${182 + f.by + ag * 12} Q${268 + tx} ${174 + f.by + ag * 4} ${288 + tx} ${184 + f.by - ag * 10}" stroke="#5A3A2A" stroke-width="7" fill="none" stroke-linecap="round"/>
       ${eye(192 + tx)}${eye(268 + tx)}<path d="M${175 + tx} 222 q-6 6 -4 12 M${285 + tx} 222 q6 6 4 12" stroke="#A8724C" stroke-width="3" fill="none" stroke-linecap="round"/>
       <ellipse cx="${186 + tx}" cy="250" rx="18" ry="10" fill="#E58F7B" opacity=".45"/><ellipse cx="${274 + tx}" cy="250" rx="18" ry="10" fill="#E58F7B" opacity=".45"/>
       <path d="M${230 + tx * 1.3} 222 Q${222 + tx * 1.3} 246 ${228 + tx * 1.3} 256 Q${236 + tx * 1.3} 259 ${242 + tx * 1.3} 253" stroke="#9E6B45" stroke-width="5" fill="none" stroke-linecap="round"/>
       ${mouth(230 + tx, 282, 62 * (f.mw || 1), f.s, clamp(f.o + (p.talk || 0) * .5, 0, 1))}
       <circle cx="150" cy="252" r="7" fill="#F5B400"/><circle cx="310" cy="252" r="7" fill="#F5B400"/>`;
+    // the judge's white curly wig (her bun still sticks out on top) and lace collar
+    const wc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4F1E8" stroke="#D3CDBD" stroke-width="4"/><path d="M${x - r * .4} ${y} q${r * .4} ${-r * .5} ${r * .8} 0" stroke="#D3CDBD" stroke-width="4" fill="none"/>`;
+    const wig = [[144, 330, 21], [316, 330, 21], [140, 292, 23], [320, 292, 23], [140, 250, 23], [320, 250, 23], [146, 206, 24], [314, 206, 24], [158, 164, 25], [302, 164, 25], [184, 134, 25], [276, 134, 25], [230, 122, 28]].map(q => wc(...q)).join('');
+    const jabot = `<path d="M206 372 L254 372 L272 474 L250 462 L230 484 L210 462 L188 474Z" fill="#FFFFFF" stroke="#D3CDBD" stroke-width="4"/><path d="M230 384 V470 M214 384 L204 456 M246 384 L256 456" stroke="#D3CDBD" stroke-width="3"/>`;
     const bag = p.bag ? (q) => `<path d="M${(q.wx - 26).toFixed(1)} ${(q.wy + 6).toFixed(1)} Q${q.wx.toFixed(1)} ${(q.wy - 30).toFixed(1)} ${(q.wx + 26).toFixed(1)} ${(q.wy + 6).toFixed(1)}" stroke="#5A2A30" stroke-width="7" fill="none"/><rect x="${(q.wx - 46).toFixed(1)}" y="${(q.wy + 4).toFixed(1)}" width="92" height="74" rx="14" fill="#7A3A2A"/><rect x="${(q.wx - 10).toFixed(1)}" y="${(q.wy + 20).toFixed(1)}" width="20" height="12" rx="3" fill="#E8B04B"/>` : '';
-    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 330)">${hairBack}${headSk}${fringe}${face}</g>`;
-    const inner = `${legs}${dress}${neck}${la.sleeve}${ra.sleeve}${p.prop || ''}${la.hand}${bang(la.p)}${bag ? bag(la.p) : ''}${ra.hand}${bang(ra.p)}${p.propTop || ''}${head}`;
+    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 330)">${hairBack}${headSk}${fringe}${p.wig ? wig : ''}${face}</g>`;
+    const inner = `${legs}${dress}${neck}${rb ? jabot : ''}${la.sleeve}${ra.sleeve}${p.prop || ''}${la.hand}${bang(la.p)}${bag ? bag(la.p) : ''}${p.propR ? p.propR(ra.p) : ''}${ra.hand}${bang(ra.p)}${p.propTop || ''}${head}`;
     return { svg: place(inner, p), la: la.p, ra: ra.p };
   }
   // ---------- ABU SHUKRI «أبو شكري»: the shawarma neighbour (silent sight gag for now): paper cook hat, big moustache, belly ----------
