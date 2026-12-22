@@ -298,7 +298,7 @@ function setT(tt) {
       SALE.forEach(s => dyn += coinsJump(s + .45, 990, 1100));
       dyn += cs.back;
       // Lulu
-      if (T > S.lulu - .3) dyn += R.lulu(luluPose());
+      if (T > S.lulu - .3) dyn += R.hassouba(luluPose());
       dyn += cs.front;
       // big money number (l05)
       if (T >= S.money - .1 && T < S.lulu + .4) {
@@ -332,7 +332,7 @@ function setT(tt) {
   } else {
     // ===== interior: lesson + bell =====
     dyn += board();
-    dyn += R.lulu(luluPose());
+    dyn += R.hassouba(luluPose());
     dyn += R.marzouq(mz);
     const bang = T > ws('l13', 1) - .05 ? Math.sin((T - ws('l13', 1)) * 40) * 24 * clamp(1 - (T - ws('l13', 1)) / 1.1) : 0;
     dyn += Wd.bell(5137, 500, bang);

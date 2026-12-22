@@ -1,4 +1,4 @@
-// «قهوة مرزوق» animation rig (v3). Parametric, tweenable versions of the approved characters (characters.js / marzouq-sheet).
+// «قهوة مرزوق» animation rig (v4: IK arms with cartoon stretch, eye pops, 3/4 body turn, Hassouba, natural mother, Abu Shukri). Parametric, tweenable versions of the approved characters (characters.js / marzouq-sheet).
 // Every pose is a set of NUMBERS (arm angles, brow height, mouth open/smile, eye wideness, blink, look direction...),
 // so any two poses can be interpolated frame by frame: no pose pops.
 // Works in the browser (window.RIG) and in node. All characters live in a 460x760 box, feet at y=730.
@@ -33,8 +33,14 @@
     return { ex, ey, wx, wy };
   }
   function sleevePath(sx, sy, p) { const cx = 2 * p.ex - (sx + p.wx) / 2, cy = 2 * p.ey - (sy + p.wy) / 2; return `M${sx} ${sy} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${p.wx.toFixed(1)} ${p.wy.toFixed(1)}`; }
+  // IK: angles that put the wrist on (tx,ty) in box coords; stretches the arm (cartoon) when the target is out of reach. bend +1/-1 picks the elbow side.
+  function ik(sx, sy, side, tx, ty, bend = 1, L1 = 86, L2 = 84) {
+    const lx = (tx - sx) * side, ly = ty - sy, d = Math.max(1, Math.hypot(lx, ly)); let r = 1; if (d > (L1 + L2) * .97) r = d / ((L1 + L2) * .97);
+    const l1 = L1 * r, l2 = L2 * r, th = Math.atan2(lx, ly), al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), a1 = th + bend * al;
+    const ex = Math.sin(a1) * l1, ey = Math.cos(a1) * l1; return [a1 * 180 / Math.PI, Math.atan2(lx - ex, ly - ey) * 180 / Math.PI, 0, r];
+  }
   function arm(sx, sy, side, a, col, edge, skin, extra) {
-    const p = armPts(sx, sy, side, a[0], a[1]); const d = sleevePath(sx, sy, p);
+    const p = armPts(sx, sy, side, a[0], a[1], 86 * (a[3] || 1), 84 * (a[3] || 1)); const d = sleevePath(sx, sy, p);
     let h = `<path d="${d}" stroke="${edge}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
     const hand = `<circle cx="${p.wx.toFixed(1)}" cy="${p.wy.toFixed(1)}" r="24" fill="${skin}"/>`;
     // thumb (a[2] = thumb up amount 0..1)
@@ -62,6 +68,10 @@
     think: { by: -2, bt: .35, ew: 0, eh: 0, s: .1, o: 0, mw: .7, sw: 0 },
     smirk: { by: -4, bt: 0, ew: 0, eh: 0, s: .7, o: 0, mw: .9, sw: 0, sk: 1 },
     explain: { by: -10, bt: 0, ew: 0, eh: 0, s: .8, o: .2, mw: 1, sw: 0, sk: 0 },
+    deadpan: { by: 4, bt: 0, ew: 0, eh: 0, s: 0, o: 0, mw: .6, sw: 0, sk: .4, lid: .55 },
+    hopeful: { by: -16, bt: .5, ew: 1.1, eh: 0, s: .5, o: 0, mw: .5, sw: 0 },
+    love: { by: -8, bt: 0, ew: 0, eh: 1, s: 1, o: .05, mw: .8, sw: 0 },
+    pop: { by: -24, bt: 0, ew: 1.3, eh: 0, s: -.3, o: 1.5, mw: .85, sw: 1, pop: 1 },
   };
   const ex = (name, over) => Object.assign({ sk: 0 }, EX[name], over || {});
 
@@ -87,9 +97,10 @@
     s += `<path d="${bw(168 + tx, 212 + tx, false)}" stroke="#2B211C" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${bw(248 + tx, 292 + tx, true)}" stroke="#2B211C" stroke-width="11" fill="none" stroke-linecap="round"/>`;
     // eyes: dot/wide group (fades out as happy-arc fades in)
     const b = clamp(blink), sy = 1 - b * .92;
+    const pop = f.pop || 0;
     const eyeG = (cx) => {
-      const wr = 22 * clamp(f.ew, 0, 1.3), pr = lerp(12, 10, clamp(f.ew));
-      return `<g transform="translate(${cx} 184) scale(1 ${sy.toFixed(3)}) translate(${-cx} -184)">${wr > 1 ? `<circle cx="${cx}" cy="182" r="${wr.toFixed(1)}" fill="#fff"/>` : ''}<ellipse cx="${(cx + lx * (.4 + f.ew * .6)).toFixed(1)}" cy="${(185 + ly).toFixed(1)}" rx="${pr}" ry="${(pr * lerp(1.25, 1, clamp(f.ew))).toFixed(1)}" fill="#1B1A2E"/><circle cx="${(cx + lx * .6 + 3).toFixed(1)}" cy="${(180 + ly).toFixed(1)}" r="3" fill="#fff" opacity=".8"/></g>`;
+      const wr = 22 * clamp(f.ew, 0, 1.3), pr = lerp(12, 10, clamp(f.ew)) * (1 - pop * .25);
+      return `<g transform="translate(${cx} 184) scale(${(1 + pop * .75).toFixed(3)} ${(sy * (1 + pop * .9)).toFixed(3)}) translate(${-cx} -184)">${wr > 1 ? `<circle cx="${cx}" cy="182" r="${wr.toFixed(1)}" fill="#fff"/>` : ''}<ellipse cx="${(cx + lx * (.4 + f.ew * .6)).toFixed(1)}" cy="${(185 + ly).toFixed(1)}" rx="${pr}" ry="${(pr * lerp(1.25, 1, clamp(f.ew))).toFixed(1)}" fill="#1B1A2E"/><circle cx="${(cx + lx * .6 + 3).toFixed(1)}" cy="${(180 + ly).toFixed(1)}" r="3" fill="#fff" opacity=".8"/></g>`;
     };
     if (f.eh < .98) s += `<g opacity="${(1 - f.eh).toFixed(2)}">${eyeG(190 + tx)}${eyeG(270 + tx)}</g>`;
     if (f.eh > .02) s += `<g opacity="${f.eh.toFixed(2)}"><path d="M${172 + tx} 188 Q${190 + tx} 170 ${208 + tx} 188" stroke="#1B1A2E" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${252 + tx} 188 Q${270 + tx} 170 ${288 + tx} 188" stroke="#1B1A2E" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
@@ -110,12 +121,16 @@
    <path d="M118 175 Q110 60 230 48 Q352 52 344 178 Q330 120 300 112 Q290 88 250 98 Q222 80 190 98 Q150 96 140 130 Q124 140 118 175 Z" fill="#2B211C"/>
    <path d="M190 98 Q205 70 238 76" stroke="#3D302A" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   }
-  // pose p: {x, y(feet), k(scale), flip, lean(deg), sq(squash: + = flatter), jump(px), breath(phase), la:[a1,a2,thumb], ra:[...], face:{...}, look:[x,y], blink, turn(-1..1), tilt(deg), talk(0..1), walk(phase or null), droop, prop(svg in box coords, drawn over sleeves), propL/propR: fn(p) drawn at hand}
+  // handTop: 'L'|'R' draws that hand over the head (forehead slap, whisper). bturn: 3/4 body turn. pose p: {x, y(feet), k(scale), flip, lean(deg), sq(squash: + = flatter), jump(px), breath(phase), la:[a1,a2,thumb], ra:[...], face:{...}, look:[x,y], blink, turn(-1..1), tilt(deg), talk(0..1), walk(phase or null), droop, prop(svg in box coords, drawn over sleeves), propL/propR: fn(p) drawn at hand}
   function marzouq(p) {
-    const la = arm(138, 395, -1, p.la || [12, 4], '#FFFFFF', '#E4E3E8', C.skin, p.propL), ra = arm(322, 395, 1, p.ra || [12, 4], '#FFFFFF', '#E4E3E8', C.skin, p.propR);
+    // bturn (-1..1): 3/4 body turn: torso narrows and shifts, shoulders follow, head shifts a little further
+    const bt = p.bturn || 0, sc = 1 - .17 * Math.abs(bt), bx = bt * 16, shx = (x) => 230 + (x - 230) * sc + bx;
+    const la = arm(shx(138), 395, -1, p.la || [12, 4], '#FFFFFF', '#E4E3E8', C.skin, p.propL), ra = arm(shx(322), 395, 1, p.ra || [12, 4], '#FFFFFF', '#E4E3E8', C.skin, p.propR);
     const lg = p.walk == null ? 0 : Math.sin(p.walk);
-    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 345)">${mzHead(p.turn || 0)}${mzFace(p.face || EX.happy, p.look || [0, 0], p.blink || 0, p.turn || 0, p.talk || 0)}</g>`;
-    const inner = `${BODY_LEGS(lg)}${M_TORSO(p.droop || 0)}${la.sleeve}${ra.sleeve}${p.prop || ''}${la.hand}${ra.hand}${p.propTop || ''}${head}`;
+    const head = `<g transform="translate(${(bt * 22).toFixed(1)} 0) rotate(${(p.tilt || 0).toFixed(2)} 230 345)">${mzHead(p.turn || 0)}${mzFace(p.face || EX.happy, p.look || [0, 0], p.blink || 0, p.turn || 0, p.talk || 0)}${p.headTop || ''}</g>`;
+    const body = `<g transform="translate(${(230 + bx).toFixed(1)} 0) scale(${sc.toFixed(3)} 1) translate(-230 0)">${BODY_LEGS(lg)}${M_TORSO(p.droop || 0)}</g>`;
+    const far = bt > .3 ? 'L' : bt < -.3 ? 'R' : '';
+    const inner = `${far === 'L' ? la.sleeve + la.hand : ''}${far === 'R' ? ra.sleeve + ra.hand : ''}${body}${far !== 'L' ? la.sleeve : ''}${far !== 'R' ? ra.sleeve : ''}${p.prop || ''}${far !== 'L' && p.handTop !== 'L' ? la.hand : ''}${far !== 'R' && p.handTop !== 'R' ? ra.hand : ''}${p.propTop || ''}${head}${p.handTop === 'L' ? la.hand : p.handTop === 'R' ? ra.hand : ''}${p.over || ''}`;
     return place(inner, p);
   }
   function place(inner, p) {
@@ -124,7 +139,7 @@
     return `<g transform="translate(${p.x.toFixed(1)} ${(p.y - (p.jump || 0)).toFixed(1)}) rotate(${(p.lean || 0).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-230 -730)">${inner}</g>`;
   }
 
-  // ---------- LULU (v2 design, rigged; same flat style) ----------
+  // ---------- HASSOUBA «حسّوبة» (Marzouq's smart best friend; v2 design, rigged; same flat style) ----------
   const L_SKIN = '#D9A27B', L_SKIND = '#C48B64', L_HAIR = '#2A1F26', L_GREEN = '#137A52';
   const curls = (pts, r) => pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2] || r}" fill="${L_HAIR}"/>`).join('');
   const L_HAIR_BACK = curls([[120, 150], [112, 200], [108, 255], [112, 310], [120, 365], [150, 405], [190, 420], [270, 420], [310, 405], [340, 365], [348, 310], [352, 255], [348, 200], [340, 150], [150, 100], [200, 76], [260, 76], [310, 100]], 34)
@@ -142,7 +157,7 @@
   const CALC = `<g><rect x="-34" y="-52" width="68" height="100" rx="12" fill="${C.ink}"/><rect x="-25" y="-43" width="50" height="22" rx="5" fill="#BFE8CF"/>
    ${[0, 1, 2].map(i => [0, 1, 2].map(j => `<circle cx="${-18 + j * 18}" cy="${-6 + i * 17}" r="5.5" fill="${(i === 2 && j === 2) ? C.marker : '#FAFAF7'}"/>`).join('')).join('')}</g>`;
   const CHALK = (p) => `<rect x="${(p.wx - 5).toFixed(1)}" y="${(p.wy - 46).toFixed(1)}" width="11" height="34" rx="4" fill="#FAFAF7" transform="rotate(20 ${p.wx.toFixed(1)} ${p.wy.toFixed(1)})"/>`;
-  function luluFace(f, look, blink, turn, talk) {
+  function hassoubaFace(f, look, blink, turn, talk) {
     const tx = turn * 14, lx = look[0] * 7, ly = look[1] * 6, b = clamp(blink); let s = '';
     const yIn = 140 + f.by - f.bt * 10, yOut = 142 + f.by + f.bt * 6, yc = 122 + f.by + f.bt * 12, sk = f.sk || 0;
     s += `<path d="M${158 + tx} ${yOut - sk * 6} Q${189 + tx} ${yc - sk * 10} ${220 + tx} ${yIn - sk * 6}" stroke="${L_HAIR}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
@@ -150,6 +165,7 @@
     const eye = (cx) => b > .7 ? `<path d="M${cx - 16} 194 Q${cx} 200 ${cx + 16} 194" stroke="${C.ink}" stroke-width="8" fill="none" stroke-linecap="round"/>`
       : `<g transform="translate(${cx} 192) scale(1 ${(1 - b).toFixed(2)}) translate(${-cx} -192)"><ellipse cx="${(cx + lx).toFixed(1)}" cy="${(192 + ly).toFixed(1)}" rx="10" ry="${10 + clamp(f.ew) * 3}" fill="${C.ink}"/><circle cx="${(cx + lx + 4).toFixed(1)}" cy="${(188 + ly).toFixed(1)}" r="3.4" fill="#fff"/></g>`;
     s += eye(190 + tx) + eye(270 + tx);
+    const lid = clamp(f.lid || 0); if (lid > .02) for (const cx of [190 + tx, 270 + tx]) s += `<path d="M${cx - 20} ${178} H${cx + 20} V${(178 + 26 * lid).toFixed(1)} Q${cx} ${(184 + 26 * lid).toFixed(1)} ${cx - 20} ${(178 + 26 * lid).toFixed(1)}Z" fill="${L_SKIN}"/><path d="M${cx - 18} ${(178 + 26 * lid).toFixed(1)} Q${cx} ${(184 + 26 * lid).toFixed(1)} ${cx + 18} ${(178 + 26 * lid).toFixed(1)}" stroke="${C.ink}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
     s += `<path d="M${230 + tx * 1.3} 210 Q${220 + tx * 1.3} 240 ${227 + tx * 1.3} 252 Q${235 + tx * 1.3} 256 ${242 + tx * 1.3} 250" stroke="#B07850" stroke-width="6" fill="none" stroke-linecap="round"/>`;
     const o = clamp(f.o + talk * .55, 0, 1.2);
     // smirk = mouth shifted to one side and rotated
@@ -161,35 +177,62 @@
     return s;
   }
   // pose like marzouq; plus calc: 'L'|'R'|null (calculator in that hand), chalk: 'L'|'R'|null
-  function lulu(p) {
+  function hassouba(p) {
     const pr = (side) => p.calc === side ? (q) => `<g transform="translate(${q.wx.toFixed(1)} ${(q.wy - 40).toFixed(1)}) rotate(${side === 'L' ? 8 : -8})">${CALC}</g><circle cx="${q.wx.toFixed(1)}" cy="${q.wy.toFixed(1)}" r="24" fill="${L_SKIN}"/>` : p.chalk === side ? CHALK : null;
     const la = arm(150, 398, -1, p.la || [10, 4], L_GREEN, '#0E5C3D', L_SKIN, pr('L')), ra = arm(310, 398, 1, p.ra || [10, 4], L_GREEN, '#0E5C3D', L_SKIN, pr('R'));
     const lg = p.walk == null ? 0 : Math.sin(p.walk);
-    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 340)">${L_HEAD}${L_FRINGE}${luluFace(p.face || EX.smirk, p.look || [0, 0], p.blink || 0, p.turn || 0, p.talk || 0)}</g>`;
+    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 340)">${L_HEAD}${L_FRINGE}${hassoubaFace(p.face || EX.smirk, p.look || [0, 0], p.blink || 0, p.turn || 0, p.talk || 0)}</g>`;
     // hair back must be behind the body: draw a copy of the back hair first
     const inner = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 340)">${L_HAIR_BACK}</g>${L_LEGS(lg)}${L_TORSO}${la.sleeve}${ra.sleeve}${la.hand}${ra.hand}${head}`;
     return place(inner, p);
   }
 
-  // ---------- MOTHER: in the doorway, mostly in the warm shadow of the house; we see her sleeves and hands ----------
-  // p: {x,y,k, la, ra (arms reaching to the right), lean}
+  // ---------- UMM MARZOUQ «أم مرزوق»: natural proportions (head like Hassouba's), warm smile, bun with a grey streak, cardigan, gold bangles ----------
+  // p: pose like marzouq (x,y,k,la,ra,face,blink,talk,look,tilt,lean,breath,walk) + prop/propTop (svg in box coords) + bag (handbag on the screen-left arm)
   function mother(p) {
-    const DR = '#8C3B47', DRD = '#6E2C37', S = '#C68E63';
-    const pat = (q) => '';
-    const la = arm(205, 400, 1, p.la || [20, 40], DR, DRD, S), ra = arm(270, 400, 1, p.ra || [20, 40], DR, DRD, S);
-    const bang = (q) => `<ellipse cx="${(q.wx - 18).toFixed(1)}" cy="${q.wy.toFixed(1)}" rx="8" ry="20" fill="none" stroke="#F5B400" stroke-width="6"/>`;
-    const inner = `<path d="M150 390 Q130 560 120 735 L350 735 Q345 560 320 390 Q235 350 150 390 Z" fill="${DR}"/>
-     ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${170 + (i % 3) * 60}" cy="${470 + Math.floor(i / 3) * 120}" r="9" fill="#E8B04B" opacity=".55"/>`).join('')}
-     <circle cx="232" cy="118" r="34" fill="#3A2A24"/><path d="M226 92 Q236 104 232 132" stroke="#B9AFA8" stroke-width="7" fill="none"/>
-     <path d="M232 140 Q176 140 172 222 Q172 300 232 316 Q292 300 292 222 Q288 140 232 140Z" fill="${S}"/>
-     <path d="M168 230 Q160 140 232 132 Q304 140 296 230 Q290 180 262 168 Q232 186 196 168 Q172 182 168 230Z" fill="#3A2A24"/>
-     <path d="M196 238 Q210 230 220 238 M246 238 Q256 230 270 238" stroke="#5A3A2A" stroke-width="6" fill="none" stroke-linecap="round"/>
-     <ellipse cx="196" cy="262" rx="14" ry="8" fill="#E58F7B" opacity=".35"/><ellipse cx="268" cy="262" rx="14" ry="8" fill="#E58F7B" opacity=".35"/>
-     <path d="M210 276 Q232 292 256 276" stroke="#7A2E2E" stroke-width="7" fill="none" stroke-linecap="round"/>
-     <circle cx="172" cy="252" r="7" fill="#F5B400"/><circle cx="292" cy="252" r="7" fill="#F5B400"/>
-     <path d="M150 400 Q180 340 232 350 Q290 340 320 400 L300 470 Q232 430 168 470Z" fill="#D9C6A5"/>
-     ${la.sleeve}${ra.sleeve}${p.prop || ''}${la.hand}${bang(la.p)}${ra.hand}${bang(ra.p)}${p.propTop || ''}`;
+    const DR = '#B4505E', DRD = '#8C3B47', CG = '#EAD7B5', CGD = '#D2BC95', S = '#C68E63', H = '#3A2A24', f = p.face || EX.happy, b = clamp(p.blink || 0), lk = p.look || [0, 0];
+    const la = arm(162, 408, -1, p.la || [14, 6], CG, CGD, S), ra = arm(298, 408, 1, p.ra || [14, 6], CG, CGD, S);
+    const bang = (q) => `<ellipse cx="${q.wx.toFixed(1)}" cy="${(q.wy - 16).toFixed(1)}" rx="20" ry="7" fill="none" stroke="#F5B400" stroke-width="5"/><ellipse cx="${q.wx.toFixed(1)}" cy="${(q.wy - 24).toFixed(1)}" rx="19" ry="6" fill="none" stroke="#FFC72C" stroke-width="4"/>`;
+    const lg = p.walk == null ? 0 : Math.sin(p.walk);
+    const legs = `<g transform="rotate(${(lg * 10).toFixed(1)} 200 600)"><rect x="182" y="600" width="38" height="110" rx="16" fill="${S}"/><ellipse cx="196" cy="714" rx="34" ry="14" fill="#5A2A30"/></g><g transform="rotate(${(-lg * 10).toFixed(1)} 260 600)"><rect x="240" y="600" width="38" height="110" rx="16" fill="${S}"/><ellipse cx="264" cy="714" rx="34" ry="14" fill="#5A2A30"/></g>`;
+    const dress = `<path d="M160 392 Q230 362 300 392 L338 662 Q230 690 122 662 Z" fill="${DR}"/>${[[180, 470], [250, 455], [205, 560], [280, 545], [165, 625], [235, 640], [300, 615]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="9" fill="#F3C1B8"/><circle r="4" fill="#E8B04B"/></g>`).join('')}
+      <path d="M160 392 Q186 380 206 384 L196 664 Q150 664 122 656 Z" fill="${CG}"/><path d="M300 392 Q274 380 254 384 L264 664 Q310 664 338 656 Z" fill="${CG}"/><path d="M206 384 L196 664 M254 384 L264 664" stroke="${CGD}" stroke-width="5"/>
+      ${[440, 500, 560].map(y => `<circle cx="${(200 - (y - 400) * .014).toFixed(1)}" cy="${y}" r="5" fill="${CGD}"/>`).join('')}`;
+    const neck = `<rect x="208" y="318" width="44" height="66" rx="16" fill="#B9825A"/>`;
+    const hairBack = `<circle cx="230" cy="92" r="40" fill="${H}"/><path d="M214 66 Q232 58 246 70" stroke="#B9AFA8" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M146 226 Q136 110 230 104 Q324 110 314 226 L318 290 Q300 236 300 200 L160 200 Q160 236 142 290Z" fill="${H}"/>`;
+    const headSk = `<path d="M150 196 Q150 112 230 112 Q310 112 310 196 L310 244 Q310 330 230 334 Q150 330 150 244 Z" fill="${S}"/>`;
+    const fringe = `<path d="M148 214 Q140 118 230 112 Q320 118 312 214 Q300 160 268 148 Q236 168 204 146 Q166 158 148 214Z" fill="${H}"/><path d="M190 140 Q212 126 240 132" stroke="#B9AFA8" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    const tx = (p.turn || 0) * 12, lx = lk[0] * 6, ly = lk[1] * 5;
+    const eye = (cx) => f.eh > .5 || b > .7 ? `<path d="M${cx - 15} 214 Q${cx} 200 ${cx + 15} 214" stroke="${C.ink}" stroke-width="7" fill="none" stroke-linecap="round"/>` : `<g transform="translate(${cx} 210) scale(1 ${(1 - b).toFixed(2)}) translate(${-cx} -210)"><ellipse cx="${(cx + lx).toFixed(1)}" cy="${(210 + ly).toFixed(1)}" rx="10" ry="12" fill="${C.ink}"/><circle cx="${(cx + lx + 4).toFixed(1)}" cy="${(206 + ly).toFixed(1)}" r="3.4" fill="#fff"/></g>`;
+    const face = `<path d="M${172 + tx} ${184 + f.by} Q${192 + tx} ${174 + f.by} ${212 + tx} ${182 + f.by} M${248 + tx} ${182 + f.by} Q${268 + tx} ${174 + f.by} ${288 + tx} ${184 + f.by}" stroke="#5A3A2A" stroke-width="7" fill="none" stroke-linecap="round"/>
+      ${eye(192 + tx)}${eye(268 + tx)}<path d="M${175 + tx} 222 q-6 6 -4 12 M${285 + tx} 222 q6 6 4 12" stroke="#A8724C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="${186 + tx}" cy="250" rx="18" ry="10" fill="#E58F7B" opacity=".45"/><ellipse cx="${274 + tx}" cy="250" rx="18" ry="10" fill="#E58F7B" opacity=".45"/>
+      <path d="M${230 + tx * 1.3} 222 Q${222 + tx * 1.3} 246 ${228 + tx * 1.3} 256 Q${236 + tx * 1.3} 259 ${242 + tx * 1.3} 253" stroke="#9E6B45" stroke-width="5" fill="none" stroke-linecap="round"/>
+      ${mouth(230 + tx, 282, 62 * (f.mw || 1), f.s, clamp(f.o + (p.talk || 0) * .5, 0, 1))}
+      <circle cx="150" cy="252" r="7" fill="#F5B400"/><circle cx="310" cy="252" r="7" fill="#F5B400"/>`;
+    const bag = p.bag ? (q) => `<path d="M${(q.wx - 26).toFixed(1)} ${(q.wy + 6).toFixed(1)} Q${q.wx.toFixed(1)} ${(q.wy - 30).toFixed(1)} ${(q.wx + 26).toFixed(1)} ${(q.wy + 6).toFixed(1)}" stroke="#5A2A30" stroke-width="7" fill="none"/><rect x="${(q.wx - 46).toFixed(1)}" y="${(q.wy + 4).toFixed(1)}" width="92" height="74" rx="14" fill="#7A3A2A"/><rect x="${(q.wx - 10).toFixed(1)}" y="${(q.wy + 20).toFixed(1)}" width="20" height="12" rx="3" fill="#E8B04B"/>` : '';
+    const head = `<g transform="rotate(${(p.tilt || 0).toFixed(2)} 230 330)">${hairBack}${headSk}${fringe}${face}</g>`;
+    const inner = `${legs}${dress}${neck}${la.sleeve}${ra.sleeve}${p.prop || ''}${la.hand}${bang(la.p)}${bag ? bag(la.p) : ''}${ra.hand}${bang(ra.p)}${p.propTop || ''}${head}`;
     return { svg: place(inner, p), la: la.p, ra: ra.p };
+  }
+  // ---------- ABU SHUKRI «أبو شكري»: the shawarma neighbour (silent sight gag for now): paper cook hat, big moustache, belly ----------
+  // p: pose (x,y,k,laugh 0..1, shake, ra/la, shawarma: bool)
+  function abuShukri(p) {
+    const S = '#D9A27B', W = '#FAFAF7', lgh = clamp(p.laugh || 0), h = p.shake || 0;
+    const la = arm(132, 420, -1, p.la || [14, 6], W, '#E4E3E8', S), ra = arm(328, 420, 1, p.ra || [14, 6], W, '#E4E3E8', S, p.shawarma ? (q) => `<g transform="translate(${q.wx.toFixed(1)} ${(q.wy - 40).toFixed(1)}) rotate(-20)"><path d="M-22 -60 L22 -60 L18 40 L-18 40Z" fill="#E8C27A"/><path d="M-22 -60 Q0 -80 22 -60" fill="#8A4520"/><path d="M-18 0 L18 0 L18 40 L-18 40Z" fill="#FAFAF7"/><circle cy="18" r="22" fill="${S}"/></g>` : null);
+    const inner = `<path d="M110 420 Q230 360 350 420 L372 640 Q230 690 88 640 Z" fill="${W}"/><path d="M120 560 Q230 600 340 560 L352 650 Q230 690 108 650Z" fill="#F0E6D6"/><rect x="200" y="330" width="60" height="70" rx="18" fill="#C48B64"/>
+      <path d="M150 600 L310 600 L318 720 L142 720Z" fill="#2E2C47"/>
+      ${la.sleeve}${ra.sleeve}${la.hand}${ra.hand}
+      <g transform="translate(${(Math.sin(h * 40) * 4).toFixed(1)} ${(Math.abs(Math.sin(h * 40)) * -6).toFixed(1)}) rotate(${(lgh * -6).toFixed(1)} 230 330)">
+      <path d="M128 200 Q128 96 230 96 Q332 96 332 200 L332 240 Q332 352 230 352 Q128 352 128 240 Z" fill="${S}"/><ellipse cx="128" cy="226" rx="20" ry="28" fill="#C48B64"/><ellipse cx="332" cy="226" rx="20" ry="28" fill="#C48B64"/>
+      <path d="M132 200 Q132 140 150 128 L150 196Z M328 200 Q328 140 310 128 L310 196Z" fill="#2B211C"/>
+      <path d="M140 120 L320 120 L310 40 Q290 10 260 30 Q230 0 200 30 Q170 10 150 40Z" fill="${W}" stroke="#E4E3E8" stroke-width="4"/><rect x="136" y="106" width="188" height="26" rx="8" fill="${W}" stroke="#E4E3E8" stroke-width="4"/>
+      <path d="M166 170 Q190 158 212 168 M248 168 Q270 158 294 170" stroke="#2B211C" stroke-width="11" fill="none" stroke-linecap="round"/>
+      ${lgh > .4 ? `<path d="M170 200 Q190 186 210 200 M250 200 Q270 186 290 200" stroke="${C.ink}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M160 214 q-8 10 -2 18 M300 214 q8 10 2 18" stroke="#7FC8F8" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<circle cx="190" cy="200" r="10" fill="${C.ink}"/><circle cx="270" cy="200" r="10" fill="${C.ink}"/>`}
+      <ellipse cx="230" cy="236" rx="22" ry="18" fill="#C48B64"/>
+      ${mouth(230, 286, 90, 1, .3 + lgh * 1.0)}
+      <path d="M160 262 Q196 236 230 254 Q264 236 300 262 Q296 280 268 272 Q246 264 230 270 Q214 264 192 272 Q164 280 160 262Z" fill="#2B211C"/></g>`;
+    return place(inner, p);
   }
 
   // ---------- extras: customers, gold bundle, sparkles, cups ----------
@@ -223,6 +266,6 @@
     if (steam > .02) for (let i = 0; i < 3; i++) { const ph = (t * .9 + i / 3) % 1; s += `<path d="M${-10 + i * 10} ${-44 - ph * 60} q-8 -12 0 -24 q8 -12 0 -24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="${(steam * Math.sin(ph * Math.PI) * .8).toFixed(2)}"/>`; }
     return s + `</g>`;
   }
-  const api = { C, EX, ex, kf, mix, ease, clamp, lerp, marzouq, lulu, mother, person, gold, sparkle, fenjan, mouth, place, armPts };
+  const api = { C, EX, ex, kf, mix, ease, clamp, lerp, marzouq, hassouba, mother, abuShukri, ik, person, gold, sparkle, fenjan, mouth, place, armPts };
   if (typeof module !== 'undefined') module.exports = api; else root.RIG = api;
 })(typeof window !== 'undefined' ? window : globalThis);

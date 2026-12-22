@@ -1,0 +1,43 @@
+{
+ "frames": 1306,
+ "rules": {
+  "zones": {
+   "top": [
+    120,
+    420
+   ],
+   "mid": [
+    420,
+    1330
+   ],
+   "bot": [
+    1330,
+    1500
+   ]
+  },
+  "safe": [
+   40,
+   100,
+   1040,
+   1720
+  ],
+  "max_visible": 2
+ },
+ "max_visible_seen": 2,
+ "frames_with_element": {
+  "hook": 24,
+  "caption": 971,
+  "plate": 806,
+  "tag1": 44,
+  "tag2": 33,
+  "tag3": 47,
+  "tag4": 75,
+  "calc": 62,
+  "rule": 135,
+  "yutba": 35,
+  "end-title": 80,
+  "end-follow": 80
+ },
+ "violations": 0,
+ "list": []
+}
