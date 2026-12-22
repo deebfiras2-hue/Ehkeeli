@@ -37,16 +37,17 @@ FZ = dict(by=0, bt=0, ang=0, eh=0, ew=0, lid=0, s=.35, o=0, mw=.9, sk=0, sq=0, p
 X = lambda n, **o: {**FZ, **EX[n], **o}
 def bx(p, z=.75): return [(p[0] - 230) * .0098, -.15 + (395 - p[1]) * .0098, z]
 # ---------- scene ----------
-reset(); sc = setup(int(arg('--w', 720)), int(arg('--w', 720)) * 16 // 9, int(arg('--spp', 5)), bg='#F4F1F4', bgk=.62, threads=int(arg('--threads', 0))); cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 3; cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = 1; cy.transparent_max_bounces = 6; cy.seed = 3; sc.cycles_curves.shape = 'RIBBONS'; sc.cycles_curves.subdivisions = 2
+reset(); sc = setup(int(arg('--w', 720)), int(arg('--w', 720)) * 16 // 9, int(arg('--spp', 5)), bg='#F4F1F4', bgk=.62, threads=int(arg('--threads', 0))); cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 3; cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = 1; cy.transparent_max_bounces = 6; cy.seed = 3; cy.pixel_filter_type = 'BLACKMAN_HARRIS'; cy.filter_width = 1.1; sc.cycles_curves.shape = 'RIBBONS'; sc.cycles_curves.subdivisions = 2
 META = '--meta' in sys.argv
 J, M, H, LL = judge(), marzouq(), hassouba(), landlord(); SK, CL, TG = sack(), cloud(), teaglass(); RM, WL, KT = Room(), Wall(), Kitchen()
 for m in bpy.data.materials:
+    m.cycles.emission_sampling = 'NONE'
     for n in m.node_tree.nodes:
         if n.type == 'BSDF_PRINCIPLED' and n.inputs['Subsurface Weight'].default_value > 0: n.subsurface_method = 'BURLEY'
     if m.name.startswith('hair'):
         N, L = m.node_tree.nodes, m.node_tree.links; h = next((n for n in N if n.type == 'BSDF_HAIR_PRINCIPLED'), None)
         if h: b = N.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = h.inputs['Color'].default_value; b.inputs['Roughness'].default_value = .36; b.inputs['Specular IOR Level'].default_value = .7; L.new(b.outputs[0], next(n for n in N if n.type == 'OUTPUT_MATERIAL').inputs[0])
-cam = Cam(26); key = area((0, 0, 1), (0, 0, 0), 4, 1, '#FFF1E0'); fil = area((0, 0, 1), (0, 0, 0), 5, 1, '#C4DAFF'); rim = area((0, 0, 1), (0, 0, 0), 3, 1, '#FFD9A0'); bgk = bpy.context.scene.world.node_tree.nodes['Background'].inputs[1]
+cam = Cam(26); key = area((0, 0, 1), (0, 0, 0), 4, 1, '#FFF1E0'); fil = area((0, 0, 1), (0, 0, 0), 5, 1, '#C4DAFF'); rim = area((0, 0, 1), (0, 0, 0), 3, 1, '#FFC98A'); bgk = bpy.context.scene.world.node_tree.nodes['Background'].inputs[1]
 P = dict(gavel=gavel(J.body), jplate=plate(J.body), mfan=fan(M.body), mplate=plate(M.body), sponge=rbox(.5, .3, .28, mat('#FFC928', .9, bump=(16, .8)), M.body, .06), calc=calc(H.body), chalk=tube([(0, -.05, 0), (0, .38, 0)], .05, mat('#FFFFFF', .8), H.body), keys=keys(LL.body), lfan=fan(LL.body), sfan=fan(SK.body), cfan=fan(CL.g))
 ALLP = [J.g, M.g, H.g, LL.g, SK.g, CL.g, TG.g, CL.hand, CL.bolt, RM.g, WL.g, KT.g]
 def show(o, v):
@@ -61,9 +62,14 @@ def fixhands(h, p):  # after show(): only the right hand shape is visible
     for sd, o, hh, HD, cuff in h.arms:
         for kk, q in HD.items(): q.hide_render = kk != p.get('hL' if sd < 0 else 'hR', 'open')
 FACES = []
-OWN = {}
+OWN = {}; NOW = [0.]
+def act(h, p):
+    """living performance on top of the poses: weight shifts, head accents on the voice, breathing, hair that follows"""
+    T = NOW[0]; t = p.get('talk', 0); i = [J, M, H, LL].index(h) * 1.7; p['nod'] = p.get('nod', 0) - .07 * t + .025 * math.sin(T * 2.1 + i); p['turn'] = p.get('turn', 0) + (.07 * math.sin(T * 3.4 + i) if t > .05 else .025 * math.sin(T * 1.1 + i)); p['tilt'] = p.get('tilt', 0) + 2.2 * math.sin(T * 4.1 + i) * min(1, t * 2); p['lean'] = p.get('lean', 0) + 1.2 * math.sin(T * 1.6 + i); p['sq'] = p.get('sq', 0) + .006 * math.sin(T * 2.6 + i) - .012 * t; f = p['face'] = dict(p['face']); f['by'] = f.get('by', 0) - 5 * t
+    for k, d in (('L', 1), ('R', -1)): p[k] = [p[k][0], p[k][1] + .03 * math.sin(T * 2.6 + i + d) + .05 * t * math.sin(T * 7 + d), p[k][2]]
+    if hasattr(h, 'sway'): h.sway.rotation_euler = (.03 * math.sin(T * 5 + 1) * (.4 + t), 0, .03 * math.sin(T * 4.1 - .6) * (.4 + t) - .02 * math.sin(T * 1.6))
 def human(h, p):
-    p['blink'] = 0 if p['face'].get('pop', 0) > .2 else p.get('blink', 0); show(h.g, True); h.pose(p); [show(P[n], False) for n in OWN[h]];  fixhands(h, p); FACES.append((p['x'], p['y'] + p.get('jump', 0) + 1.3 * p.get('k', 1), p.get('z', 0) + .5, p.get('k', 1), h))
+    p['blink'] = 0 if p['face'].get('pop', 0) > .2 else p.get('blink', 0); act(h, p); show(h.g, True); h.pose(p); [show(P[n], False) for n in OWN[h]];  fixhands(h, p); FACES.append((p['x'], p['y'] + p.get('jump', 0) + 1.3 * p.get('k', 1), p.get('z', 0) + .5, p.get('k', 1), h))
 OWN.update({J: ('gavel', 'jplate'), M: ('mfan', 'mplate', 'sponge'), H: ('calc', 'chalk'), LL: ('keys', 'lfan')})
 def thing(h, p): show(h.g, True); h.pose(p); fixhands(h, p)
 # ================= judge =================
@@ -150,8 +156,8 @@ def pile(T):
     v = c01((T - RAIN - .34) / (RN * .035))
     for g in GR:
         if T >= g['m']: v = g['v1']
-    n = round(v * 24); [show(o, i < n) for i, o in enumerate(WL.pile)]
-    for i, o in enumerate(WL.rain): u = (T - RAIN - i * .035) / .42; show(o, 0 < u < 1); (0 < u < 1) and put(o, (SXW + lerp((rnd(i) - .5) * 7.4, (rnd(i + 3) - .5) * .4, Ez['io'](u)), lerp(7.4, 2.7 + min(12, i * .5) * .16, u * u), .9), (u * 5, u * 3, u * 5 * (1 if i % 2 else -1)))
+    n = math.ceil(v * 8 - .01); [show(o, i < n) for i, o in enumerate(WL.pile)]
+    for i, o in enumerate(WL.rain): u = (T - RAIN - i * .035) / .42; show(o, 0 < u < 1); (0 < u < 1) and put(o, (SXW + lerp((rnd(i) - .5) * 7.4, (rnd(i + 3) - .5) * .4, Ez['io'](u)), lerp(7.4, 2.8 + min(12, i * .5) * .16, u * u), .9), (u * 5, u * 3, u * 5 * (1 if i % 2 else -1)))
 def drops(D, T, x, y, z, on):
     for i, o in enumerate(D): q = (T * 1.3 + (0, .5, .33, .83)[i]) % 1; s = 1 if i % 2 else -1; show(o, on); on and put(o, (x + s * (1.12 + .55 * q), y + .35 * q - 1.7 * q * q, z + .5), k=1.15 - q * .6)
 # ================= camera, light =================
@@ -179,16 +185,16 @@ def camera(T):
     sx = sy = 0
     for t0, a in [(G0, .10), (H1 + .05, .08), (GR[3]['m'], .06), (OFF, .1), (TOTAL, .1), (G1, .09), (G2, .09), (CAGE + .02, .15), (G3, .1), (MOM + .1, .07), (FALL + .5, .1)]:
         if t0 < T < t0 + .35: k = a * (1 - (T - t0) / .35); sx += math.sin(T * 45) * k + math.sin(T * 76 + 1) * k * .5; sy += math.cos(T * 58) * k * .6
-    w = wob(.04); sx += w[0]; sy += w[1]; e = [c[0][0] + sx, c[0][1] + sy, c[0][2]]; q_ = [c[1][0] + sx, c[1][1] + sy, c[1][2]]; cam.fov(f); cam.look(e, q_)
+    w = wob(.04); sx += w[0]; sy += w[1]; e = [c[0][0] + sx, c[0][1] + sy, c[0][2]]; q_ = [c[1][0] + sx, c[1][1] + sy, c[1][2]]; cam.fov(f); cam.look(e, q_); D = cam.c.dof; D.use_dof = s in 'JMHS' or bool(q); D.focus_distance = math.dist(e, q_) - (1.0 if s != 'J' else -.1); D.aperture_fstop = .12 if s in 'MH' else .15
     if s == 'wall' and c[0][0] == 0 and not q: F = 960 / math.tan(math.radians(f / 2)); d = e[2] - BZ; k = F / d * U * BK; AFF = [k, 540 + F / d * (0 - e[0]), 960 - F / d * (CY - e[1])]  # v9 board px -> screen: x = k*(px-4500)+AFF1, y = k*(px-1090)+AFF2
     dist = e[2] - q_[2]; return s, q, e, q_, f
 def aim(o, loc, tg, pw, size): o.data.energy = pw; o.data.size = size; a = Vector((loc[0], -loc[2], loc[1])); b = Vector((tg[0], -tg[2], tg[1])); o.location = a; o.rotation_euler = (b - a).to_track_quat('-Z', 'Y').to_euler()
 def light(T, s, q, e, tg):
     k = 1.; w = s == 'W' or s == 'wall' and AFF is not None; r = 2.1 if w else 1.15 if s != 'S' else 1.3; off = 1; x, y, z = tg; z += 1.5 if s == 'wall' and w else 0
     if OFF < T < OFF + .62: d = T - OFF; off = .05 if d < .08 or .16 < d < .5 else .75
-    aim(key, (x - 5 * r, y + 6.5 * r, z + 8 * r), (x, y + .5, z), 1750 * r * r * off * (.52 if s == 'S' else 1), 4 * r); aim(fil, (x + 7 * r, y + 2.5 * r, z + 6.5 * r), (x, y, z), 420 * r * r * max(off, .12), 5 * r); aim(rim, (x + 3.5 * r, y + 7 * r, z - 2.2), (x, y + 1, z + .5), 700 * r * r * off, 3 * r); bgk.default_value = .62 * max(off, .1)
+    aim(key, (x - 5 * r, y + 6.5 * r, z + 8 * r), (x, y + .5, z), 1950 * r * r * off * (.52 if s == 'S' else 1), 4 * r); aim(fil, (x + 7 * r, y + 2.5 * r, z + 6.5 * r), (x, y, z), 300 * r * r * max(off, .12), 5 * r); aim(rim, (x + 3.5 * r, y + 7 * r, z - 2.2), (x, y + 1, z + .5), 1150 * r * r * off, 3 * r); bgk.default_value = .46 * max(off, .1)
 def set_frame(T):
-    FACES.clear(); s, q, e, tg, f = camera(T); light(T, s, q, e, tg); room = s in 'JMHW'; wall = s == 'wall'; show(RM.g, room); show(WL.g, wall); show(KT.g, s == 'S')
+    NOW[0] = T; FACES.clear(); s, q, e, tg, f = camera(T); light(T, s, q, e, tg); room = s in 'JMHW'; wall = s == 'wall'; show(RM.g, room); show(WL.g, wall); show(KT.g, s == 'S')
     if room:
         [show(o, False) for o in (LL.g, SK.g, CL.g, TG.g, CL.hand, CL.bolt)]; jv = s in 'JW' or s == 'M'
         if jv: judge_at(T, dict(x=0, y=1.32, z=-.9))

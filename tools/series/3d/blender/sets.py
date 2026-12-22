@@ -36,13 +36,20 @@ class Room:
         rbox(6.4, .3, 1.9, W3, g, .1, loc=(0, .55, .2)); rbox(6, 5, 1.5, W1, g, .1, loc=(0, FY + 2.55, .2))
         for x, w in ((-2, 1.7), (0, 1.9), (2, 1.7)): rbox(w, 3.5, .14, W2, g, .07, loc=(x, FY + 2.05, .98)); rbox(w - .4, 3.1, .1, W1, g, .05, loc=(x, FY + 2.05, 1.05))
         rbox(3.5, .66, .14, GOLD, g, .07, loc=(0, .04, 1.05)); quad(3.3, .5, imgmat(T_ + 'plate.png', rough=.5), g, loc=(0, .04, 1.125)); cyl(.6, .55, .16, W2, g, loc=(1.15, .78, .6))
+        for x in (-4.45, 4.45): # brass wall lamps
+            e = group(g, (x, 4.1, -4.3)); cyl(.3, .3, .12, GOLD, e, rot=(1.57, 0, 0)); tube([(0, 0, .05), (0, -.3, .45), (0, -.05, .7), (0, .25, .7)], .06, GOLD, e, 12, n=20); lathe([(.12, .2), (.3, .3), (.33, .36), (.1, .3)], GOLD, e, 28, loc=(0, 0, .7)); sphere((.36, .42, .36), mat('#FFE0A0', .4, emit=2.2), e, loc=(0, .72, .7))
+        for x in (-9.2, 9.2): rbox(3, 5, .2, W2, g, .08, loc=(x, 5.2, -4.3)); rbox(2.5, 4.5, .1, mat('#2F5D50', .7, noise=.3, bump=(2, .2)), g, loc=(x, 5.2, -4.18))
+        for x in (-4.9, 4.9): # velvet banners with a gold rail
+            a_ = np.linspace(-.8, .8, 40); V_ = np.vstack([np.c_[a_ + x, 0 * a_ + y, -4.15 + .09 * np.sin(a_ * 16)] for y in np.linspace(11.5, 6.0, 8)]); mesh(V_, grid_faces(8, 40, False), mat('#8E1F2B', .7, sheen=.8), g); rbox(1.7, .14, .16, GOLD, g, .04, loc=(x, 6.0, -4.1))
         s.docks = group(g); dock(s.docks, MX, DZ + 1, 3); dock(s.docks, HX, DZ + 1, 3)
-        s.heads = []; C = ['#2F6FA8', '#D06A3B', '#6C5B9E', '#1E8A67', '#B23A48']; Hh = ['#231913', '#4A342A', '#14111C', '#7A6A5E', '#2A1A14']
+        HM_ = [hairmat(c, .35) for c in ('#2B1D15', '#5A3B2A', '#17131F', '#8A7565', '#38211A')]; s.heads = []; C = ['#2F6FA8', '#D06A3B', '#6C5B9E', '#1E8A67', '#B23A48']; Hh = ['#231913', '#4A342A', '#14111C', '#7A6A5E', '#2A1A14']
         for i in range(9):
             q = group(g, (-6.2 + i * 1.55, FY + .8 + (i % 2) * .2, 7.4)); hm = mat(Hh[i % 5], .6, bump=(9, .9, (6, 1, 6))); sphere((.62, .68, .62), mat('#D9A27B', .5, sss=.2) if i in (3, 6) else hm, q); lathe(spline([(.3, -.62), (.75, -.9), (1.02, -1.5), (1.1, -2.6)], 20), mat(C[i % 5], .85, sheen=.4), q, 40, (1, .7))
             if i == 6: cyl(.6, .56, .7, mat('#FFFFFF', .8), q, loc=(0, .75, 0)); [sphere(.34, mat('#FFFFFF', .8), q, 20, 14, loc=(math.cos(k * 1.26) * .36, 1.15, math.sin(k * 1.26) * .36)) for k in range(5)]
             elif i % 3 == 1: sphere((.68, .85, .55), hm, q, loc=(0, -.4, .14))
             elif i == 3: lathe([(.02, .72), (.35, .66), (.6, .35), (.66, .05), (.64, -.2)], mat('#8A3B2E', .85, bump=(20, .4)), q, 40)
+            if i not in (3, 6): # real hair on the public
+                n = 2600; u = rng.uniform(-.5, 1, n); ph = rng.uniform(0, 6.283, n); d = np.c_[np.sqrt(1 - u * u) * np.cos(ph), u, np.sqrt(1 - u * u) * np.sin(ph)]; lg = 1.0 if i % 3 == 1 else .3; g_ = np.linspace(0, 1, 6)[None, :, None]; w = np.sin(ph * 13) * .1; dv = np.c_[w, -1 + 0 * u, w * .5] + d * (.55 if lg < .5 else .25); Strands(n, 6, HM_[i % 5], q, .012, .5).set(d[:, None] * [.63, .7, .63] + (g_ * dv[:, None] * [1, 1, 1] + g_ ** 2 * [0, -.35, 0]) * lg * rng.uniform(.6, 1.1, (n, 1, 1)))
             s.heads.append(q)
         s.cage = cage(group(g)); s.burst = quad(17, 17, imgmat(T_ + 'burst.png', 1.15), g, loc=(HX, .2, DZ - 1.9)); s.sparks = [tube([(0, -.16, 0), (0, .16, 0)], .05, mat('#FFC61A', .4, emit=1.2), g, 10) for _ in range(7)]
         s.gold = goldbag(g); s.cup = cup(g); s.drops = [sphere((.09, .13, .09), mat('#7CC9FF', .05, coat=1), g, 18, 12) for _ in range(4)]
@@ -87,8 +94,8 @@ class Wall:
         rbox(4.5, .14, .8, W3, g, .05, loc=(-2, y0 - .32, BZ + .4)); [tube([(x, y0 - .2, BZ + .5), (x + .5, y0 - .2, BZ + .5)], .06, mat(c, .8), g, 10) for x, c in ((-3.6, '#FFFFFF'), (-2.6, '#FFD23F'), (-1.6, '#FF9AA2'))]
         s.dock = group(g); dock(s.dock, PX(4425), 2.1, 3.3, 0, .95, 1.0)
         s.stool = st = group(g, (PX(4634), 0, .4)); cyl(.8, .8, .22, mat('#F0B429', .4, coat=.4), st, bev=.08, loc=(0, 2.45, 0)); [tube([(sx * .45, 2.4, sz * .45), (sx * .68, 0, sz * .68)], .09, W1, st, 12) for sx in (-1, 1) for sz in (-1, 1)]; [tube([(-.6, .85, z), (.6, .85, z)], .06, W1, st, 10) for z in (-.6, .6)]
-        s.pile = [bill(st, 1.3, loc=(rng.uniform(-.09, .09), 2.6 + i * .085, rng.uniform(-.05, .05)), rot=(-1.2, 0, rng.uniform(-.2, .2))) for i in range(24)]
-        for i, o in enumerate(s.pile): m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .05
+        s.pile = []; em = mat('#9FDCA8', .8, bump=(4, .9, (1, 30, 1))); bd = mat('#FFC928', .6)
+        for i in range(8): e = group(st, (rng.uniform(-.06, .06), 2.69 + i * .262, rng.uniform(-.05, .05)), (0, rng.uniform(-.16, .16), 0)); rbox(1.35, .25, .68, em, e, .02); quad(1.33, .66, imgmat(T_ + 'bill.png', rough=.75), e, loc=(0, .131, 0), rot=(-1.57, 0, 0)); rbox(.26, .272, .71, bd, e, .02); s.pile.append(e)
         s.rain = [bill(g, 1.15) for _ in range(26)]; s.cage = cage(group(g, (PX(4836), 0, 0)), 1.62, 7.0, 1.35); s.coins = [cyl(.17, .17, .05, W()[3], g, 24, .02) for _ in range(8)]; s.fbills = [bill(g, .9) for _ in range(8)]; s.drops = [sphere((.09, .13, .09), mat('#7CC9FF', .05, coat=1), g, 18, 12) for _ in range(4)]
 class Kitchen:
     def __init__(s):
@@ -98,6 +105,9 @@ class Kitchen:
                 if abs(i * q) < 1.6 and 2 <= j <= 4: continue
                 rbox(q - .07, q - .07, .16, T[int(r.choice(4, p=[.45, .3, .1, .15]))], g, .05, 3, loc=(i * q, j * q - 1, -2.85))
         w = mat('#FFFFFF', .4, coat=.3); nt = mat('#1D2360', .5, emit=.35); rbox(3.4, 3.6, .1, nt, g, loc=(0, 2.75, -2.82)); [rbox(a, b, .4, w, g, .06, loc=(x, y, -2.62 - (.03 if a > b else 0))) for a, b, x, y in ((3.9, .3, 0, 4.6), (3.9, .3, 0, .9), (.3, 3.9, -1.75, 2.75), (.3, 3.9, 1.75, 2.75), (.16, 3.6, 0, 2.75), (3.6, .16, 0, 2.75))]; sphere((.45, .45, .05), mat('#FFF1B8', .5, emit=1.6), g, loc=(1.0, 3.75, -2.74)); [sphere((.04, .04, .02), mat('#FFFFFF', .5, emit=2), g, 10, 6, loc=(x, y, -2.75)) for x, y in ((-1.1, 4.0), (-.5, 3.3), (-1.2, 2.2), (.6, 2.1), (.4, 4.1))]
+        for sx in (-1, 1):
+            rbox(2.5, .16, .8, wood('#A56C42'), g, .04, loc=(sx * 3.6, 2.2, -2.3))
+            for j in range(3): cyl(.24, .2, .5, mat(('#E0533D', '#F2B233', '#2F6FA8')[(j + (sx > 0)) % 3], .2, coat=1), g, loc=(sx * 3.6 + (j - 1) * .75, 2.55, -2.2)); mesh(tubev(np.c_[np.cos(np.linspace(0, 6.283, 30)) * .13, np.sin(np.linspace(0, 6.283, 30)) * .14, np.zeros(30)], .04, 8), grid_faces(30, 8), mat(('#E0533D', '#F2B233', '#2F6FA8')[(j + (sx > 0)) % 3], .2, coat=1), g, loc=(sx * 3.6 + (j - 1) * .75 + .27, 2.55, -2.2))
         top = mat('#F7F4EE', .15, coat=.8, noise=.03); rbox(16, .4, 3.0, top, g, .1, loc=(0, -1.95, 1.4)); cb = wood('#B97C3E', .4, (6, .5, 6)); cb2 = wood('#CC9150', .4, (6, .5, 6)); rbox(16, 7, 2.4, cb, g, loc=(0, -5.6, 1.4))
         for i in range(-3, 4): rbox(2.35, 4.9, .16, cb2, g, .09, loc=(i * 2.6, -4.95, 2.65)); rbox(1.75, 4.3, .12, cb, g, .08, loc=(i * 2.6, -4.95, 2.72)); sphere(.13, W()[3], g, 20, 14, loc=(i * 2.6 + .85, -3.6, 2.85))
         floor(g, -8.6, -2, 14); steel = mat('#D5DAE3', .12, 1); tube([(1.62, -1.8, .5), (1.62, -.4, .5), (1.45, .02, .6), (1.15, .08, .8), (1.0, -.25, .95)], .11, steel, g, 16, n=30); cyl(.2, .2, .16, steel, g, loc=(1.62, -1.7, .5))

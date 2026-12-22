@@ -78,11 +78,15 @@ class Human:
         lipc = np.array(hexc(s.o['lips'])) if s.o.get('lips') else sk * np.array([.95, .55, .52]); c = lerp(c, lipc, (H.lipmask * s.o.get('lipa', .75))[..., None])
         if s.o.get('dark'): m, col = s.o['dark'](d); c = lerp(c, np.array(hexc(col)), (m * (1 - H.lipmask))[..., None])
         inn = np.broadcast_to(np.array([.10, .008, .012]), (NI, NT, 3)).copy(); inn[-1] = lipc * .6; inn[-2] = lipc * .3; return np.vstack([inn.reshape(-1, 3), c.reshape(-1, 3)])
-    def scalp(s, n, k, m, rootmask, grow, r=.009, dyn=False, parent=None, tip=.35):
+    def scalp(s, n, k, m, rootmask, grow, r=.009, dyn=False, parent=None, tip=.35, cl=0., cln=170):
         """strands rooted on the head. rootmask(d)->0..1, grow(P,d,u)->points for u in 0..1 ; dyn = follows the jaw"""
-        H = s.H; d = H.d.reshape(-1, 3); w = rootmask(d); Pp = H.P; ar = np.linalg.norm(np.cross(np.gradient(Pp, axis=0), np.roll(Pp, -1, 1) - Pp), axis=-1).ravel(); w = w * ar; ix = rng.choice(len(w), n, p=w / w.sum()); j = rng.random((n, 2)); st = Strands(n, k, m, s.head, r, tip); q = dict(st=st, ix=ix, j=j, grow=grow, k=k, rnd=rng.random((n, 4)), dyn=dyn); s.fur.append(q); s.setfur(q); return q
+        H = s.H; d = H.d.reshape(-1, 3); w = rootmask(d); Pp = H.P; ar = np.linalg.norm(np.cross(np.gradient(Pp, axis=0), np.roll(Pp, -1, 1) - Pp), axis=-1).ravel(); w = w * ar; ix = rng.choice(len(w), n, p=w / w.sum()); j = rng.random((n, 2)); st = Strands(n, k, m, s.head, r, tip); q = dict(st=st, ix=ix, j=j, grow=grow, k=k, rnd=rng.random((n, 4)), dyn=dyn); q['cl'] = cl; q['lead'] = rng.choice(n, min(n, cln), replace=False); s.fur.append(q); s.setfur(q); return q
     def setfur(s, q):
-        P = s.H.P.reshape(-1, 3); D = s.H.d.reshape(-1, 3); i = q['ix']; r, c = i // NT, i % NT; i2 = np.minimum(r + 1, NR - 1) * NT + c; i3 = r * NT + (c + 1) % NT; j = q['j']; p = P[i] + (P[i2] - P[i]) * j[:, :1] + (P[i3] - P[i]) * j[:, 1:]; d = D[i] + (D[i2] - D[i]) * j[:, :1] + (D[i3] - D[i]) * j[:, 1:]; q['st'].set(q['grow'](p, d, np.linspace(0, 1, q['k']), q['rnd']))
+        P = s.H.P.reshape(-1, 3); D = s.H.d.reshape(-1, 3); i = q['ix']; r, c = i // NT, i % NT; i2 = np.minimum(r + 1, NR - 1) * NT + c; i3 = r * NT + (c + 1) % NT; j = q['j']; p = P[i] + (P[i2] - P[i]) * j[:, :1] + (P[i3] - P[i]) * j[:, 1:]; d = D[i] + (D[i2] - D[i]) * j[:, :1] + (D[i3] - D[i]) * j[:, 1:]; G_ = q['grow'](p, d, np.linspace(0, 1, q['k']), q['rnd'])
+        if q['cl']:
+            if 'near' not in q: q['near'] = np.array([np.argmin(((p[q['lead']] - a) ** 2).sum(1)) for a in p])
+            C = G_[q['lead'][q['near']]]; w = (np.linspace(0, 1, q['k']) ** .8 * q['cl'])[None, :, None]; G_ = G_ + (C - G_) * w
+        q['st'].set(G_)
     def arm(s, sd):
         o = mesh(np.zeros((46 * 20, 3)), grid_faces(46, 20), s.clothm(), s.body); h = group(s.body); h.rotation_mode = 'QUATERNION'; H = {k: s.hand(k, sd, h) for k in ('open', 'fist', 'point')}; cuff = lathe([(.185, -.1), (.235, -.08), (.25, 0), (.235, .08), (.185, .1), (.16, .05)], s.clothm(), h, 32); s.arms.append((sd, o, h, H, cuff))
     def clothm(s): return s.o.get('_cm') or s.o.setdefault('_cm', mat(s.o.get('sleeve') or s.o['shirt'], .85, sheen=.4, bump=(60, .12)))
@@ -113,7 +117,9 @@ def legs(s):
     pm = mat(s.o.get('pants', '#2E2C47'), .85, bump=(50, .12)); sm = mat(s.o.get('shoes', '#1B1A2E'), .35, coat=.4); sole = mat('#F4F1EA', .6)
     for sd in (-1, 1): tube([(sd * .42, -2.3, 0), (sd * .43, -2.9, 0), (sd * .44, -3.42, .02)], np.array([.4, .33, .31]), pm, s.body, 28); sphere((.31, .23, .5), sm, s.body, loc=(sd * .47, -3.4, .2)); rbox(.6, .11, .98, sole, s.body, .05, loc=(sd * .47, -3.56, .2))
 def torso(s, shirt, w=1.0, dep=.68):
-    pr = spline([[.02, -2.62], [.95 * w, -2.62], [1.06 * w, -2.5], [1.06 * w, -2.0], [1.02 * w, -1.3], [.99 * w, -.7], [.88 * w, -.32], [.62, -.06], [.36, .07], [.31, .12]], 60); return lathe(pr, shirt, s.body, 72, (1, dep))
+    pr = spline([[.02, -2.62], [1.0 * w, -2.62], [1.08 * w, -2.52], [1.04 * w, -2.1], [.93 * w, -1.55], [.95 * w, -1.0], [.95 * w, -.65], [.84 * w, -.33], [.6, -.1], [.38, .05], [.31, .12]], 70); n = 110; a = np.linspace(0, 2 * np.pi, n, endpoint=False); V = []
+    for x, y in pr: lo = smooth(-1.2, -2.5, y); wst = math.exp(-((y + 1.55) / .35) ** 2); f = 1 + .028 * lo * np.sin(a * 11 + 1.3 * np.sin(a * 3)) + .018 * wst * np.sin(y * 22 + 2.4 * np.sin(a * 4)) + .02 * math.exp(-((y + .45) / .25) ** 2) * np.sin(a * 6 + y * 8); V.append(np.c_[np.cos(a) * x * f, 0 * a + y, np.sin(a) * x * f * dep * (1 + .08 * wst * 0)])
+    return mesh(np.vstack(V), grid_faces(len(pr), n)[:, ::-1], shirt, s.body)
 def marzouq():
     HAIR = '#1C120D'
     def side(d): return smooth(.62, .98, np.abs(d[..., 0]))
@@ -122,13 +128,14 @@ def marzouq():
     def build(s):
         hair = hairmat(HAIR, .3); wm = s.clothm(); torso(s, wm); lathe([(.30, .02), (.35, .08), (.36, .18), (.33, .22), (.29, .2), (.28, .1)], wm, s.body, 40, (1, .95)); cyl(.27, .28, .7, s.skin, s.body, loc=(0, .3, 0))
         def top(p, d, u, r):  # combed up and back, fuller on top
-            x, y, z = d.T; k = smooth(.45, .85, y) * (1 - .75 * side(d)); L = (.075 + .5 * k) * (.8 + .4 * r[:, 0]); cl = np.sin(x * 21 + r[:, 1] * 1.2) * .06; v0 = d * .55 + np.c_[x * .25 + cl, .75 + 0 * x, .35 * smooth(.2, .8, z) + 0 * x]; v1 = np.c_[x * .35 + cl * 1.5, .05 - .2 * k + 0 * x, -.95 + 0 * x]; v0 /= np.linalg.norm(v0, axis=1, keepdims=True); U = u[None, :, None]; return p[:, None] + L[:, None, None] * (U * v0[:, None] * (1 - .35 * U) + U ** 2 * .62 * v1[:, None]) + (r[:, None, 1:4] - .5) * .05 * U
-        s.scalp(16000, 6, hair, hm, top, .0075)
+            x, y, z = d.T; k = smooth(.5, .82, y) * (1 - .8 * side(d)); L = (.07 + .62 * k * (.75 + .35 * smooth(-.4, .5, z))) * (.8 + .4 * r[:, 0]); cl = np.sin(x * 21 + r[:, 1] * 1.2) * .06; v0 = d * .4 + np.c_[.2 * k + .2 * x + cl, .8 + 0 * x, .55 * smooth(.2, .8, z) + 0 * x]; v1 = np.c_[.5 * k + .25 * x + cl, -.1 - .3 * k + 0 * x, -.95 + 0 * x]; v0 /= np.linalg.norm(v0, axis=1, keepdims=True); U = u[None, :, None]; return p[:, None] + L[:, None, None] * (U * v0[:, None] * (1 - .35 * U) + U ** 2 * .7 * v1[:, None]) + (r[:, None, 1:4] - .5) * .05 * U
+        s.scalp(16000, 6, hair, hm, top, .0078, cl=.72, cln=150)
         def beard(p, d, u, r): v = d * .8 + np.c_[d[:, 0] * .3, -.75 + 0 * d[:, 0], .15 + 0 * d[:, 0]] + (r[:, 1:4] - .5) * .5; L = (.05 + .03 * r[:, 0]) * (.5 + .5 * smooth(-.3, -.8, d[:, 1])); return p[:, None] + u[None, :, None] * v[:, None] * L[:, None, None]
-        s.scalp(11000, 3, hair, bm, beard, .0075, True); s.mkbrows(hair, 420, .042, .12, .009)
-        ap = mat('#F6B21B', .8, sheen=.3, bump=(45, .15)); a = np.linspace(-1.05, 1.05, 50); rows = [(-2.72, 1.13), (-2.2, 1.12), (-1.6, 1.09), (-1.0, 1.06), (-.72, 1.045)]; V = np.array([[[np.sin(q) * r, y, np.cos(q) * r * .7 + .02] for q in a] for y, r in rows]).reshape(-1, 3); o = mesh(V, grid_faces(5, 50, False), ap, s.body); m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .035; m.offset = 1; b = o.modifiers.new('b', 'SUBSURF'); b.levels = b.render_levels = 1
+        s.scalp(11000, 3, hair, bm, beard, .0072, True, cl=.35, cln=500); s.mkbrows(hair, 420, .042, .12, .009)
+        ap = mat('#F6B21B', .8, sheen=.3, bump=(45, .15)); a = np.linspace(-1.05, 1.05, 50); rows = [(-2.72, 1.13), (-2.2, 1.12), (-1.6, 1.09), (-1.0, 1.06), (-.72, 1.045)]; rw = spline(np.array(rows)[:, ::-1], 24); V = np.array([[[np.sin(q) * r, y, np.cos(q) * r * .7 + .03 + .03 * smooth(-1.4, -2.7, y) * math.sin(q * 9 + .6 * math.sin(q * 4))] for q in a] for r, y in rw]).reshape(-1, 3); o = mesh(V, grid_faces(24, 50, False), ap, s.body); pk = np.array([[[np.sin(q) * 1.125, y, np.cos(q) * 1.125 * .7 + .075] for q in np.linspace(-.5, .5, 24)] for y in np.linspace(-2.3, -1.72, 6)]).reshape(-1, 3); pq = mesh(pk, grid_faces(6, 24, False), mat('#E09A10', .8, sheen=.3, bump=(45, .15)), s.body); pm_ = pq.modifiers.new('s', 'SOLIDIFY'); pm_.thickness = .05; m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .035; m.offset = 1; b = o.modifiers.new('b', 'SUBSURF'); b.levels = b.render_levels = 1
         for sd in (-1, 1): tube([(sd * .5, -.74, .72), (sd * .5, -.4, .66), (sd * .42, -.1, .42), (sd * .32, .1, .12)], .055, ap, s.body, 12, .5, n=20)
-        g = group(s.body, (0, -1.25, .79)); dk = mat('#1B1A2E', .35, coat=.5); sphere((.2, .18, .04), dk, g); [rbox(.05, h, .05, ap, g, .012, loc=(x, -.09 + h / 2, .04)) for x, h in ((-.09, .09), (0, .15), (.09, .21))]
+        for sd in (-1, 1): mesh(np.array([(sd * .05, .02, .47), (sd * .34, .12, .30), (sd * .46, -.2, .50), (sd * .2, -.3, .66)]) , [(0, 1, 2, 3) if sd < 0 else (3, 2, 1, 0)], mat('#FFFFFF', .8), s.body, False).modifiers.new('s', 'SOLIDIFY').thickness = .05
+        g = group(s.body, (0, -1.25, .80)); dk = mat('#1B1A2E', .35, coat=.5); sphere((.2, .18, .04), dk, g); [rbox(.05, h, .05, ap, g, .012, loc=(x, -.09 + h / 2, .04)) for x, h in ((-.09, .09), (0, .15), (.09, .21))]
     return Human(dict(skin='#D99B6C', shirt='#F4F1EA', iris='#6A3B18', build=build, lipa=.55, lips='#A85A4C', dark=lambda d: (np.maximum(hm(d), bm(d) * .92), HAIR)))
 
 def rolls(L, m, parent, base, n=120, k=20, r=.0105):
@@ -159,7 +166,7 @@ def hassouba():
         for sd in (-1, 1): # soft curls framing the forehead
             for i in range(6): u = i / 5; P.append([(sd * .04, 1.0 + .06 * u, .62 - .1 * u), (sd * .34, .98 + .05 * u, .86 - .1 * u), (sd * .72, .72 + .1 * u, .82 - .12 * u), (sd * 1.0, .25, .5 - .08 * u), (sd * 1.12, -.35 - .1 * u, .34)])
         for i in range(16): u = i / 15 * 2 - 1; P.append([(u * .2, 1.1, .1), (u * .75, 1.24 - .1 * u * u, .1 - .2 * (i % 2)), (u * 1.2, .7, -.1), (u * 1.3, .05, -.12)])
-        curls(P, hair, s.head); s.mkbrows(hair, 360, .03, .11, .008)
+        s.sway = curls(P, hair, s.head).o; s.mkbrows(hair, 360, .03, .11, .008)
         gm = mat('#15131F', .18, coat=1)
         for sd in (-1, 1): a = np.linspace(0, 2 * np.pi, 49)[:-1]; o = mesh(tubev(np.c_[np.cos(a) * .37, np.sin(a) * .35, -.05 * np.cos(a) * sd * 0], .036, 12), grid_faces(48, 12), gm, s.head, loc=(sd * .41, .12, 1.10), rot=(0, sd * .16, 0)); mesh(tubev(np.c_[np.cos(a) * .37, np.sin(a) * .35, 0 * a], .036, 12), [[47 * 12 + i, 47 * 12 + (i + 1) % 12, (i + 1) % 12, i] for i in range(12)], gm, s.head, loc=(sd * .41, .12, 1.10), rot=(0, sd * .16, 0)); tube([(sd * .77, .16, 1.03), (sd * .97, .18, .6), (sd * 1.0, .12, 0)], .028, gm, s.head, 10, n=12)
         tube([(-.06, .15, 1.12), (0, .19, 1.16), (.06, .15, 1.12)], .032, gm, s.head, 10, n=10)
@@ -197,9 +204,9 @@ def landlord():
         for sd in (-1, 1): tube([(sd * .38, .06, .22), (sd * .42, -.4, .74), (sd * .28, -.95, .9), (sd * .05, -1.5, .94)], np.array([.1, .17, .16, .05]), mat('#3D4258', .7, sheen=.4), s.body, 14, .3, n=24)
         for y in (-1.65, -2.1): sphere((.06, .06, .03), mat('#1B1A2E', .3, coat=.6), s.body, loc=(0, y, .87))
         def top(p, d, u, r): x, y, z = d.T; k = smooth(.45, .85, y) * (1 - .7 * side(d)); L = (.06 + .3 * k) * (.8 + .4 * r[:, 0]); v0 = d * .5 + np.c_[.55 + 0 * x, .5 * k, -.3 + 0 * x]; v1 = np.c_[.6 + 0 * x, -.4 + 0 * x, -.75 + 0 * x]; U = u[None, :, None]; return p[:, None] + L[:, None, None] * (U * v0[:, None] + U ** 2 * .6 * v1[:, None]) + (r[:, None, 1:4] - .5) * .03 * U
-        s.scalp(10000, 5, hair, hm, top, .0085)
+        s.scalp(11000, 5, hair, hm, top, .0082, cl=.6, cln=170)
         def m2(p, d, u, r): sx = np.sign(d[:, 0]); v = d * .8 + np.c_[sx * (.5 + 1.6 * np.abs(d[:, 0])), -.45 + 0 * sx, 0 * sx] + (r[:, 1:4] - .5) * .4; return p[:, None] + u[None, :, None] * v[:, None] * (.11 + .07 * r[:, :1])[:, None]
-        s.scalp(3200, 4, hair, mu, m2, .010, True); s.mkbrows(hair, 420, .05, .13, .01)
+        s.scalp(3200, 4, hair, mu, m2, .009, True, cl=.5, cln=60); s.mkbrows(hair, 420, .05, .13, .01)
     return Human(dict(skin='#DBA27C', shirt='#4A5068', iris='#3B2A20', build=build, lips='#A85A4C', lipa=.6, nose=(.18, .33), chin=.1, shoes='#1B1A2E', pants='#4A5068', dark=lambda d: (np.maximum(hm(d), mu(d) * .9), G1)))
 # ---------- the talking costs ----------
 class Thing:
