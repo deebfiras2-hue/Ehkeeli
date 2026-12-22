@@ -1,5 +1,7 @@
 # Lessons and owner directives (read every morning; newest first)
 
+READ data/vision.md FIRST: it is the owner's vision for the page and every decision must serve it.
+
 ## 2026-12-22 · SERIES PAUSED (owner decision after a failed pilot; overrides everything below and the content instructions)
 - «قهوة مرزوق» is PAUSED. Do NOT make or post any series episode, cast, cameo or Marzouq character until data/series/APPROVED.md exists. The pilot in preview/ was rejected: robotic voices, a boring lesson-first story, and the owner wants Marzouq to be a real human character, not a cup. On Mon/Thu make the normal reels (Mon: كلمة بزنس, Thu: الصفقة).
 - Mascot cameos are cancelled until then too.
