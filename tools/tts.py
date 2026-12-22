@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""usage: tts.py TEXT_FILE OUT_PREFIX [--voice ghaida|fadi]  -> OUT_PREFIX.mp3 + OUT_PREFIX.align.json (char alignment). Key from env ELEVENLABS_API_KEY (never printed)."""
+"""usage: tts.py TEXT_FILE OUT_PREFIX [--voice ghaida|fadi] [--set stability=0.65]  -> OUT_PREFIX.mp3 + OUT_PREFIX.align.json (char alignment). Key from env ELEVENLABS_API_KEY (never printed)."""
 import base64, json, os, sys, urllib.request
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 v = json.load(open(f"{root}/config/voice.json"))
 if "--voice" in sys.argv:
     i = sys.argv.index("--voice"); v = {**v, **v["voices"][sys.argv[i+1]]}; del sys.argv[i:i+2]
+# optional: --set stability=0.65 (voice settings only; never speed/pitch changes after recording)
+while "--set" in sys.argv:
+    i = sys.argv.index("--set"); k, val = sys.argv[i+1].split("="); v = {**v, "settings": {**v["settings"], k: float(val)}}; del sys.argv[i:i+2]
 text = open(sys.argv[1], encoding="utf-8").read().strip()
 body = json.dumps({"text": text, "model_id": v["model_id"], "voice_settings": v["settings"]}).encode()
 req = urllib.request.Request(
