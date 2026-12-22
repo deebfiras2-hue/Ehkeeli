@@ -10,3 +10,6 @@ Pipeline: `tools/render_carousel.js` (HTML slides -> JPEG via Chromium), `tools/
 
 ## Series «قهوة مرزوق» (pilot preview 2026-12-22, not posted)
 Characters: `assets/series/marzouq/` (`chars.js` generates the SVG parts, `parts/*.svg`, `sheet.svg`, `cast.png`, `sfx/`). Voices: `config/series-voices.json`. Pipeline: `tools/series/gen_voices.py` / `retry_voice.py` (ElevenLabs lines + Scribe check) -> `render.js` (timeline.js + ep1.page.js, Playwright frames) -> `mix.py` (voices, sfx, music ducking, -14 LUFS) ; `cover.js` for covers; `build_assets.js` for the cast poster. Episode 1 preview: `preview/marzouq-ep1/`.
+
+## Series «قهوة مرزوق» v2 (human characters, preview only 2026-12-22)
+`assets/series/marzouq-human/characters.js` (Marzouq extracted from the sheet + Lulu + mother + gold; `tools/series/cast2.js` makes a poster), scene engine `tools/series/v2/page.js`, `render.js` (frames/cover), `mix.py` (no tempo change). Preview: `preview/marzouq-ep1-v2/` (not for posting).
