@@ -49,10 +49,10 @@
   }
   // generic mouth: centre (cx,cy), width w, smile s (-1..1), open o (0..1)
   function mouth(cx, cy, w, s, o, col = C.mouth) {
-    const hw = w / 2, cyC = cy - s * 10, up = cy + s * 2 - o * 6, lo = cy + s * 30 + o * 52;
+    const hw = w / 2, cyC = cy - s * 10, up = cy + (s < 0 ? s * 28 : s * 2) - o * 6, lo = cy + (s < 0 ? s * 28 * (1 - Math.min(1, o * 3)) : s * 30) + o * 52; // open frown: corners down, upper lip arched
     if (o < .06) return `<path d="M${cx - hw} ${cyC} Q${cx} ${cy + s * 30} ${cx + hw} ${cyC}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
     const teeth = s > .3 ? `<path d="M${cx - hw * .82} ${cyC + 2} Q${cx} ${up + 12 * s + 4} ${cx + hw * .82} ${cyC + 2} Q${cx} ${up + 4} ${cx - hw * .82} ${cyC + 2}Z" fill="#fff"/>` : '';
-    const tongue = o > .35 ? `<ellipse cx="${cx}" cy="${(lo + cyC) / 2 + (lo - cyC) * .22}" rx="${hw * .45}" ry="${(lo - cyC) * .16}" fill="#C9575A"/>` : '';
+    const tongue = o > .35 && lo - cyC > 16 ? `<ellipse cx="${cx}" cy="${(lo + cyC) / 2 + (lo - cyC) * .22}" rx="${hw * .45}" ry="${(lo - cyC) * .16}" fill="#C9575A"/>` : '';
     return `<path d="M${cx - hw} ${cyC} Q${cx} ${up} ${cx + hw} ${cyC} Q${cx} ${lo} ${cx - hw} ${cyC}Z" fill="${col}"/>${teeth}${tongue}`;
   }
   // ---------- expressions (face param sets) ----------

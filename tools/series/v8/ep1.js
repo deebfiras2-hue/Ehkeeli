@@ -177,6 +177,7 @@ const CAPS = []; (function () {
   let cur = null; TL.words.filter(w => !CAP_OFF.has(w.line)).forEach(w => { if (!cur || cur.line !== w.line || cur.words.length >= 3 || /[،.!؟:]/.test(cur.words[cur.words.length - 1].punct)) { cur = { line: w.line, words: [] }; CAPS.push(cur); } cur.words.push(w); });
   CAPS.forEach((c, i) => { c.s = c.words[0].s - .04; const n = CAPS[i + 1]; const le = LN(c.line).e; const li = TL.lines.findIndex(l => l.id === c.line), nl = TL.lines[li + 1]; c.e = n && n.line === c.line ? n.words[0].s - .04 : Math.min(le + .3, n ? n.words[0].s - .06 : 1e9, nl ? nl.s - .1 : 1e9); });
 })();
+for (const c of CAPS) for (const b of [M1, H1, J2, IN, JQ, m2A, J4, RULE, J6, SINK, MOM]) if (c.words[0].s < b && c.e > b && c.words[c.words.length - 1].s < b - .1) c.e = b; // a caption never lingers into the next shot
 function captionHTML() {
   const c = CAPS.find(c => t >= c.s && t < c.e); if (!c) return '';
   if (/^p/.test(c.line)) { const q = cuAt(t); if (!q || q[2] === 'M') return ''; } // the thieves' words show in their close-ups; in the wide shots the board shows the amount
