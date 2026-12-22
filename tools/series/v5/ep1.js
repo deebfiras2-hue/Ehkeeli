@@ -182,11 +182,11 @@ function costCast() {
   const yOf = (g, off, end) => kf(T, [[g === GR[0] ? g.a - .08 : g.a - .34, IF + 900], [g === GR[0] ? g.a + .2 : g.a - .02, IF + off, 'back'], [end, IF + off], [end + .3, IF + 900, 'in']]);
   const handOf = (g, from) => { const u = kf(T, [[g.a + .1, 0], [g.m - .02, 1, 'io'], [g.m + .1, 1], [g.m + .35, 0]]); return [lerp(from[0], SX - 34, u), lerp(from[1], 1470, u)]; };
   { const g = GR[0], end = g.m + .62; if (T > g.a - .35 && T < end + .32) { // 1. «أبو الإيجار»
-    const p = { x: CX, y: yOf(g, 30, end), k: .74, breath: T * 2.5, look: [1, .4], grin: T > g.m ? 1 : .3, keys: 'L', tilt: Math.sin(T * 9) * 3 }, h = toBox(p, ...handOf(g, [CX + 90, 1560]));
+    const p = { x: CX, y: yOf(g, 30, end), k: .74, breath: T * 2.5, look: [1, .4], grin: T > g.m ? 1 : .3, keys: 'L', tilt: Math.sin(T * 9) * 3 }, h = toBox(p, ...handOf(g, [CX + 90, p.y - 170])); // the hand travels with the body, so it never stretches in from off screen
     p.la = R.ik(140, 402, -1, 70, 250 + Math.sin(T * 12) * 12, -1); p.ra = R.ik(320, 402, 1, h[0], h[1], 1); if (T > g.m) p.propR = q => P.billFan(q.wx, q.wy - 6, 1.3, 1);
     s += R.landlord(p); face('landlord', p); } }
-  { const g = GR[1], end = g.m + .5; if (T > g.a - .35 && T < end + .32) { const y = yOf(g, 40, end), h = handOf(g, [CX + 110, 1500]); s += scaled(CX - 20, y, 1.55, f => { const q = f(h[0], h[1]); return P.sack(0, 0, q[0], q[1], T < g.m ? 1 : 0, T > g.m, T, Math.abs(Math.sin(T * 14)) * 7); }); } } // 2. «شوال البنّ»
-  { const g = GR[2], end = g.m + .4; if (T > g.a - .3 && T < end + .3) { const a = Math.min(clamp((T - g.a + .3) / .15), clamp((end + .3 - T) / .2)), h = handOf(g, [CX + 60, 1400]); s += P.bolt(CX + 10 + Math.sin(T * 5) * 8, 1215, h[0], h[1], T < g.m ? 1 : 0, T > g.m, T, a); } } // 3. «غيمة الكهربا»
+  { const g = GR[1], end = g.m + .5; if (T > g.a - .35 && T < end + .32) { const y = yOf(g, 40, end), h = handOf(g, [CX + 110, y - 240]); s += scaled(CX - 20, y, 1.55, f => { const q = f(h[0], h[1]); return P.sack(0, 0, q[0], q[1], T < g.m ? 1 : 0, T > g.m, T, Math.abs(Math.sin(T * 14)) * 7); }); } } // 2. «شوال البنّ»
+  { const g = GR[2], end = g.m + .4; if (T > g.a - .1 && T < end + .3) { const a = Math.min(clamp((T - g.a + .1) / .15), clamp((end + .3 - T) / .2)), h = handOf(g, [CX + 60, 1400]); s += P.bolt(CX + 10 + Math.sin(T * 5) * 8, 1215, h[0], h[1], T < g.m ? 1 : 0, T > g.m, T, a); } } // 3. «غيمة الكهربا»
   { const g = GR[3], end = BACK2 + .15; if (T > g.a - .35 && T < end + .32) { // 4. «كاسة الشاي»: shards become a glass, it holds out its hand: nothing left to take
     const y = T < end ? IF + 20 : yOf(g, 20, end), asm = E.io((T - g.a) / (ws('l08', 3) - g.a)), hop = T > ws('l08', 3) && T < g.m ? Math.abs(Math.sin(T * 12)) * 12 : 0;
     const h = [CX + 120 + Math.sin(T * 9) * 6, 1520];

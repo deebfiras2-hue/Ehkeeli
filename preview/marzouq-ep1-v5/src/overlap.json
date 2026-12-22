@@ -1,0 +1,60 @@
+{
+ "frames": 1313,
+ "rules": {
+  "zones": {
+   "top": [
+    120,
+    420
+   ],
+   "mid": [
+    420,
+    1330
+   ],
+   "bot": [
+    1330,
+    1500
+   ],
+   "board": [
+    150,
+    960
+   ]
+  },
+  "safe": [
+   40,
+   100,
+   1040,
+   1720
+  ],
+  "max_visible": 2
+ },
+ "max_visible_seen": 2,
+ "frames_with_element": {
+  "hook": 76,
+  "caption": 971,
+  "takings": 136,
+  "b-title": 507,
+  "b-en": 478,
+  "b-amount": 419,
+  "b-row0": 375,
+  "b-amt0": 348,
+  "b-row1": 316,
+  "b-amt1": 294,
+  "b-row2": 281,
+  "b-amt2": 250,
+  "b-row3": 231,
+  "b-amt3": 173,
+  "b-total": 146,
+  "b-total-en": 140,
+  "b-total-q": 58,
+  "b-total-amt": 77,
+  "r-head": 130,
+  "r-a": 113,
+  "r-b": 84,
+  "r-sub": 61,
+  "yutba": 35,
+  "end-title": 80,
+  "end-follow": 80
+ },
+ "violations": 0,
+ "list": []
+}
