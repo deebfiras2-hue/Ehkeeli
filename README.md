@@ -3,7 +3,7 @@ Faceless Arabic Instagram page (@ehkeeli.business) that makes business, money an
 
 Brand: Marker #FFD23F, Ink #1B1A2E, Paper #FAFAF7, Rise #137A52, Drop #D63A3F. Fonts: Baloo Bhaijaan 2 (headlines), IBM Plex Sans Arabic (body). Icon: speech bubble with three rising bars (assets/logo).
 
-Pipeline: `tools/render_carousel.js` (HTML slides -> JPEG via Chromium), `tools/tts.py` (ElevenLabs voice with timestamps, config/voice.json), `tools/reel_render.js` (HTML timeline -> frames -> ffmpeg), `tools/reel_audio.py` (loudnorm, sfx, music via `tools/add_music.py`). Per-day sources live in `posts/DATE/src/`. Topics tracked in `data/used-topics.json`, term order in `data/terms-roadmap.json` (next term: #2).
+Pipeline: `tools/render_carousel.js` (HTML slides -> JPEG via Chromium), `tools/tts.py` (ElevenLabs voice with timestamps, config/voice.json; --voice fadi for the male voice), `tools/reel_render.js` (HTML timeline -> frames -> ffmpeg), `tools/reel_audio.py` (loudnorm, sfx, music via `tools/add_music.py`). Per-day sources live in `posts/DATE/src/`. Topics tracked in `data/used-topics.json`, term order in `data/terms-roadmap.json` (next term: #2).
 
 ## Latest posts
 - 2026-12-22: carousel كلمة بزنس #1 الإيراد Revenue والربح Profit; reel ترحيب "إنت بتقول احكيلي بزنس… ونحنا منحكيلك".
