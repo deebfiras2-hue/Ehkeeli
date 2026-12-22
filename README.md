@@ -7,3 +7,6 @@ Pipeline: `tools/render_carousel.js` (HTML slides -> JPEG via Chromium), `tools/
 
 ## Latest posts
 - 2026-12-22: carousel كلمة بزنس #1 الإيراد Revenue والربح Profit; reel ترحيب "إنت بتقول احكيلي بزنس… ونحنا منحكيلك".
+
+## Series «قهوة مرزوق» (pilot preview 2026-12-22, not posted)
+Characters: `assets/series/marzouq/` (`chars.js` generates the SVG parts, `parts/*.svg`, `sheet.svg`, `cast.png`, `sfx/`). Voices: `config/series-voices.json`. Pipeline: `tools/series/gen_voices.py` / `retry_voice.py` (ElevenLabs lines + Scribe check) -> `render.js` (timeline.js + ep1.page.js, Playwright frames) -> `mix.py` (voices, sfx, music ducking, -14 LUFS) ; `cover.js` for covers; `build_assets.js` for the cast poster. Episode 1 preview: `preview/marzouq-ep1/`.

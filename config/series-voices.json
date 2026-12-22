@@ -1,0 +1,16 @@
+{
+  "series": "قهوة مرزوق",
+  "narrator": {"name": "Ghaida", "voice_id": "Wim44P0dU9HtjyzNnFsv", "model_id": "eleven_multilingual_v2",
+    "settings": {"stability": 0.32, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": true, "speed": 1.1},
+    "why": "Same narrator voice as the daily reels (config/voice.json), pushed to a more excited storyteller: lower stability, more style, speed 1.1."},
+  "marzouq": {"name": "Shami - Narrator (young, lively Levantine male)", "voice_id": "b9Jtx0JAQKCarYaJv6rQ", "model_id": "eleven_multilingual_v2",
+    "settings": {"stability": 0.35, "similarity_boost": 0.8, "style": 0.55, "use_speaker_boost": true, "speed": 1.1},
+    "why": "Tested 22 Dec 2026 on the line 'تلات مية دولار! بيوم واحد! يعني أنا صرت غني!' against Majdi (kU20U5bOr9ND3yqlsdwV) and Rami (Ughw9ouHSYmmbRa0am9u). Round-trip transcription (Scribe): Shami and Rami kept 'بيوم واحد' (Levantine), Majdi drifted to formal 'في يوم'. Shami is the youngest, most playful sounding and fastest, so he was kept for the impulsive dreamer."},
+  "lulu": {"name": "Leila - Silky and Warm (young Levantine female)", "voice_id": "hxVLXZtpLMZepthqBUI4", "model_id": "eleven_multilingual_v2",
+    "settings": {"stability": 0.62, "similarity_boost": 0.8, "style": 0.1, "use_speaker_boost": true, "speed": 1.0},
+    "why": "Tested on 'مبروك. بس هاي اسمها الإيراد… Revenue. يعني كل الفلوس اللي دخلت من البيع.' against Haneen (iIIMrkfGuAyFOZsShpgf), Mimi (NQyF5U0t336unYhQXcuv) and Leila. Haneen inserted a hesitation 'آآآ' before the English word, Mimi was ~35% slower. Leila read the sentence cleanly, calm and flat (dry), high stability keeps the deadpan, and the timbre differs from Ghaida."},
+  "abu_lira": {"voice_id": null, "note": "Not cast yet (appears ep 3+). Candidates to test: Karam Saleh 6ekB5MWUCxeeNfWRUpE5 (Palestinian narrator), Suhail Jouaneh vRVc2UEclSTO2Z2n6vY5 (old Levantine)."},
+  "mega": {"voice_id": null, "note": "Not cast yet (ep 4). Candidate: Bader Eshtaya NeokBGcPJaElDOj380Qt (excited Palestinian)."},
+  "bill": {"voice_id": null, "note": "The Bill does not speak in ep 1-2 (paper rustle sfx)."},
+  "max_chars_per_episode": 1200
+}
