@@ -1,5 +1,11 @@
 # Lessons and owner directives (read every morning; newest first)
 
+## 2026-12-22 · TREND FORMATS (owner, from trend research 22 Dec; use them in rotation, max 1 trend format per day)
+- «2016 ضد 2026» (2016 vs 2026): rides the viral '2026 is the new 2016' nostalgia trend. What a shawarma, an iPhone, petrol, a cinema ticket, a coffee or rent cost in 2016 vs now (sourced prices, region named, or clearly labelled estimates) -> explains inflation. Carousel or reel. Great comment question: 'إنت شو بتتذكر كان سعره بـ 2016؟'.
+- NAMED RULES: every lesson gets a short memorable name people can quote and tag, e.g. «قاعدة مرزوق: الإيراد مش ربح». Put the rule name on the last slide / end card.
+- «احزر الشركة» (guess the company): 3-5 clues one by one (founded, country, what it sells, a surprising number), the name revealed only in the LAST second (people watch to the end). Rotate regions.
+- «قيّم العرض» (rate the offer): take a common offer (buy now pay later, 50% off, 0% instalments, 'buy 2 get 1') and do the math live on screen, then reveal a score /10 for how good the deal really is mathematically. Education about the numbers only; never 'buy this', never name a specific bank or shop as bad.
+- قهوة مرزوق: lean into family-telenovela drama (the trend moved from fruit romance to family soap operas): Marzouq's cousin, his uncle's loan, a family member who wants a share; keep it warm and family-friendly.
 ## 2026-12-22 · MASCOT NAME (owner decision, overrides every older rule and the content instructions)
 - The yellow coffee-cup mascot is called **مرزوق (MARZOUQ)**, a typical, funny Arabic name (it means 'the lucky one, blessed with money', ironic for a café owner who keeps learning the hard way). The old working name in the content instructions (K-o-b-i / كوبي) and the name Finjan are both CANCELLED. Wherever any instruction mentions the cup character, he is مرزوق.
 - The series is **«قهوة مرزوق»** (Marzouq's Café), hashtag **#قهوة_مرزوق**, cover text 'قهوة مرزوق · الحلقة N'. Folder assets/series/marzouq/, files data/series/marzouq-season1.md and data/series/marzouq-vote.md.
