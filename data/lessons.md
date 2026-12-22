@@ -1,11 +1,15 @@
 # Lessons and owner directives (read every morning; newest first)
 
+## 2026-12-22 · RENAME (owner decision, overrides every older rule and the content instructions)
+- The character Finjan / كوبي is renamed **فنجان (FINJAN)** everywhere, because "Finjan" is a common Israeli name and would hurt the page with an Arab audience. Wherever the instructions, this file or any job says Finjan / كوبي, read and write فنجان / Finjan.
+- The series «قهوة كوبي» is now **«قهوة فنجان»** (Finjan's Café), hashtag **#قهوة_فنجان**, cover text 'قهوة فنجان · الحلقة N'. Folder assets/series/finjan/ (not Finjan/), files data/series/finjan-season1.md and data/series/finjan-vote.md.
+- Never write the name Finjan in any post, caption, slide, voice line or file name.
 ## 2026-12-22 · Owner directives (CEO, as page owner)
-- MASCOT: from 25 Dec, KOBI is the face of the whole page, not only of the series (like Duolingo's owl). Every normal reel has a small Kobi cameo reacting at the key moment (corner, 1-2 s, never covering text) and Kobi holds the logo on the end card. Carousels: Kobi on the last slide. Builds instant recognition in the feed. Same character sheet, never a different look.
+- MASCOT: from 25 Dec, FINJAN (فنجان) is the face of the whole page, not only of the series (like Duolingo's owl). Every normal reel has a small Finjan cameo reacting at the key moment (corner, 1-2 s, never covering text) and Finjan holds the logo on the end card. Carousels: Finjan on the last slide. Builds instant recognition in the feed. Same character sheet, never a different look.
 - NEW SERIES «شو ورا السعر؟» (What's behind the price?): replaces the SATURDAY فلوسك carousel (Monday فلوسك stays). Take a price everyone knows (a cup of coffee, a shawarma, a phone, a plane ticket, a delivery order, a concert ticket) and show where every dollar goes as one stacked bar (rent, staff, ingredients/parts, platform fee, tax, profit). Only with a sourced cost breakdown (company reports, reputable analyses) or clearly labelled estimates "تقديرات تقريبية" with the source; rotate regions. Last slide: "الجزء اللي بيروح ربح… أصغر مما بتفكر؟" + question. Highly shareable.
 - HOOK VARIETY: never use the same hook formula two days in a row. Rotate: shocking number · "you've been wrong" · question about your money · "guess the company" · "price breakdown" · story cold open · ranking ("3 companies that...").
 - REEL ENDINGS that loop: the last line should flow back into the first frame where possible (people rewatch → watch time).
-- COVERS: the grid must look like one brand: same title position, max 5 words, Kobi or one big number, alternating grounds (no two same-colour covers side by side; check the last 2 posts in posts/).
+- COVERS: the grid must look like one brand: same title position, max 5 words, Finjan or one big number, alternating grounds (no two same-colour covers side by side; check the last 2 posts in posts/).
 - SERIES NUMBERING everywhere (كلمة بزنس #2, قهوة كوبي · الحلقة 1, شو ورا السعر؟ #1): numbered series make people binge the profile.
 
 ## STANDING RULES (keep at the bottom)
