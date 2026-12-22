@@ -39,3 +39,12 @@ The owner rejected two pilots. v2 problems to fix: poses popped from one to the 
 - 16-frame contact sheet + frames at 0, 0.5, 1 s; scrub every beat against the storyboard; check smoothness (no pose pops), the bill sequence, captions in sync, Arabic right to left.
 - Speech-to-text of the final audio must match the script word for word.
 - Length 40-55 s. Honest weak points written in script.md.
+
+## 8. UPDATE 22 Dec (owner feedback on v3: "not the best"; wants it funnier, more educational, friendly, viral; no words over each other)
+- LENGTH: 35-45 s per episode, never more. Cut words, never speed up.
+- FUNNY: every episode has at least 3 jokes/comic beats (a funny line, a sight gag, a running gag) and big cartoon reactions (jaw drop, sweat, forehead slap, eyes popping). Friendly and warm, never mean. Characters react to each other like real friends and family.
+- EDUCATIONAL WITHOUT A CLASSROOM: no chalkboard scenes. Teach through a funny visual metaphor inside the action (e.g. the money jar that fills with revenue, then cost hands take money out until only the profit, or the loss, is left), with the numbers animating on the objects themselves. One clear lesson, one named rule.
+- NAMES (owner asked for funny, typical names): مرزوق (Marzouq, the café owner, Fadi's voice); «حسّوبة» Hassouba (his smart best friend who counts everything; replaces the working name Lulu; Ghaida's voice); «أم مرزوق» (his mother, Ghaida, softer); recurring later: «أبو شكري» (the shawarma neighbour who always gives terrible advice; can appear silently as a sight gag until he has a voice) and «مستر تشينو» (manager of the rival chain café). Never write the old working names.
+- LAYOUT ZONES (no text over text, ever): top zone (y 120-420) for the hook/title or one label; middle zone for characters and action; captions only in the bottom zone (y 1330-1500); speech bubbles only in the middle zone, never touching captions or each other; max 2 text elements visible at the same time. Numbers on objects (the jar, the bill) count as the middle zone.
+- AUTOMATED OVERLAP CHECK: for every frame you render, read the bounding boxes of all visible text elements in the page (getBoundingClientRect) and fail the render if any two intersect or any text leaves the 1080x1920 frame or the safe area; fix the layout and re-render. Report the check result in script.md.
+- VOICE ACTING: short lines, natural interjections (يا حرام، شو هاد؟!، يا إمي…); if the model supports audio tags use at most 2 per episode (e.g. a gulp, a laugh) and never show them in captions.
