@@ -13,7 +13,7 @@ const SEND=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d
 module.exports={segments,lines,scene(k,c){const {at,icon}=c;
 const T=(sub,o=0,off=0)=>at(sub,o,off);
 const fx=(t,kind,dur,extra='')=>`class="fx" data-k="${kind}" data-at="${t}" data-dur="${dur}" ${extra}`;
-const tHook=T('المصاريف'),tRev=T('إيراد'),tW=T('استنّي'),tRent=T('إيجار'),tStaff=T('ورواتب'),tCof=T('القهوة'),tFix=T('ثابتة'),tVar=T('متغيرة'),tTot=T('المجموع'),tProf=T('الربح؟'),tPl=T('أكيد'),tY1=T('يعني',0),tY2=T('يعني',1),tQ=T('مثال'),tMis=T('الغلط'),tRule=T('قاعدة'),tSave=T('احفظها'),tSend=T('وابعتها');
+const tHook=T('المصاريف'),tRev=T('إيراد'),tRent=T('إيجار'),tStaff=T('ورواتب'),tCof=T('وقهوة'),tFix=T('ثابتة'),tVar=T('متغيرة'),tY1=T('نفسها'),tY2=T('بتزيد'),tTot=T('المجموع'),tProf=T('ربحك'),tF2=T('ألف دولار بس؟'),tPl=T('مثال'),tMis=T('غلطتك'),tRule=T('قاعدة'),tSave=T('احفظوها'),tSend=T('وابعتوها');
 const abs=(css,inner,attrs)=>`<div ${attrs} style="position:absolute;${css}">${inner}</div>`;
 const A=(inner,css)=>`<div style="${css}">${inner}</div>`;
 const dimA=`data-dimat="${tPl}" data-dimto=".3" data-undimat="${tMis}"`;
@@ -21,12 +21,12 @@ const piece=(right,w,col,t,extra='')=>abs(`right:${right}px;width:${w}px;top:0;b
 const lab=(right,w,icon,name,amt,t)=>abs(`right:${right}px;width:${w}px;top:485px;display:flex;justify-content:center;align-items:center;gap:10px`,`${icon}<div style="${B(46,700)}">${name}</div>`,fx(t,'pop',.4,`data-until="${tPl}"`))+abs(`right:${right}px;width:${w}px;top:352px;text-align:center;${H(52,'direction:ltr;color:#1B1A2E')}`,amt,fx(t+.2,'pop',.4,`data-until="${tPl}"`));
 const html=`<style>#tag{display:none!important}.cap{top:1368px!important}</style><div style="position:absolute;left:60px;width:960px;top:300px;height:880px;transform:scale(.78);transform-origin:50% 0">
  ${abs('right:0;top:0',SH('#FFD23F',170),fx(0,'show',.1,`${dimA}`))}
- ${abs('right:210px;top:0;'+B(50,600,'color:#c9c8d8'),'هالشهر باع بـ',fx(0,'show',.1,`data-until="${tRev}"`))}
+ ${abs('right:210px;top:0;'+B(50,600,'color:#c9c8d8'),'هالشهر بعت بـ',fx(0,'show',.1,`data-until="${tRev}"`))}
  ${abs('right:210px;top:0;'+B(50,700,'color:#FFD23F'),'الإيراد <span style="direction:ltr;display:inline-block;font-weight:600;color:#c9c8d8"> Revenue</span>',fx(tRev,'up',.4,`data-until="${tRent}"`))}
  ${abs('right:210px;top:0;'+B(50,700,'color:#FFD23F'),'الباقي من الإيراد',fx(tRent,'fade',.4,`${dimA}`))}
  ${abs('right:210px;top:46px;direction:ltr;text-align:right;'+H(190,'color:#FAFAF7'),'10,000$',fx(0,'cd',.1,`data-steps='[[0,10000],[${tRent},7000],[${tStaff},3000],[${tCof},1000]]' ${dimA}`))}
- ${abs('left:0;right:0;top:318px;text-align:center','<span style="display:inline-block;border:8px solid #D63A3F;color:#D63A3F;border-radius:30px;padding:0 40px 6px;'+H(120)+'">ربح؟</span>',fx(tW,'pop',.35,`data-until="${tHook}"`))}
- ${abs('left:0;right:0;top:330px;text-align:center;'+H(124),'وصاحبه <span style="background:#FFD23F;color:#1B1A2E;border-radius:20px;padding:0 .25em">تعبان</span>؟',fx(0,'show',.1,`data-until="${tW}"`))}
+ ${abs('left:0;right:0;top:318px;text-align:center','',fx(tF2,'pop',.1))}
+ ${abs('left:0;right:0;top:330px;text-align:center;'+H(124),'وجيبتي <span style="background:#FFD23F;color:#1B1A2E;border-radius:20px;padding:0 .25em">فاضية</span>؟',fx(0,'show',.1,`data-until="${tRev}"`))}
  <div style="position:absolute;left:0;right:0;top:330px;height:140px;border-radius:30px;overflow:hidden;background:#2a2943" ${fx(tHook,'fade',.3,dimA)}>
   ${piece(0,960,'#137A52',tHook+.25)}
   ${piece(0,288,'#8a88a8',tRent)}
@@ -39,14 +39,15 @@ const html=`<style>#tag{display:none!important}.cap{top:1368px!important}</style
  ${lab(96,192,CUP('#D63A3F',50),'القهوة','2,000$',tCof)}
  ${abs('right:0;width:672px;top:575px;height:8px;background:#8a88a8;border-radius:4px','',fx(tFix,'bar',.5,`data-until="${tPl}"`))}
  ${abs('right:0;width:672px;top:592px;text-align:center;'+B(46,700),'ثابتة <span style="direction:ltr;display:inline-block;color:#c9c8d8"> Fixed</span>',fx(tFix,'pop',.4,`data-until="${tPl}"`))}
- ${abs('right:0;width:672px;top:652px;text-align:center;'+B(42,600,'color:#FFD23F'),'يعني نفسها كل شهر',fx(tY1+.2,'fade',.4,`data-until="${tPl}"`))}
+ ${abs('right:0;width:672px;top:652px;text-align:center;'+B(42,600,'color:#FFD23F'),'نفسها كل شهر',fx(tY1+.2,'fade',.4,`data-until="${tPl}"`))}
  ${abs('right:672px;width:192px;top:575px;height:8px;background:#D63A3F;border-radius:4px','',fx(tVar,'bar',.5,`data-until="${tPl}"`))}
  ${abs('right:640px;width:320px;top:592px;text-align:center;white-space:nowrap;'+B(46,700),'متغيرة <span style="direction:ltr;display:inline-block;color:#c9c8d8;font-size:34px"> Variable</span>',fx(tVar,'pop',.4,`data-until="${tPl}"`))}
  ${abs('right:640px;width:320px;top:652px;text-align:center;white-space:nowrap;'+B(42,600,'color:#FFD23F'),'بتزيد مع البيع',fx(tY2+.2,'fade',.4,`data-until="${tPl}"`))}
  ${abs('left:0;right:0;top:760px;display:flex;gap:24px;justify-content:center;align-items:center',`<div ${fx(tTot,'pop',.4)} style="background:#2a2943;border:3px solid #3b3a5a;border-radius:28px;padding:6px 34px 12px;${B(48,700)}">المصاريف <bdi style="${H(56)}" dir="ltr">9,000$</bdi></div><div ${fx(tProf,'pop',.45)} style="background:#FFD23F;color:#1B1A2E;border-radius:28px;padding:6px 34px 12px;${B(48,700)}">الربح <bdi style="${H(56)}" dir="ltr">1,000$</bdi></div>`,fx(0,'show',.1,`data-until="${tPl}"`))}
  ${abs('left:0;right:0;top:488px;background:#2a2943;border:3px solid #3b3a5a;border-radius:36px;padding:18px 40px;display:flex;align-items:center;gap:34px',`${PLANE('#FFD23F',170)}<div style="flex:1"><div style="${B(40,700,'color:#FFD23F')}">مثال حقيقي</div><div style="${B(46,700)}">صناعة الطيران: الوقود لحاله</div><div style="height:56px;border-radius:16px;background:#3b3a5a;margin:12px 0;overflow:hidden"><div class="fx" data-k="bar" data-at="${T('ربع')}" data-dur=".7" style="width:25%;height:100%;background:#FFD23F;margin-right:0;margin-left:auto"></div></div><div style="${H(76,'color:#FFD23F;direction:ltr;text-align:right')}">≈ 25%</div><div style="${B(34,600,'color:#c9c8d8;direction:ltr;text-align:right')}">Source: IATA, 2025</div></div>`,fx(tPl,'pop',.45,`data-until="${tMis}"`))}
- ${abs('left:0;right:0;top:500px;border-radius:30px;background:#D63A3F;color:#FAFAF7;padding:14px 40px 18px;'+H(64),'✕ الغلط: تنسى الثابتة',fx(tMis+.25,'pop',.4,`data-until="${tSave}"`))}
- ${abs('right:-10px;width:692px;top:316px;height:168px;border:7px solid #FFD23F;border-radius:38px','',fx(T('تنسى'),'pop',.4,`data-until="${tSave}"`))}
+ ${abs('left:0;right:0;top:500px;border-radius:30px;background:#D63A3F;color:#FAFAF7;padding:14px 40px 18px;'+H(64),'✕ غلطتك: نسيت الثابتة',fx(tMis+.25,'pop',.4,`data-until="${tSave}"`))}
+ ${abs('right:-8px;width:112px;top:316px;height:168px;border:7px solid #FAFAF7;border-radius:30px','',fx(tF2,'pop',.4,`data-until="${tPl}"`))}
+ ${abs('right:-10px;width:692px;top:316px;height:168px;border:7px solid #FFD23F;border-radius:38px','',fx(T('نسيت'),'pop',.4,`data-until="${tSave}"`))}
  ${abs('left:0;right:0;top:630px;border-radius:36px;background:#FFD23F;color:#1B1A2E;padding:20px 40px 26px',`<div style="${B(40,700)}">قاعدة اليوم</div><div style="${H(64)}">الثابتة ما بتسأل</div><div style="${H(64)}"><span class="hl">بعت ولا لا</span></div>`,fx(tRule,'pop',.45,`data-until="${tSave}"`))}
  ${abs('left:0;right:0;top:520px;display:flex;justify-content:center;gap:90px;align-items:center',`<div ${fx(tSave,'pop',.4)} style="text-align:center">${BM('#FFD23F',190)}<div style="${H(60)}">احفظ</div></div><div ${fx(tSend,'pop',.4)} style="text-align:center">${SEND('#FFD23F',190)}<div style="${H(60)}">ابعت</div></div>`,fx(0,'show',.1))}
  ${abs('left:0;right:0;top:790px;text-align:center',`<span style="background:#FFD23F;color:#1B1A2E;border-radius:999px;padding:10px 50px 16px;${B(50,700,'direction:ltr;display:inline-block')}">@ehkeeli.business</span>`,fx(tSave+.3,'up',.4))}
