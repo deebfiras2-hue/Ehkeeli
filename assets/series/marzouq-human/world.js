@@ -90,9 +90,9 @@
     s += `<g transform="translate(620 980)"><path d="M-18 0 L-14 -36 L14 -36 L18 0Z" fill="#C0C0C8"/><path d="M14 -30 L52 -40" stroke="#5A3A2A" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(690 980)"><path d="M-14 0 L-11 -28 L11 -28 L14 0Z" fill="#C49A3A"/><path d="M11 -24 L40 -32" stroke="#5A3A2A" stroke-width="6" stroke-linecap="round"/></g>`;
     // menu board
     s += `<rect x="790" y="830" width="280" height="200" rx="10" fill="#22302A" stroke="#B97A4B" stroke-width="10"/>
-      <text x="1050" y="890" text-anchor="end" ${F(38)} fill="${mk}" direction="rtl">قهوة</text><text x="820" y="890" ${F(38)} fill="#FAFAF7">3$</text>
-      <text x="1050" y="945" text-anchor="end" ${F(38)} fill="#FAFAF7" direction="rtl">شاي</text><text x="820" y="945" ${F(38)} fill="#FAFAF7">1$</text>
-      <text x="1050" y="1000" text-anchor="end" ${F(38)} fill="#FAFAF7" direction="rtl">كعك</text><text x="820" y="1000" ${F(38)} fill="#FAFAF7">2$</text>`;
+      <text x="1050" y="890" text-anchor="start" ${F(38)} fill="${mk}" direction="rtl">قهوة</text><text x="820" y="890" direction="ltr" ${F(38)} fill="#FAFAF7">3$</text>
+      <text x="1050" y="945" text-anchor="start" ${F(38)} fill="#FAFAF7" direction="rtl">شاي</text><text x="820" y="945" direction="ltr" ${F(38)} fill="#FAFAF7">1$</text>
+      <text x="1050" y="1000" text-anchor="start" ${F(38)} fill="#FAFAF7" direction="rtl">كعك</text><text x="820" y="1000" direction="ltr" ${F(38)} fill="#FAFAF7">2$</text>`;
     // café door (glass) + bell bracket + تفضّل
     s += `<rect x="1140" y="840" width="230" height="500" rx="10" fill="#7A4A38"/><rect x="1160" y="860" width="190" height="480" fill="#8FB3C9" opacity=".75"/><path d="M1180 900 L1240 860 M1180 960 L1290 860" stroke="#fff" stroke-width="10" opacity=".35"/>
       <rect x="1310" y="1080" width="14" height="60" rx="6" fill="#C9A35B"/>

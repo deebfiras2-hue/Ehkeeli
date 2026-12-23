@@ -1,0 +1,378 @@
+{
+ "END": 44,
+ "CUES": [
+  {
+   "t": 0.1,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -8
+  },
+  {
+   "t": 0.1,
+   "f": "assets/sfx/hit.mp3",
+   "db": -12
+  },
+  {
+   "t": 27.76,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -8
+  },
+  {
+   "t": 27.76,
+   "f": "assets/sfx/hit.mp3",
+   "db": -12
+  },
+  {
+   "t": 28.24,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -8
+  },
+  {
+   "t": 28.24,
+   "f": "assets/sfx/hit.mp3",
+   "db": -12
+  },
+  {
+   "t": 38.06,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -8
+  },
+  {
+   "t": 38.06,
+   "f": "assets/sfx/hit.mp3",
+   "db": -12
+  },
+  {
+   "t": 0.3,
+   "f": "assets/series/marzouq/sfx/crowd-murmur.mp3",
+   "db": -20
+  },
+  {
+   "t": 1.08,
+   "f": "assets/series/marzouq/sfx/gulp.mp3",
+   "db": -15
+  },
+  {
+   "t": 2.35,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -15
+  },
+  {
+   "t": 2.67,
+   "f": "assets/series/marzouq/sfx/cash-ching.mp3",
+   "db": -16
+  },
+  {
+   "t": 3.55,
+   "f": "assets/series/marzouq/sfx/record-scratch.mp3",
+   "db": -10
+  },
+  {
+   "t": 3.63,
+   "f": "assets/sfx/impact-boom.mp3",
+   "db": -14
+  },
+  {
+   "t": 5.75,
+   "f": "assets/series/marzouq/sfx/crowd-murmur.mp3",
+   "db": -17
+  },
+  {
+   "t": 6.51,
+   "f": "assets/series/marzouq/sfx/boing.mp3",
+   "db": -17
+  },
+  {
+   "t": 8.01,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -15
+  },
+  {
+   "t": 8.12,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -16
+  },
+  {
+   "t": 9.01,
+   "f": "assets/sfx/pop.mp3",
+   "db": -17
+  },
+  {
+   "t": 10.19,
+   "f": "assets/series/marzouq/sfx/cash-register.mp3",
+   "db": -15
+  },
+  {
+   "t": 10.76,
+   "f": "assets/sfx/riser-short.mp3",
+   "db": -19
+  },
+  {
+   "t": 11.7,
+   "f": "assets/series/marzouq/sfx/keys-jingle.mp3",
+   "db": -13
+  },
+  {
+   "t": 15.01,
+   "f": "assets/series/marzouq/sfx/sack-steps.mp3",
+   "db": -13
+  },
+  {
+   "t": 17.52,
+   "f": "assets/series/marzouq/sfx/zap.mp3",
+   "db": -13
+  },
+  {
+   "t": 18.39,
+   "f": "assets/series/marzouq/sfx/zap.mp3",
+   "db": -12
+  },
+  {
+   "t": 20.6,
+   "f": "assets/series/marzouq/sfx/glass-assemble.mp3",
+   "db": -12
+  },
+  {
+   "t": 12,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 14.06,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 14.11,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 15.36,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 16.84,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 16.89,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 17.77,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 18.37,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 18.42,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 20.6,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 22.39,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 19.55,
+   "f": "assets/series/marzouq/sfx/zap.mp3",
+   "db": -11
+  },
+  {
+   "t": 20.05,
+   "f": "assets/sfx/pop.mp3",
+   "db": -14
+  },
+  {
+   "t": 22.66,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -19
+  },
+  {
+   "t": 23.57,
+   "f": "assets/series/marzouq/sfx/tick-roll.mp3",
+   "db": -18
+  },
+  {
+   "t": 26.4,
+   "f": "assets/sfx/impact-boom.mp3",
+   "db": -13
+  },
+  {
+   "t": 26.5,
+   "f": "assets/series/marzouq/sfx/sad-trombone.mp3",
+   "db": -14
+  },
+  {
+   "t": 29.84,
+   "f": "assets/sfx/impact-boom.mp3",
+   "db": -9
+  },
+  {
+   "t": 29.86,
+   "f": "assets/sfx/hit.mp3",
+   "db": -9
+  },
+  {
+   "t": 29.96,
+   "f": "assets/series/marzouq/sfx/keys-jingle.mp3",
+   "db": -13
+  },
+  {
+   "t": 30.84,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -17
+  },
+  {
+   "t": 31.79,
+   "f": "assets/sfx/snap.mp3",
+   "db": -16
+  },
+  {
+   "t": 32.54,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -17
+  },
+  {
+   "t": 30.74,
+   "f": "assets/series/marzouq/sfx/cheer-pop.mp3",
+   "db": -19
+  },
+  {
+   "t": 35.81,
+   "f": "assets/series/marzouq/sfx/cup-clink.mp3",
+   "db": -13
+  },
+  {
+   "t": 38.2,
+   "f": "assets/series/marzouq/sfx/sad-trombone.mp3",
+   "db": -19
+  },
+  {
+   "t": 38.45,
+   "f": "assets/sfx/pop.mp3",
+   "db": -15
+  },
+  {
+   "t": 39.4,
+   "f": "assets/series/marzouq/sfx/cup-clink.mp3",
+   "db": -18
+  },
+  {
+   "t": 41.62,
+   "f": "assets/series/marzouq/sfx/twinkle.mp3",
+   "db": -16
+  },
+  {
+   "t": 42.33,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -13
+  },
+  {
+   "t": 42.69,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -8
+  },
+  {
+   "t": 42.95,
+   "f": "assets/series/marzouq/sfx/glass-assemble.mp3",
+   "db": -9
+  },
+  {
+   "t": 43.15,
+   "f": "assets/series/marzouq/sfx/cup-clink.mp3",
+   "db": -8
+  },
+  {
+   "t": 43.2,
+   "f": "assets/series/marzouq/sfx/coins-drop.mp3",
+   "db": -14
+  }
+ ],
+ "S": {
+  "M1": 1.03,
+  "H1": 3.63,
+  "W1": 4.6000000000000005,
+  "J2": 6.46,
+  "IN": 8.059999999999999,
+  "JQ": 23.47,
+  "WIDE": 26.340000000000003,
+  "J4": 27.43,
+  "GUILT": 29.060000000000002,
+  "CAGE": 29.86,
+  "RULE": 30.64,
+  "J6": 34.809999999999995,
+  "SINK": 38.2,
+  "MOM": 42.33,
+  "GR": [
+   [
+    12,
+    14.08
+   ],
+   [
+    15.36,
+    16.86
+   ],
+   [
+    17.77,
+    18.39
+   ],
+   [
+    20.6,
+    22.36
+   ]
+  ]
+ },
+ "MUSIC": {
+  "beds": [
+   [
+    0,
+    3.57,
+    "assets/music/tense-1.mp3",
+    0,
+    0.04
+   ],
+   [
+    8.059999999999999,
+    23.47,
+    "assets/music/curious-2.mp3",
+    0,
+    0.12
+   ],
+   [
+    30.64,
+    38.2,
+    "assets/music/uplifting-1.mp3",
+    4,
+    0.25
+   ],
+   [
+    38.2,
+    42.33,
+    "assets/music/upbeat-1.mp3",
+    0,
+    0.05
+   ]
+  ],
+  "stings": [
+   [
+    27.43,
+    "assets/series/marzouq/sfx/sting-tense.mp3",
+    -14
+   ]
+  ]
+ }
+}

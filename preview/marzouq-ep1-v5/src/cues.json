@@ -1,0 +1,375 @@
+{
+ "END": 45.62,
+ "CUES": [
+  {
+   "t": 0,
+   "f": "assets/series/marzouq/sfx/twinkle.mp3",
+   "db": -14
+  },
+  {
+   "t": 0.35,
+   "f": "assets/series/marzouq/sfx/coins.mp3",
+   "db": -18
+  },
+  {
+   "t": 1.15,
+   "f": "assets/series/marzouq/sfx/twinkle.mp3",
+   "db": -12
+  },
+  {
+   "t": 1.46,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -13
+  },
+  {
+   "t": 1.6,
+   "f": "assets/series/marzouq/sfx/shutter-roll.mp3",
+   "db": -12
+  },
+  {
+   "t": 1.68,
+   "f": "assets/series/marzouq/sfx/crowd-murmur.mp3",
+   "db": -21
+  },
+  {
+   "t": 2.55,
+   "f": "assets/series/marzouq/sfx/coins-drop.mp3",
+   "db": -13
+  },
+  {
+   "t": 2.6,
+   "f": "assets/series/marzouq/sfx/tick-roll.mp3",
+   "db": -18
+  },
+  {
+   "t": 4.58,
+   "f": "assets/series/marzouq/sfx/cash-ching.mp3",
+   "db": -11
+  },
+  {
+   "t": 4.68,
+   "f": "assets/series/marzouq/sfx/boing.mp3",
+   "db": -17
+  },
+  {
+   "t": 5.02,
+   "f": "assets/series/marzouq/sfx/record-scratch.mp3",
+   "db": -10
+  },
+  {
+   "t": 7.05,
+   "f": "assets/sfx/pop.mp3",
+   "db": -16
+  },
+  {
+   "t": 7.4,
+   "f": "assets/series/marzouq/sfx/heart-pop.mp3",
+   "db": -16
+  },
+  {
+   "t": 7.75,
+   "f": "assets/series/marzouq/sfx/heart-pop.mp3",
+   "db": -16
+  },
+  {
+   "t": 8.1,
+   "f": "assets/series/marzouq/sfx/heart-pop.mp3",
+   "db": -16
+  },
+  {
+   "t": 8.68,
+   "f": "assets/series/marzouq/sfx/footsteps.mp3",
+   "db": -16
+  },
+  {
+   "t": 10.587,
+   "f": "assets/sfx/tick.mp3",
+   "db": -15
+  },
+  {
+   "t": 13.76,
+   "f": "assets/series/marzouq/sfx/kiss.mp3",
+   "db": -12
+  },
+  {
+   "t": 14.27,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -14
+  },
+  {
+   "t": 14.45,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -16
+  },
+  {
+   "t": 15.42,
+   "f": "assets/sfx/pop.mp3",
+   "db": -17
+  },
+  {
+   "t": 17.37,
+   "f": "assets/series/marzouq/sfx/cash-register.mp3",
+   "db": -15
+  },
+  {
+   "t": 18.04,
+   "f": "assets/sfx/riser-short.mp3",
+   "db": -20
+  },
+  {
+   "t": 18.54,
+   "f": "assets/series/marzouq/sfx/keys-jingle.mp3",
+   "db": -13
+  },
+  {
+   "t": 20.45,
+   "f": "assets/series/marzouq/sfx/sack-steps.mp3",
+   "db": -13
+  },
+  {
+   "t": 21.74,
+   "f": "assets/series/marzouq/sfx/zap.mp3",
+   "db": -13
+  },
+  {
+   "t": 23.03,
+   "f": "assets/series/marzouq/sfx/zap.mp3",
+   "db": -12
+  },
+  {
+   "t": 23.64,
+   "f": "assets/series/marzouq/sfx/glass-assemble.mp3",
+   "db": -12
+  },
+  {
+   "t": 18.84,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 19.73,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 19.78,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 20.8,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 21.53,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 21.58,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 21.99,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 23.01,
+   "f": "assets/series/marzouq/sfx/bills-grab.mp3",
+   "db": -11
+  },
+  {
+   "t": 23.06,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 23.64,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -20
+  },
+  {
+   "t": 25.62,
+   "f": "assets/sfx/hit.mp3",
+   "db": -18
+  },
+  {
+   "t": 25.79,
+   "f": "assets/series/marzouq/sfx/sad-trombone.mp3",
+   "db": -14
+  },
+  {
+   "t": 26.39,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -18
+  },
+  {
+   "t": 28.17,
+   "f": "assets/series/marzouq/sfx/fly-buzz.mp3",
+   "db": -13
+  },
+  {
+   "t": 29.34,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -17
+  },
+  {
+   "t": 29.79,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -9
+  },
+  {
+   "t": 31.16,
+   "f": "assets/series/marzouq/sfx/slap.mp3",
+   "db": -9
+  },
+  {
+   "t": 31.79,
+   "f": "assets/sfx/whoosh.mp3",
+   "db": -16
+  },
+  {
+   "t": 32.34,
+   "f": "assets/sfx/pop.mp3",
+   "db": -15
+  },
+  {
+   "t": 32.95,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -17
+  },
+  {
+   "t": 33.87,
+   "f": "assets/sfx/snap.mp3",
+   "db": -16
+  },
+  {
+   "t": 34.65,
+   "f": "assets/series/marzouq/sfx/chalk.mp3",
+   "db": -17
+  },
+  {
+   "t": 36.7,
+   "f": "assets/sfx/whoosh-deep.mp3",
+   "db": -16
+  },
+  {
+   "t": 37.35,
+   "f": "assets/series/marzouq/sfx/heels.mp3",
+   "db": -12
+  },
+  {
+   "t": 37.75,
+   "f": "assets/series/marzouq/sfx/gulp.mp3",
+   "db": -14
+  },
+  {
+   "t": 38.5,
+   "f": "assets/sfx/whoosh-fast.mp3",
+   "db": -16
+  },
+  {
+   "t": 39.8,
+   "f": "assets/series/marzouq/sfx/stamp.mp3",
+   "db": -11
+  },
+  {
+   "t": 40.85,
+   "f": "assets/sfx/whoosh.mp3",
+   "db": -15
+  },
+  {
+   "t": 41.35,
+   "f": "assets/sfx/pop.mp3",
+   "db": -15
+  }
+ ],
+ "S": {
+  "FL": 0.8999999999999999,
+  "WH": 1.5799999999999998,
+  "COIN0": 2.5500000000000003,
+  "CH": 4.58,
+  "FR": 5.04,
+  "UF": 6.85,
+  "HS_IN": 8.78,
+  "LIFT": 12.08,
+  "KISS": 13.81,
+  "IN": 14.389999999999999,
+  "BACK2": 26.19,
+  "BEAT": 28.25,
+  "CLOSE": 28.4,
+  "WIDE": 29.39,
+  "TOTAL": 29.79,
+  "SLAP": 31.18,
+  "RULE": 31.79,
+  "NIGHT": 36.7,
+  "ENDC": 40.85,
+  "GR": [
+   [
+    18.84,
+    19.75
+   ],
+   [
+    20.8,
+    21.55
+   ],
+   [
+    21.99,
+    23.03
+   ],
+   [
+    23.64,
+    25.59
+   ]
+  ]
+ },
+ "MUSIC": {
+  "beds": [
+   [
+    0,
+    5.04,
+    "assets/music/upbeat-1.mp3",
+    0,
+    0.06
+   ],
+   [
+    6.85,
+    28.25,
+    "assets/music/curious-2.mp3",
+    0,
+    0.12
+   ],
+   [
+    31.939999999999998,
+    36.800000000000004,
+    "assets/music/uplifting-1.mp3",
+    4,
+    0.3
+   ],
+   [
+    36.7,
+    40.9,
+    "assets/music/tense-1.mp3",
+    0,
+    0.2
+   ],
+   [
+    40.85,
+    45.62,
+    "assets/music/upbeat-1.mp3",
+    8,
+    0.4
+   ]
+  ],
+  "stings": [
+   [
+    39.78,
+    "assets/series/marzouq/sfx/sting-tense.mp3",
+    -11
+   ]
+  ]
+ }
+}
