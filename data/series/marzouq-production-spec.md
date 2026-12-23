@@ -60,3 +60,10 @@ The owner rejected two pilots. v2 problems to fix: poses popped from one to the 
 - (old, v7) OPENING, episode 1: Marzouq asks the viewer a question («احزروا، قدّيش ربحت؟»), not the v6 chase. The mother's gold flashback sits right before she arrives.
 - SINCE v6: cost characters talk (voices in CAST.md, chosen by the owner); cut to close-ups on whoever talks or reacts; no shot stays still for long.
 - LOOK (owner, 22 Dec 2026, overrides the 2D look): the series is 3D, made with `tools/series/3d/blender/` (see its README). All rules above on text, board, sound and ending still count. Plan about 3 hours of render time per 45 s.
+
+## 10. UPDATE 23 Dec (owner): FUNNY + REALISTIC + FAMILIAR
+- Every episode is built on a REAL problem ordinary Arabs and small shop owners actually have, so the viewer thinks «آه، هاي مشكلتي!» and follows to see more. The comedy is exaggerated; the problem itself is true to life.
+- Problems people live: friends and family who never pay («حطّها عالحساب»), discounts for everyone, mixing personal and shop money, selling more but earning less, forgotten small daily costs, buying stock on credit, rent going up, a competitor cutting prices, pricing too low out of shyness, salary gone before the month ends, instalments that cost more than cash.
+- Familiar details: the neighbour, the cousin asking for a favour, tea glasses, the generator/electricity bill, WhatsApp orders, the mother's opinion. Settings everyone knows across the Arab world (no single country).
+- The lesson is the real fix for that problem, explained simply on the board, with one named rule.
+- Before writing an episode, write one line: «المشكلة اللي رح يعرف حالو فيها المشاهد:». If no real person has that problem, pick another.
