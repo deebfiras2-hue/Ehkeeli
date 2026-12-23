@@ -1,0 +1,7 @@
+# Calendar (checked 2026-12-23; sources The National / Gulf News, astronomical projections)
+- 25 Dec 2026: Christmas (skip, no religion topics); 31 Dec: year-end recap posts.
+- 1-30 Jan 2027: challenge «تحدي 30 يوم بزنس» (teaser from 29 Dec).
+- Ramadan 2027 expected ~8 Feb (Umm al-Qura; 7-8 Feb depending on sighting). Start Ramadan money series ~25 Jan.
+- Eid al-Fitr 2027 expected 9-10 Mar (moon sighting decides).
+- Salary days: many Gulf/Levant employers pay ~25th-1st; use «راتبك راح وين؟» around 25 Jan / 25 Feb.
+TODO: look up Black Friday-like sales (none until Nov 2027), back to school (Aug-Sep), regional IPO calendar.

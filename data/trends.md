@@ -1,0 +1,7 @@
+# Trends radar (updated 2026-12-23)
+| date | trend | why it works | fits? | how |
+|---|---|---|---|---|
+| 2026-12 | "Yes… but" split-screen comparisons (appeal vs downside) | simple contrast, high saves | yes | use for "قيّم العرض" / mistake slides |
+| 2026-12 | Year-end recap carousels (Spotify-Wrapped style) | seasonal, shareable | yes | late Dec: "سنة بزنس 2026 بأرقام" recap, needs sourced numbers |
+| 2026-12 | Fast hooks + two-person dialogue | watch time, saves weighted over likes (vendor claim, unverified) | yes | already our reel format |
+Note: no finance-specific Arab trend data found; sources are marketing blogs (directional only). No trend used today.
