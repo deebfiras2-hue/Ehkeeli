@@ -234,6 +234,11 @@ def set_frame(T):
 def meta(T, f):
     import bpy_extras; set_frame(T); bpy.context.view_layer.update(); pr = lambda x, y, z: (lambda v: (v.x * 1080, (1 - v.y) * 1920))(bpy_extras.object_utils.world_to_camera_view(sc, cam.o, Vector((x, -z, y)))); K = []
     for x, y, z, k, h in FACES: a, b = pr(x - .72 * k, y + .55 * k, z), pr(x + .72 * k, y - .95 * k, z); K.append(dict(n='face', x0=a[0], y0=a[1], x1=b[0], y1=b[1]))
+    for n, h in (('sack face', SK), ('cloud face', CL), ('glass face', TG)): # things with faces count too
+        ms = [o for o in h.fg.children_recursive if o.type == 'MESH' and not o.hide_render]
+        if ms:
+            v = [bpy_extras.object_utils.world_to_camera_view(sc, cam.o, o.matrix_world @ Vector(c)) for o in ms for c in o.bound_box]; x0, x1, y0, y1 = min(q.x for q in v) * 1080, max(q.x for q in v) * 1080, (1 - max(q.y for q in v)) * 1920, (1 - min(q.y for q in v)) * 1920
+            if x1 > 0 and x0 < 1080 and min(q.z for q in v) > 0 and x1 - x0 > 30: K.append(dict(n=n, x0=x0, y0=y0, x1=x1, y1=y1))
     if shot(T) in 'JW': a, b = pr(-1.75, .37, 1.1), pr(1.75, -.29, 1.1); K.append(dict(n='name plate', x0=a[0], y0=a[1], x1=b[0], y1=b[1]))
     return dict(aff=AFF, keep=K, shot=shot(T))
 if __name__ == '__main__':
