@@ -55,7 +55,7 @@ function setT(t){
     const da=el.dataset.dimat;if(da!==undefined){let m=1;const ua=el.dataset.undimat?+el.dataset.undimat:1e9,dt=+el.dataset.dimto;if(t>=+da&&t<ua)m=1-(1-dt)*Math.min(1,(t-+da)/.3);else if(t>=ua)m=dt+(1-dt)*Math.min(1,(t-ua)/.3);el.style.opacity=parseFloat(el.style.opacity)*m}}
   });}
  // captions
- const cap=document.getElementById('cap');let html='';let who='';for(const s of sc){if(s.style.display=='block')who=s.dataset.who||''}for(const l of LN){if(t>=l.a&&t<l.b)who=l.w}const tg=document.getElementById('tag');tg.className=who;tg.textContent=who=='f'?'فادي':(who=='g2'?'غيداء':'');
+ const cap=document.getElementById('cap');let html='';let who='';for(const s of sc){if(s.style.display=='block')who=s.dataset.who||''}for(const l of LN){if(t>=l.a&&t<l.b)who=l.w}const tg=document.getElementById('tag');tg.className=who;tg.textContent=who=='f'?'فادي':(who=='g2'?'غيداء':'');if(window.onFrame)window.onFrame(t,who);
  for(let i=0;i<G.length;i++){const g=G[i],s=g[0].s-0.03,nx=G[i+1]?G[i+1][0].s-0.03:1e9,e=Math.min(g[g.length-1].e+0.35,nx);
   if(t>=s&&t<e){html='<div class="g '+who+'">'+g.map(w=>'<span class="w'+(t>=w.s-0.02&&t<w.e+0.04?' on':'')+'">'+w.w.replace(/[…]$/,'…')+'</span>').join('')+'</div>';break}}
  if(cap._h!==html){cap.innerHTML=html;cap._h=html}

@@ -19,7 +19,7 @@ Region: pan-Arab / neutral (cafe examples); trend used: none (two-friends conver
 Facts: (1) Irish Times 26 May 2024: €3.50 coffee itemised (staff €1.19, VAT €0.47, beans €0.41, milk €0.205, cup €0.15, rent €0.21, net profit €0.30; total costs €3.20). (2) Daily Mail 14 May 2024: £5 cup, staff ≈45% of weekly turnover, profit ≈50p. Dollar split = same proportions scaled to a $4 cup, labelled تقديرات تقريبية. Grouping: ingredients+cup 76.5c, tax 50.75c, rent+utilities+rates 36.5c, other (repairs, loan, insurance) 41c, staff 119c, profit 26.25c of 350c.
 Voices: none. Engine: tools/render_carousel.js. QA: all 10 slides viewed on contact sheet; bidi fixes applied.
 
-## r1 reel: كلمة بزنس #2 — المصاريف Expenses (44 s, v3: definitions + real-example intro: one continuous scene, same cafe/number/bar all the way)
+## r1 reel: كلمة بزنس #2 — المصاريف Expenses (44 s, v4: animated hosts Ghaida + Fadi (tools/characters.js, mouths driven by voice loudness), definitions + real-example intro: one continuous scene, same cafe/number/bar all the way)
 المصاريف (Expenses): ليش كافيه باع بـ 10,000$ ممكن يكون صاحبه تعبان؟ 👀
 
 الربح بيطلع بعد المصاريف: الثابتة (Fixed) متل الإيجار، والمتغيرة (Variable) متل القهوة.
