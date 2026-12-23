@@ -59,3 +59,4 @@ The owner rejected two pilots. v2 problems to fix: poses popped from one to the 
 - STORY, episode 1 (owner chose, v8, replaces v1-v7): «محكمة أم مرزوق». The mother is the judge, Hassouba the lawyer, the costs are witnesses who take their share, verdict guilty, he washes dishes and says the follow line. No narrator.
 - (old, v7) OPENING, episode 1: Marzouq asks the viewer a question («احزروا، قدّيش ربحت؟»), not the v6 chase. The mother's gold flashback sits right before she arrives.
 - SINCE v6: cost characters talk (voices in CAST.md, chosen by the owner); cut to close-ups on whoever talks or reacts; no shot stays still for long.
+- LOOK (owner, 22 Dec 2026, overrides the 2D look): the series is 3D, made with `tools/series/3d/blender/` (see its README). All rules above on text, board, sound and ending still count. Plan about 3 hours of render time per 45 s.

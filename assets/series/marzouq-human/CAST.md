@@ -16,6 +16,9 @@ These characters come back in later episodes. Always draw them from the shared f
 
 Every person uses the same pose object: `x, y` (feet), `k` (size), `la`/`ra` (arms, use `RIG.ik`), `face` (`RIG.ex('happy')` ...), `look`, `turn`, `tilt`, `jump`, `walk`, `breath`, `blink`, `talk`. Tween poses with `RIG.kf`.
 
+## 3D cast (owner chose 3D, 22 Dec 2026)
+New episodes use the 3D versions in `tools/series/3d/blender/cast.py`: `marzouq()`, `hassouba()`, `judge()` (أم مرزوق), `landlord()`, `sack()`, `cloud()`, `teaglass()`; rooms and props in `sets.py`. Same voices as above. Not made in 3D yet: أبو شكري and the café itself. The table above is the 2D version.
+
 ## The board (lesson scene)
 `board.js` writes on the café chalkboard (`WORLD.interior()`):
 - `BOARD.ledger({...})`: money in, costs, what is left. Change the rows and numbers for a new episode.
