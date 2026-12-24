@@ -20,7 +20,7 @@ function slide({ground='paper', series, n, total, body, hideChrome=false}) {
   .card{background:${g.card};border:3px solid ${g.line};border-radius:36px;padding:36px 44px}
   .tag{font:700 34px 'IBM Plex Sans Arabic'}
   </style></head><body class="${ground}">
-  ${hideChrome?'':`<div class="pill">${series}</div><div class="corner">${icon(g.icon,84)}</div><div class="num">${n} / ${total}</div>`}
+  ${hideChrome?'':`<div class="pill">${series}</div><div class="corner">${icon(g.icon,84)}</div><div class="num"><bdi dir="ltr">${n} / ${total}</bdi></div>`}
   ${body}</body></html>`;
 }
 const wordmark = (ground='paper', size=64) => {

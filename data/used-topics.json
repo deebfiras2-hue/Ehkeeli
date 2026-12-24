@@ -13,5 +13,13 @@
   "region": "pan-Arab",
   "company": null,
   "format": "reel+carousel"
+ },
+ {
+  "date": "2026-12-24",
+  "series": "قصة شركة #1 + الصفقة #1",
+  "topic": "طلبات Talabat IPO 2B$ + استحواذ أوبر لكريم 3.1B$",
+  "region": "Gulf",
+  "company": "Talabat; Careem/Uber",
+  "format": "carousel+reel"
  }
 ]

@@ -5,3 +5,4 @@
 - Eid al-Fitr 2027 expected 9-10 Mar (moon sighting decides).
 - Salary days: many Gulf/Levant employers pay ~25th-1st; use «راتبك راح وين؟» around 25 Jan / 25 Feb.
 TODO: look up Black Friday-like sales (none until Nov 2027), back to school (Aug-Sep), regional IPO calendar.
+- 2026-12-24 check: next Gulf-relevant dates still to be looked up (regional IPO calendar Jan 2027). Christmas 25 Dec: no post on it.

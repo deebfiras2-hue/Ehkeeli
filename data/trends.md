@@ -5,3 +5,4 @@
 | 2026-12 | Year-end recap carousels (Spotify-Wrapped style) | seasonal, shareable | yes | late Dec: "سنة بزنس 2026 بأرقام" recap, needs sourced numbers |
 | 2026-12 | Fast hooks + two-person dialogue | watch time, saves weighted over likes (vendor claim, unverified) | yes | already our reel format |
 Note: no finance-specific Arab trend data found; sources are marketing blogs (directional only). No trend used today.
+| 2026-12-24 | Founder/deal storytelling Reels, relatable scripted narrative (vendor blogs: Shopify, SocialPilot) | relatability + short (<60 s) | yes | already our format; no trend-based post today |
