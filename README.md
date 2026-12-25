@@ -6,6 +6,7 @@ Brand: Marker #FFD23F, Ink #1B1A2E, Paper #FAFAF7, Rise #137A52, Drop #D63A3F. F
 Pipeline: `tools/render_carousel.js` (HTML slides -> JPEG via Chromium), `tools/tts.py` (ElevenLabs voice with timestamps, config/voice.json; --voice fadi for the male voice), `tools/reel_render.js` (HTML timeline -> frames -> ffmpeg), `tools/reel_audio.py` (loudnorm, sfx, music via `tools/add_music.py`). Per-day sources live in `posts/DATE/src/`. Topics tracked in `data/used-topics.json`, term order in `data/terms-roadmap.json` (next term: #2).
 
 ## Latest posts
+- 2026-12-25: carousel غلط شائع #1 التقسيط مش مجاني (Cost of Credit); reel فلوسك #1 قاعدة 50/30/20 (Budget). Pages docs/installments.html, docs/budget-50-30-20.html.
 - 2026-12-24: carousel قصة شركة #1 طلبات Talabat IPO; reel الصفقة #1 استحواذ Acquisition (أوبر وكريم 3.1B$). Pages docs/talabat.html, docs/acquisition.html. slide_lib page counter fixed for RTL.
 - 2026-12-23: carousel شو ورا السعر؟ #1 (كاسة قهوة 4$); reel كلمة بزنس #2 المصاريف Expenses (two voices, 35 s). Reel renderer now supports per-speaker caption styles (scene `who`).
 - 2026-12-22: carousel كلمة بزنس #1 الإيراد Revenue والربح Profit; reel ترحيب "إنت بتقول احكيلي بزنس… ونحنا منحكيلك".

@@ -6,3 +6,4 @@
 | 2026-12 | Fast hooks + two-person dialogue | watch time, saves weighted over likes (vendor claim, unverified) | yes | already our reel format |
 Note: no finance-specific Arab trend data found; sources are marketing blogs (directional only). No trend used today.
 | 2026-12-24 | Founder/deal storytelling Reels, relatable scripted narrative (vendor blogs: Shopify, SocialPilot) | relatability + short (<60 s) | yes | already our format; no trend-based post today |
+| 2026-12-25 | Finance explainers 'in 30 s', FAQ-style relatable reels (agency blogs); no Arab-specific data | simple, saves | yes | already our format; no trend-based post today |
