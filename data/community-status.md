@@ -6,3 +6,4 @@
 - 2026-12-24 22:15 UTC (owner review): comments checked, only the page's own first comments on both posts; DMs still disabled (#200). No community replies needed.
 - 2026-12-25 16:35 UTC: run. First comment posted on new post 18294791272291553 (reel/carousel 16:05). Comments: no user comments on any of the 6 recent posts (only page's own). Tags: none. DMs still disabled (#200), skipped.
 - 2026-12-25 18:35 UTC: run. First comment posted on new post 18122257513817992 (reel 18:04). Comments: no user comments on any of the 6 recent posts (only page's own). Tags: none. DMs still disabled (#200), checked, skipped.
+- 2026-12-25 21:34 UTC: run. No new first-comment slot (18:04 reel already seeded). Comments: only the page's own first comments on all 6 recent posts, no user replies. Tags: none. DMs still disabled (#200), re-checked, skipped.
