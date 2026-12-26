@@ -7,3 +7,4 @@
 Note: no finance-specific Arab trend data found; sources are marketing blogs (directional only). No trend used today.
 | 2026-12-24 | Founder/deal storytelling Reels, relatable scripted narrative (vendor blogs: Shopify, SocialPilot) | relatability + short (<60 s) | yes | already our format; no trend-based post today |
 | 2026-12-25 | Finance explainers 'in 30 s', FAQ-style relatable reels (agency blogs); no Arab-specific data | simple, saves | yes | already our format; no trend-based post today |
+| 2026-12-26 | 'Then vs now' price comparison (finance Reels/carousels; comparison formats listed as high-performing by creator-tool vendor blogs, unverified; no Arabic-specific data found) | simple contrast, shareable, nostalgia + inflation | yes | used in c1 «2016 ضد 2026 #1» with official BLS prices (first use of the format) |
