@@ -34,3 +34,20 @@ Invented example, marked on screen and in the caption: 10,000 - 6,000 - 2,500 = 
 #احكيلي_بزنس #شراكة #مشاريع_صغيرة #ريادة_الأعمال
 
 Invented example: 3,000 - 1,000 salary = 2,000; half each = 1,000; Rami 1,000 + 1,000 = 2,000. Spec: tools/studio/examples/carousel-partnership.json
+
+## r1 reel: مين دفع الباقي؟ (CAC)
+
+أكل بـ 10$ ودفعت 4$ بس… طيب مين دفع الـ 6$؟ 🤔🍔
+(المطعم عم يراضيك؟ لا، أخد حقّو كامل)
+
+نزّلت شي مرّة تطبيق بس كرمال الخصم؟ آه ولا لا؟ اكتبلنا 👇
+
+احفظها 🔖 وابعتها لصاحبك اللي ما بيطلب إلا وقت الخصم ✈️
+
+الأرقام مثال مبسّط مفترض، مش لتطبيق معيّن.
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+
+#احكيلي_بزنس #تكلفة_اكتساب_العميل #CAC #ريادة_الأعمال #مشاريع_صغيرة
+
+Invented example, marked on screen and in the caption: 10 - 4 = 6; 6 / 1 per order = 6 orders. Voice: Fadi, one take. Spec: tools/studio/examples/who-paid-cac.json
+Footage (Pixabay Content License): https://pixabay.com/videos/id-71127/, https://pixabay.com/videos/id-318798/, https://pixabay.com/videos/id-208770/, https://pixabay.com/videos/id-383258/

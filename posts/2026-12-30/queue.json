@@ -50,6 +50,22 @@
    "verified": true,
    "status": "ready",
    "note": "Made with the owner. Keep as is."
+  },
+  {
+   "id": "r1",
+   "type": "reel",
+   "series": "مين دفع الباقي؟",
+   "time_utc": "2026-12-30T18:00:00Z",
+   "files": [
+    "posts/2026-12-30/REEL/reel.mp4"
+   ],
+   "cover": "posts/2026-12-30/REEL/reel-cover.jpg",
+   "caption": "أكل بـ 10$ ودفعت 4$ بس… طيب مين دفع الـ 6$؟ 🤔🍔\n(المطعم عم يراضيك؟ لا، أخد حقّو كامل)\n\nنزّلت شي مرّة تطبيق بس كرمال الخصم؟ آه ولا لا؟ اكتبلنا 👇\n\nاحفظها 🔖 وابعتها لصاحبك اللي ما بيطلب إلا وقت الخصم ✈️\n\nالأرقام مثال مبسّط مفترض، مش لتطبيق معيّن.\nمعلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.\n\n#احكيلي_بزنس #تكلفة_اكتساب_العميل #CAC #ريادة_الأعمال #مشاريع_صغيرة",
+   "verified": true,
+   "status": "ready",
+   "needs_sound": false,
+   "trial": false,
+   "note": "Finished under the standing order. Keep as is."
   }
  ]
 }

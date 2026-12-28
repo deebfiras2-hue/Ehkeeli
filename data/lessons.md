@@ -23,10 +23,10 @@ The review jobs must not change these formats back.
 
 ## 00. NO REPEATS (owner, 28 Dec 2026; overrides everything below where they differ)
 1. Teach each topic ONCE. Before choosing a topic check data/used-topics.json and this section. Already taught: revenue, profit, expenses, cost, price, pricing by area, net margin, budget, instalments, inflation, interest rates, gross/net salary, IPO, acquisition, valuation, pre/post-money, organic growth, break-even, franchise (McDonald's and rent).
-2. These topics of the owner plan are no longer reserved: make them in the order of data/plan.md. Already done: cash flow, loan or partner (debt and equity), partnership agreement.
+2. These topics of the owner plan are no longer reserved: make them in the order of data/plan.md. Already done: cash flow, loan or partner (debt and equity), partnership agreement, customer acquisition cost.
 3. TUE 29 DEC: posts/2026-12-29/queue.json ALREADY HOLDS c1 (break-even carousel, owner approved, 16:00 UTC). Do not change, re-render, move or remove c1, its CAROUSEL/ files, STORY/c1.jpg or its caption. It ALSO HOLDS r2 (McDonald's reel, owner approved, 13:00 UTC): the 13:00 slot is taken, make no other r2 that day, and do not change, re-render, move or remove r2, its REEL2/ files, STORY/r2.jpg or its caption. ADD the day's other items to the same queue.json and captions.md.
 4. WED 30 DEC: posts/2026-12-30/queue.json ALREADY HOLDS r2 (cash flow reel, owner approved, 13:00 UTC). The 13:00 slot is taken: make no other r2 that day. Do not change, re-render, move or remove r2, its REEL2/ files, STORY/r2.jpg or its caption. ADD the other items to the same queue.json and captions.md.
-4b. 29 DEC r1 (loan or partner, 18:00) and 30 DEC c1 (partnership agreement, 16:00) are ALSO finished and queued: leave them as they are. 29 Dec is complete.
+4b. 29 DEC r1 (loan or partner, 18:00) and 30 DEC c1 (partnership agreement, 16:00) are ALSO finished and queued: leave them as they are. 30 DEC r1 (CAC, 18:00) is finished and queued too. 29 and 30 Dec are complete: the next slots to make are 31 Dec (r2 first).
 5. The 30-day challenge uses the topic list in data/plan.md (same as docs/challenge.html), not any older list.
 
 ## 0. OWNER RESET, 28 Dec 2026 (OVERRIDES every section below where they differ)

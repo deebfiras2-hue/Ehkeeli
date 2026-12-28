@@ -28,5 +28,5 @@ Run long renders in the background and wait for them; never kill and restart a r
 
 ## What makes it good
 - 30-55 s. A new picture every 2-4 s. Mix real footage and 3D/boards: never two boards in a row, never all footage.
-- Text between y 250 and y 1500. No text over a face or over the object being talked about.
+- Text between y 250 and y 1500. No text over a face or over the object being talked about. With a face in the shot, put the scene's text under it (`"y": 1010`, smaller sizes) and check a still taken AFTER the last line has appeared.
 - Numbers on screen, in the voice and in the caption must be identical. Do the sums twice.

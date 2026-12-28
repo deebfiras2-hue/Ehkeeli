@@ -3,7 +3,7 @@
 |---|---|---|---|---|---|
 | Mon 28 | c1 16:00 / r1 18:00 | فلوسك #2 / كلمة بزنس #4 | Gross vs Net salary / Price | Gulf (UAE) | done |
 | Tue 29 | r2 13:00 / c1 16:00 / r1 18:00 | complete | McDonald's rent / Break-even / Loan or partner | pan-Arab | all ready |
-| Wed 30 | r2 13:00 ready / c1 16:00 ready / r1 18:00 to make | shawarma concept | customer acquisition cost (CAC) | pan-Arab | أكلك أرخص من سعره! مين دفع الباقي؟ |
+| Wed 30 | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | shawarma concept (r1) | customer acquisition cost (CAC) | pan-Arab | أكلك أرخص من سعره! مين دفع الباقي؟ |
 | Thu 31 | r2 | shawarma story | Almarai vertical integration (verify, 2 sources) | Gulf | ليش شركة حليب بتملك مزارع وشاحنات؟ |
 | Thu 31 | c1 | carousel | assets and liabilities | pan-Arab | شو بتملك وشو عليك؟ |
 | Thu 31 | r1 | 2D | inventory turnover | pan-Arab | ليش البضاعة عالرف مصاري نايمة؟ |
