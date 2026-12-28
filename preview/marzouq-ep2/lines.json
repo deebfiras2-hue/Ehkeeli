@@ -1,0 +1,16 @@
+[
+ {"id": "a1", "who": "landlord", "text": "[smug] حُطّها عالحساب يا مرزوق!"},
+ {"id": "a2", "who": "sack", "text": "[sarcastic] عالحساب!"},
+ {"id": "a3", "who": "cloud", "text": "[angry] عالحساب!"},
+ {"id": "m1", "who": "marzouq", "text": "[excited] بِعت بخمسمية دولار! أنا ملك القهوة!"},
+ {"id": "h1", "who": "hassouba", "text": "طيب، افتح الصَّنْدوق."},
+ {"id": "m2", "who": "marzouq", "text": "[scared] وين الباقي؟!"},
+ {"id": "h2", "who": "hassouba", "text": "بِعت بخمسمية، بس قَبَضت عشرين."},
+ {"id": "h3", "who": "hassouba", "text": "المصاري اللي بتدخل وبتطلع فعلاً، اسمها Cash Flow."},
+ {"id": "a4", "who": "landlord", "text": "[smug] مرزوق! الإيجار، مية وخمسين!"},
+ {"id": "m3", "who": "marzouq", "text": "[smug] حُطّها عالحساب!"},
+ {"id": "h4", "who": "hassouba", "text": "قاعدة مرزوق: البيع مش بيع، لَحَدّ ما تِقْبَض."},
+ {"id": "m4", "who": "marzouq", "text": "خلص! من اليوم، ما في عالحساب!"},
+ {"id": "j1", "who": "mother", "text": "[suspicious] حتى لإِمّك؟"},
+ {"id": "m5", "who": "marzouq", "text": "[nervous] حُطّيها عالحساب يا إمي! وإنتو، تابعونا!"}
+]
