@@ -22,7 +22,13 @@ The owner: "the reels are biased and not attractive, there is no storytelling, w
    Terms in order of mass appeal: Valuation, Equity (حصة), Revenue vs Profit, Margin, Royalty, Burn rate, Break-even, CAC, Customer lifetime value, Due diligence, Exit, Scale, Recurring revenue, Inventory, Cash flow, Market size, Unit economics, Dilution, Convertible note, Franchise. Every number must add up (the QC checks the maths).
    SCHEDULE: Mon r1 and Wed r1 كلمة بزنس slots become «غرفة المستثمرين» (the term-teaching series), from Wed 30 Dec. It is a series with its own identity (rule 10): dark studio set with warm spotlights, a heartbeat sound under the question, the freeze-frame + scratch is the signature. First episode = trial reel.
    Real pitch-show deals may be MENTIONED as facts with a source (what was asked, what was offered, from press coverage), never shown.
-14. Self-check before verified=true, write it in captions.md per reel: «القصة:» one line · «المشكلة اللي بيعرف حالو فيها المشاهد:» · «الترند:» · «ليش حدا ما بيعرفنا رح يكمل للآخر:». If any answer is weak, rewrite.
+15. THE CONTENT RHYTHM (owner 28 Dec: "a trend, then normal reels about business terms, then another trend, and so on"; this overrides the weekly slot names above from Tue 29 Dec):
+   - r2 13:00 UTC every day = TREND REEL: today's strongest current viral format adapted to business (start: «بهالمدينة…», the "In this town" trend, tools/series/town/; then the next trend from data/trends.md). Ride a trend for 2-4 episodes max while it is hot, then switch. Never a dead trend (check it is still being posted this week).
+   - r1 18:00 UTC every day = BUSINESS TERM REEL: one term explained through a real, relatable story (real stock footage pipeline tools/footage/, or the Investor Room once its quality is approved), clear and attractive, one named rule, an easy comment question.
+   - Marzouq: Saturday r2 instead of the trend.
+   - Carousels: max 3 a week (Mon, Wed, Fri c1 16:00), story/comic style.
+   - QUALITY BAR: a format is used daily only after the owner has seen and approved one example (preview/). Until the owner approves the real-footage and the town examples (28 Dec), keep r1/r2 to formats already approved; if nothing approved is good enough, post fewer reels, never a weak one.
+16. Self-check before verified=true, write it in captions.md per reel: «القصة:» one line · «المشكلة اللي بيعرف حالو فيها المشاهد:» · «الترند:» · «ليش حدا ما بيعرفنا رح يكمل للآخر:». If any answer is weak, rewrite.
 
 ## A. SCHEDULE (UTC times for queue.json; item ids c1 = carousel, r1 = 18:00 reel, r2 = 13:00 reel)
 - Wed 23 to Sun 27 Dec 2026 (test week, 1 carousel 16:00 + 1 reel 18:00 a day):
