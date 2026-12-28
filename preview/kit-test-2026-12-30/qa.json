@@ -1,0 +1,15 @@
+{
+ "frames": 1309,
+ "frames_expected": 1309,
+ "video_s": 43.633333,
+ "audio_s": 43.633,
+ "lufs": -14.0,
+ "true_peak": -2.2,
+ "black": false,
+ "take": "b1",
+ "take_score": 0.975,
+ "final_speech_score": 0.962,
+ "mb": 15.3,
+ "seconds": 43.63333333333333,
+ "pass": true
+}
