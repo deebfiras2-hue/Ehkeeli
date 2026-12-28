@@ -12,10 +12,11 @@
    "cover": "posts/2026-12-28/REEL2/reel-cover.jpg",
    "caption": "مرزوق ربح 300$ بأول يوم… وإمّه حاكمته! 👩‍⚖️ الإيراد Revenue مش ربح Profit.\nالإيراد هو كل اللي بيدخل، الربح هو اللي بيضل بالجيبة بعد الإيجار والقهوة والكهربا… وكاسات الشاي المكسّرة.\nقاعدة مرزوق: الإيراد مش ربح. احفظها وابعتها لصاحبك اللي فاتح مشروع 👀\n\nلو إنت القاضي، شو بتحكم على مرزوق؟ 👇\n\nالأصوات والرسوم مصنوعة بمساعدة الذكاء الاصطناعي · معلومة، مش نصيحة مالية\n\n#قهوة_مرزوق #احكيلي_بزنس #الإيراد",
    "verified": true,
-   "status": "ready",
+   "status": "manual",
    "needs_sound": false,
    "trial": true,
-   "note": "Owner approved 28 Dec; reviewed by CEO (frames, overlap check 0 problems, STT match)."
+   "note": "Owner approved 28 Dec; reviewed by CEO (frames, overlap check 0 problems, STT match).",
+   "error": "Meta refused trial_params (error 10 / subcode 2207081: account has too few followers for test reels); no trial_fallback set"
   },
   {
    "id": "c1",
