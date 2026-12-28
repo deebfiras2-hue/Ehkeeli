@@ -60,7 +60,7 @@ def tex(src, size, out, tint=(1, 1, 1), sat=1, con=1.15, sharp=1.6, paint=None):
     if sharp: im = im.filter(ImageFilter.UnsharpMask(2, int(sharp * 100), 1))
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(sat)).enhance(con); a = np.asarray(im, float) * np.array(tint)
     if paint: a = paint(a)
-    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); im.putalpha(al.resize((size, size), Image.LANCZOS)); p = f'{CACHE}/{out}.png'; im.save(p); return p
+    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); im.putalpha(al.resize((size, size), Image.LANCZOS)); p = f'{CACHE}/{out}.png'; t = f'{CACHE}/.{out}.{os.getpid()}.png'; im.save(t); os.replace(t, p); return p  # atomic: parallel renders share the cache
 def pixmat(path, rough=.75, alpha=False, interp='Closest', spec=.25):
     m = imgmat(path, rough=rough); N, L = m.node_tree.nodes, m.node_tree.links; t = next(n for n in N if n.type == 'TEX_IMAGE'); t.interpolation = interp; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); b.inputs['Specular IOR Level'].default_value = spec
     if alpha == 'soft': L.new(t.outputs['Alpha'], b.inputs['Alpha'])

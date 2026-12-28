@@ -13,4 +13,4 @@ def one(f):
             if a - .08 <= T < min(b + .45, nx - .1, cut): im.paste(sub[l[0]], (0, 1500 if l[0] == 'd2' else 1290), sub[l[0]])
     im.save(f'{B}/c/f{round(T * 30):05d}.jpg', quality=94)
 with ThreadPoolExecutor(4) as e: list(e.map(one, range(N)))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', B + '/c/f%05d.jpg', '-i', B + '/mix.wav', '-frames:v', str(N), '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(END), '-movflags', '+faststart', O], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', B + '/c/f%05d.jpg', '-i', B + '/mix.wav', '-frames:v', str(N), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(END), '-movflags', '+faststart', O], check=True)
