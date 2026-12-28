@@ -85,3 +85,21 @@ QA results:
 - Cover: Ink (previous grid neighbours: 28 c1 yellow, 27 r1 ink with the carousel between), title «قيمة شركتي؟» + tag fully inside the 3:4 crop.
 - Weak points: 41 s (1 s over the 25-40 s target; the eleven_v4 pace is slow and every line was already cut short); Nadine and the narrator share Ghaida's voice (as briefed); Hamdi's Egyptian line is said by a Levantine voice, so he only has one short line.
 Website: docs/valuation.html (linked from docs/index.html + sitemap). Instagram permalink to be added after publishing.
+
+
+## v1 · بتوافق؟ #1 (reel)
+
+50,000$ مقابل 10% من محل شاورما… بتوافق؟ 🌯 التقييم (Valuation)
+
+إذا العُشر بـ 50,000$، يعني المحل كلّو بـ 500,000$.
+بس المحل بيربح 10,000$ بالسنة، وحصّتك منها 1,000$… يعني 50 سنة بس لترجّع مصاريك!
+
+قبل ما تقول «موافق»، اسأل عن الربح.
+
+لو إنت مكانه، قدّيش بتدفع بالـ 10%؟ 👇
+احفظها، وابعتها لصاحبك اللي بدّه يدخل شريك 👀
+
+معلومة، مش نصيحة مالية. مثال توضيحي: ربح ثابت كل سنة وموزّع بالكامل.
+الأصوات مصنوعة بمساعدة الذكاء الاصطناعي
+
+#احكيلي_بزنس #بتوافق #التقييم #ريادة_الأعمال
