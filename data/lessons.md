@@ -29,6 +29,7 @@ The owner: "the reels are biased and not attractive, there is no storytelling, w
    - Carousels: max 3 a week (Mon, Wed, Fri c1 16:00), story/comic style.
    - QUALITY BAR: a format is used daily only after the owner has seen and approved one example (preview/). Until the owner approves the real-footage and the town examples (28 Dec), keep r1/r2 to formats already approved; if nothing approved is good enough, post fewer reels, never a weak one.
 16. Self-check before verified=true, write it in captions.md per reel: «القصة:» one line · «المشكلة اللي بيعرف حالو فيها المشاهد:» · «الترند:» · «ليش حدا ما بيعرفنا رح يكمل للآخر:». If any answer is weak, rewrite.
+17. AUDIO, zero noise (owner 28 Dec): no sfx on every cut (max 2 accents per reel), music only if clean, 24 dB under the voice, high/low-passed; every reel passes the audio QA in tools/footage/qa.sh; if in doubt, no music.
 
 ## A. SCHEDULE (UTC times for queue.json; item ids c1 = carousel, r1 = 18:00 reel, r2 = 13:00 reel)
 - Wed 23 to Sun 27 Dec 2026 (test week, 1 carousel 16:00 + 1 reel 18:00 a day):

@@ -66,3 +66,29 @@ Changed during QA: the hook box covered faces in the first shot, so I moved it d
 - No camera moves or punch-ins on cuts, and no sound design beyond the whoosh. The big pages often add a zoom punch on each number and a riser before the twist.
 - Captions are 3 words max and readable, but every group looks the same. A size or colour accent on the key word of each beat would add punch.
 - The number cards sit in the middle of the frame and can cover the subject (the 84% card over the cash).
+
+## AUDIO FIX 28 Dec
+
+Owner: "both have a NOISE in the background". The cause: build.py put whoosh.mp3 on every cut (20+ times in 30 s, which sounds like constant hiss) over a bed with strong low rumble. Both reels are re-rendered with the same scripts, the same footage list and the same voices. The voice was regenerated with tools/tts.py and config/voice.json, with speed and pitch unchanged.
+
+What changed (tools/footage/build.py):
+- No sfx on cuts. There are exactly 2 accents per reel: a soft pop (0.45 s) on the big number (ex1 84%, ex2 60%) and a short riser (0.9 s) ending on the twist (ex1 «يعني الفيلم», ex2 «والمفاجأة»). Each one is band-limited to 150 Hz-9 kHz and set 20 dB under the voice.
+- Music: ex1 uses curious-1, ex2 uses neutral-1. I measured them as the cleanest beds in the library: below 100 Hz they are 31 and 28 dB under the bed, and above 9 kHz 58 and 68 dB under. (By comparison, tense-1 and upbeat-1 are only 3-4 dB under in the low end.) Each bed is high-passed at 150 Hz and low-passed at 9 kHz (4-pole), uses a static gain with no dynamic normalising, has a sidechain duck and fades in and out over 0.3 s. build.py drops the music if the filtered bed still has rumble or hiss.
+- Voice: high-pass at 70 Hz and a static gain to -14 LUFS. De-ess was not needed (the sibilance measure is under the threshold). The old loudnorm (dynamic) was removed because it lifts the floor in pauses.
+- Number cards moved to the top third (y 150-640), so they no longer cover the subject. tools/overlap_check.js passed: ex1 330 frames, ex2 350 frames.
+- New audio QA: tools/footage/audio_qa.py, run by `tools/footage/qa.sh REEL contact.jpg preview/realfootage-test/stems/exN`. Stems are in preview/realfootage-test/stems/ (exN-voice/music/sfx.flac at final gain, plus exN-audio.json).
+
+| audio QA | ex1-popcorn | ex2-ikea | rule |
+|---|---|---|---|
+| (a) voice pauses > 0.25 s | 9, all PASS | 15, all PASS | < -50 dBFS, or music alone (within 1 dB) |
+| (a) loudest pause (music bed only, deliberately audible) | -33.6 dBFS | -33.9 dBFS | |
+| (a) noise floor (voice+sfx in pauses) | -73.0 dBFS | -72.5 dBFS | < -60 |
+| (b) sfx events | 2 | 2 | <= 2 |
+| (c) mix below 100 Hz vs voice | -16.4 dB | -32.1 dB | <= -10 |
+| (d) mix above 9 kHz vs mix | -21.1 dB | -18.7 dB | <= -12 |
+| music under voice while speaking | 38.9 dB | 39.0 dB | >= 24 |
+| loudness / true peak | -14.2 LUFS / -1.2 dBTP | -14.1 LUFS / -1.3 dBTP | -14 / <= -1 |
+| blackdetect, format | 0, 1080x1920 30 fps | 0, same | |
+| length | 33.0 s | 34.9 s | |
+
+Note: the pauses are very short (silences over 0.3 s are trimmed), so the bed is audible only in about 0.25 s gaps, at about -34 dBFS. If the owner still hears it, set `"no_music": true` in the spec and rebuild for a voice-only mix. The STT check was not re-run on the new voice takes.

@@ -176,5 +176,10 @@
    "n": "1956",
    "label": "أول مول مسكّر بأمريكا"
   }
- ]
+ ],
+ "music_track": "assets/music/neutral-1.mp3",
+ "accents": {
+  "pop": "ستين بالمية",
+  "riser": "والمفاجأة"
+ }
 }

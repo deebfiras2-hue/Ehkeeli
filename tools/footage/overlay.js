@@ -14,8 +14,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .w{padding:0 14px;border-radius:18px}.w.on{background:#FFD23F;color:#1B1A2E}
 #hook{position:absolute;left:60px;right:60px;top:820px;display:flex;justify-content:center}
 #hook div{font:800 104px/1.25 B;color:#1B1A2E;background:#FFD23F;border-radius:40px;padding:18px 40px 30px;text-align:center;max-width:920px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
-#num{position:absolute;left:60px;right:60px;top:480px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:80px}
-#num .n{font:800 230px/1 B;color:#FFD23F;background:#1B1A2E;border-radius:48px;padding:10px 60px 40px;direction:ltr;box-shadow:0 14px 44px rgba(0,0,0,.45)}
+#num{position:absolute;left:60px;right:60px;top:150px;height:490px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:80px;transform-origin:50% 50%}
+#num .n{font:800 170px/1 B;color:#FFD23F;background:#1B1A2E;border-radius:48px;padding:10px 60px 40px;direction:ltr;box-shadow:0 14px 44px rgba(0,0,0,.45)}
 #num .n.rise{color:#FAFAF7;background:#137A52}#num .n.drop{color:#FAFAF7;background:#D63A3F}
 #num .l{font:800 60px/1.3 B;color:#1B1A2E;background:#FAFAF7;border-radius:26px;padding:6px 30px 14px}
 </style></head><body><div id="tag">@ehkeeli.business</div><div id="hook"></div><div id="num"></div><div id="cap"></div>

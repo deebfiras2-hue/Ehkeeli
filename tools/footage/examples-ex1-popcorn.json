@@ -181,5 +181,10 @@
    "label": "ربح الأكل والمشروب تقريباً",
    "tone": "rise"
   }
- ]
+ ],
+ "music_track": "assets/music/curious-1.mp3",
+ "accents": {
+  "pop": "أربعة وتمانين",
+  "riser": "يعني الفيلم"
+ }
 }
