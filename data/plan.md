@@ -2,7 +2,7 @@
 | day | slot | series | topic | region | hook idea |
 |---|---|---|---|---|---|
 | Mon 28 | c1 16:00 / r1 18:00 | فلوسك #2 / كلمة بزنس #4 | Gross vs Net salary / Price | Gulf (UAE) | done |
-| Tue 29 | c1 16:00 نقطة التعادل Break-even (ready, owner) / r2 13:00 الخبر بدقيقة / r1 18:00 قصة شركة | + challenge teaser (story + caption line) | verify news first; Gulf or Levant company | Levant | teaser: «30 يوم بزنس تبدأ 1 يناير» |
+| Tue 29 | c1 16:00 نقطة التعادل Break-even (ready, owner) / r2 13:00 ماكدونالدز والإيجار Franchise (ready, owner) / r1 18:00 قصة شركة | + challenge teaser (story + caption line) | verify news first; Gulf or Levant company | Levant | teaser: «30 يوم بزنس تبدأ 1 يناير» |
 | Wed 30 | r2 13:00 التدفق النقدي Cash Flow (ready, owner) / c1 «شو ورا السعر؟» #2 / r1 كلمة بزنس #5 (الطلب) | | pan-Arab | |
 | Thu 31 | r2 trend (احزر الشركة) / r1 الصفقة: year-end recap | | needs sourced numbers | |
 | Fri 1 Jan | c1 غلط شائع / r1 تحدي 30 يوم · اليوم 1 (نموذج العمل) | | | |
