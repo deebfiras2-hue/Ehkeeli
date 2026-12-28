@@ -48,3 +48,40 @@ Caption:
 Facts: catalog test: $49 drew significantly higher demand than $44 or $54 (Chicago Booth Review, 1 Mar 1999, Anderson & Simester) + paper Quantitative Marketing and Economics 2003 (vol 1, 93-110; $9 endings raised demand in all three field experiments; Kellogg page/Springer DOI 10.1023/A:1023581927405). The specific 49/44/54 figures come from the Chicago Booth article about that study. Shop example hypothetical (مثلاً).
 QA: h264 High yuv420p 1080x1920 30fps, AAC 48k, 38.0 s, faststart; blackdetect first 2 s none; frame 0 shows hook; -14.7 LUFS integrated; Scribe matches script (كتالوج read as catalog, acceptable); contact sheet checked; carousel all 9 slides viewed; cover yellow (previous day ink).
 Stories: STORY/c1.jpg, STORY/r1.jpg. Website: docs/price.html, docs/net-salary.html, docs/challenge.html (30 days + free certificate), docs/quiz-1.html; permalink of cost.html fixed. Today's permalinks to be added next run (posts not live yet).
+
+## r1 REPLACED (07:30-08:30 UTC): «غرفة المستثمرين #1»: قيمة الشركة (Valuation), trial reel
+The morning's كلمة بزنس #4 (السعر) reel stays in place as backup: REEL/reel.mp4 + REEL/reel-cover.jpg. queue.json r1 now points to REEL/investor-room-1.mp4 + REEL/investor-room-1-cover.jpg. Series identity written to data/series-identity.md; source in src-ir1/ (engine tools/reel_render.js + tools/investor_room.js).
+Script (voices: narrator = Ghaida, سامر = Fadi, أبو فيصل = Khaled, الأستاذ حمدي = Shami, مدام نادين = Ghaida; eleven_v4, exact config settings, no speed/pitch change):
+راوية: طلب خمسين ألف، وضحكوا عليه.
+سامر: بدي خمسين ألف، مقابل عشرة بالمية.
+أبو فيصل: يعني شركتك بتسوى نص مليون؟  (push-in + heartbeat)
+[FREEZE + record scratch + desaturate, whip to the narrator]
+راوية: استنّى… شو يعني Valuation؟
+راوية: تخيّلها معمولة بعشر قطع.
+راوية: قطعة وحدة، عشرة بالمية، بخمسين ألف.
+راوية: يعني كلها بنص مليون. هاي هي قيمة الشركة، Valuation.   (formula once: القيمة = السعر ÷ النسبة · 50,000 ÷ 10% = 500,000)
+راوية: بس مبيعاته ستين ألف بالسنة، يعني بيدفعوا عالمستقبل.   (bars 500,000$ vs 60,000$ + «الفرق؟ سعر المستقبل»)
+[unfreeze]
+الأستاذ حمدي: ده معمول ولّا دَهَب؟
+مدام نادين: خمسين ألف، بس مقابل خمسة وعشرين بالمية.
+سامر: خمسة وعشرين بالمية؟!  (sweat close-up + heartbeat)
+راوية: يعني صارت بميتين ألف.
+راوية: لو إنت سامر، بتقبل؟ آه ولا لا؟  (end card + تابعنا; last frame = frame 0 wide shot)
+Maths: 50,000 ÷ 0.10 = 500,000 ✓ · 50,000 ÷ 0.25 = 200,000 ✓ · sales 60,000$/year (hypothetical). Site page notes the post-money/pre-money nuance (500,000 post, 450,000 pre).
+
+Self-check (lessons rule 14):
+- «القصة:» سامر، شب عنده مشروع معمول، طلب 50,000$ مقابل 10% قدام تلات مستثمرين، وطلع العرض المضاد بيقيّم شركته بـ 200,000$ بس.
+- «المشكلة اللي بيعرف حالو فيها المشاهد:» كل واحد عنده فكرة مشروع أو حلم يطلب تمويل، وما بيعرف إنو النسبة اللي بيعطيها هي سعر لشركته كلها.
+- «الترند:» لحظة «غرفة المستثمرين» (pitch-room moment) + freeze-frame «استنّى…» explainer, بنسختنا المرسومة الأصلية (no show name/footage).
+- «ليش حدا ما بيعرفنا رح يكمل للآخر:» الهوك بيفتح سؤال (ليش ضحكوا؟) بأول ثانية، الفريز والخدش كسر نمط بالثانية 9، والعرض المضاد مفاجأة بآخر 10 ثواني قبل ما نسأله هو: بتقبل؟
+
+QA results:
+- Format: h264 High yuv420p 1080x1920 30 fps, AAC 48 kHz stereo, 41.1 s, faststart.
+- Text check: tools/overlap_check.js via reel_render.js on every 3rd frame = PASS (exit 0); cover text check PASS.
+- Looked at: frames 0 / 0.5 / 1 s (fully bright, hook «طلب 50,000$ / وضحكوا عليه» + series tag visible from frame 0, nothing fades in), a 16-frame contact sheet, and a 21-frame preview sheet. Max 2 text elements at once (caption + one top card/chip); numbers 80-118 px next to words; captions 2-4 words in y 1362-1490 (single word only for «استنّى…»); palette colours only for design (skin/hair natural like the existing hosts).
+- Audio: integrated -14.1 LUFS, true peak about -1.4 dBTP; music stem -35.3 LUFS vs voice -14.0 = 21.3 dB under; sfx stem -32.9 LUFS, each cue set about 10-17 dB under the voice.
+- Scribe (scribe_v2) per line: 13/13 match the script (only tokenisation differences: digits for number words, وحدة/واحدة, ب200 for بميتين). Scribe on the FINAL mix: «طلب 50 ألف وضحكوا عليه. بدي 50 ألف مقابل 10%. يعني شركتك بتسوى نص مليون؟ استنى. شو يعني valuation؟ تخيلها معمولة بعشر قطع. قطعة واحدة 10% ب50 ألف. يعني كلها بنص مليون. هاي هي قيمة الشركة valuation. بس مبيعاته 60 ألف بالسنة. يعني بيدفعوا عالمستقبل. ده معمول ولا دهب؟ 50 ألف بس مقابل 25%. 25%! يعني صارت ب200 ألف. لو إنت سامر بتقبل آه ولا لأ؟» = matches.
+- Spelling pass (strict native read) of every on-screen word: غرفة المستثمرين · طلب · وضحكوا عليه · مقابل · أبو فيصل · بتسوى · قطعة وحدة · المعمولة كلها · القيمة = السعر ÷ النسبة · مبيعات السنة · الفرق؟ سعر المستقبل · الأستاذ حمدي · مدام نادين · القيمة صارت · لو إنت سامر، بتقبل؟ · اكتب آه ولا لا · تابعنا, and the caption: OK (hamzas, ة/ه, ى/ي checked; «استنّى»، «ولّا»، «تخيّلها» keep their shadda on purpose).
+- Cover: Ink (previous grid neighbours: 28 c1 yellow, 27 r1 ink with the carousel between), title «قيمة شركتي؟» + tag fully inside the 3:4 crop.
+- Weak points: 41 s (1 s over the 25-40 s target; the eleven_v4 pace is slow and every line was already cut short); Nadine and the narrator share Ghaida's voice (as briefed); Hamdi's Egyptian line is said by a Levantine voice, so he only has one short line.
+Website: docs/valuation.html (linked from docs/index.html + sitemap). Instagram permalink to be added after publishing.
