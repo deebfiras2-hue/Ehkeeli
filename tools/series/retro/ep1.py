@@ -1,7 +1,7 @@
 """Episode 1 «מי עשה לך את זה?». ep1.py BUILD --times a,b | --range a-b [--step n] [--threads n] [--w 720 --spp 5]   (BUILD/env.json = voice loudness per frame, made by sound.py)"""
 import sys; sys.argv_ = sys.argv; from cast import *; from flat import *; from lines import *
 B = sys.argv[1]; arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-WD = int(arg('--w', 720)); reset(); sc = setup(WD, WD * 16 // 9, int(arg('--spp', 5)), '#e8eef2', .5, int(arg('--threads', 0))); sc.view_settings.view_transform = 'Standard'; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 24; sc.cycles.seed = 3; sc.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'; sc.cycles.filter_width = 1.1; cam = Cam(50); R0 = Flat(); Z, H, R = zion(), dor(), ruti(); ENV = json.load(open(B + '/env.json'))
+WD = int(arg('--w', 720)); reset(); sc = setup(WD, WD * 16 // 9, int(arg('--spp', 5)), '#e8eef2', .5, int(arg('--threads', 0))); sc.view_settings.view_transform = 'Standard'; sc.cycles.max_bounces = 2; sc.cycles.diffuse_bounces = sc.cycles.glossy_bounces = 1; sc.cycles.transparent_max_bounces = 24; sc.cycles.seed = 3; sc.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'; sc.cycles.filter_width = 1.1; cam = Cam(50); R0 = Flat(); Z, H, R = zion(), dor(), ruti(); ENV = json.load(open(B + '/env.json'))
 for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
 top = area((0, 2.7, 2.2), (0, 0, 1.6), 1.6, 52, '#fff1d8'); win = area((-2.1, 1.7, 1.9), (0, 1.1, 1), 1.1, 34, '#dcecff'); fil = area((.5, 1.7, 4.6), (0, 1.2, 0), 2, 34, '#fff'); key = area((0, 1.8, .2), (0, 1.5, 1), .5, 5, '#fff3e0')
 def at(o, p, q): p = Vector((p[0], -p[2], p[1])); q = Vector((q[0], -q[2], q[1])); o.location = p; o.rotation_euler = (q - p).to_track_quat('-Z', 'Y').to_euler()

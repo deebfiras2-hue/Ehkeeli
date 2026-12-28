@@ -18,4 +18,8 @@ mus(C['drip'], C['jet'] - .3, .018, 0); mus(C['sledge'] - .1, C['ugly'], .05, 8,
 d = np.convolve(abs(vo), np.ones(4410) / 4410, 'same'); mu *= 1 - .5 * np.clip(d / .05, 0, 1); room = np.random.default_rng(1).normal(0, 1, N); room = np.convolve(room, np.ones(60) / 60, 'same') * .004
 rev = np.zeros(N)
 for dl, g in ((.023, .16), (.041, .11), (.067, .07)): k = int(dl * SR); rev[k:] += vo[:-k] * g
-y = vo + rev + fx + mu + room; (np.clip(y * .7, -1, 1) * 32767).astype('i2').tofile(B + '/mix.raw'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', B + '/mix.raw', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11,aresample=48000', '-ac', '2', B + '/mix.wav']); print('mixed')
+y = vo + rev + fx + mu + room; (np.clip(y * .7, -1, 1) * 32767).astype('i2').tofile(B + '/mix.raw'); g = 6.
+for _ in range(4):  # gain up to -14 LUFS under a -1.5 dB limiter
+    af = f'acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160:makeup=1,volume={g:.2f}dB,alimiter=limit=.84:level=0:attack=3:release=60,aresample=48000'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', B + '/mix.raw', '-af', af, '-ac', '2', B + '/mix.wav'])
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', B + '/mix.wav', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr; I = float(o.split('I:')[-1].split()[0]); P = o.split('Peak:')[-1].split()[0]; print(round(g, 2), I, P); g += -14 - I
