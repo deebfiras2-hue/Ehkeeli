@@ -1,0 +1,97 @@
+{
+ "duration": 33.733333,
+ "black": [],
+ "freeze_over_1.5s": [],
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.5,
+ "stt_final_mix": "بهالمدينة أول ما تقبض راتبك بتقسمه قبل ما تصرف ولا قرش. بهالمدينة ما حدا بيقول عن الإيراد إنه ربح. بهالمدينة اللي بيشتري بالتقسيط بيحسب المجموع مش القسط. بهالمدينة القهوة اليومية بتنحسب بالسنة. بهالمدينة اللي بيقولك حطها عالحساب بتحطله الفاتورة. بهالمدينة المصاري بتشتغل وأنت نايم. وأنت بأي مدينة عايش؟",
+ "stt_score": 0.979,
+ "stt_word_diffs": [
+  {
+   "script": "بيقلك",
+   "heard": "بيقولك"
+  }
+ ],
+ "stt_words_right": "47/48",
+ "audio_qa": {
+  "a_pauses": [
+   {
+    "t": 4.98,
+    "dur": 0.86,
+    "mix": -33.0,
+    "music": -33.9,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   },
+   {
+    "t": 9.06,
+    "dur": 0.88,
+    "mix": -32.7,
+    "music": -33.6,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   },
+   {
+    "t": 14.52,
+    "dur": 0.86,
+    "mix": -34.4,
+    "music": -35.3,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   },
+   {
+    "t": 18.8,
+    "dur": 0.94,
+    "mix": -33.0,
+    "music": -33.9,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   },
+   {
+    "t": 23.66,
+    "dur": 0.9,
+    "mix": -26.7,
+    "music": -35.3,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": true,
+    "ok": true
+   },
+   {
+    "t": 27.86,
+    "dur": 0.9,
+    "mix": -31.7,
+    "music": -32.6,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   },
+   {
+    "t": 30.72,
+    "dur": 3.0,
+    "mix": -32.5,
+    "music": -33.4,
+    "voice_sfx_floor": -180.0,
+    "sfx_accent": false,
+    "ok": true
+   }
+  ],
+  "a_noise_floor_dbfs": -180.0,
+  "b_sfx_events": 2,
+  "c_below100_vs_voice_db": -15.6,
+  "d_above9k_vs_mix_db": -22.1,
+  "music_under_voice_in_speech_db": 27.7,
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "result": "PASS"
+ },
+ "overlap": {
+  "checked_frames": 338,
+  "every_nth": 3,
+  "fails": 0,
+  "includes_3d_sign_text": true
+ }
+}

@@ -1,7 +1,7 @@
 // The town set: one street of shops (bank, phone shop, shawarma, coffee kiosk, souq), back rows of Levantine flat-roof houses
 // with water tanks, a park with a bench and palms, clouds, a sky that goes day -> sunset. buildTown(scene) returns handles.
 import * as THREE from 'three';
-import { BRAND, box, mk, mat, plane, signTex, stripes, palm, lamp, car, canvasTex, coin } from './kit.js';
+import { BRAND, box, mk, mat, plane, signTex, stripes, palm, lamp, car, canvasTex, coin, lerp } from './kit.js';
 export const FRONT = -6; // shop fronts (z); actors stand at z≈-3.5, road z -2..4, park z 7..14
 export function buildTown(sc) {
   const T = { win: [] };
@@ -25,12 +25,24 @@ export function buildTown(sc) {
   // --- bank
   { const d = 6, G = bld(-18, 9, 9, d, '#EDE6D8', { ground: 5, trim: '#CFC4AE' }); for (const cx of [-3, -1, 1, 3]) box(G, .7, 4.2, .7, '#FFFFFF', cx, 2.2, d / 2 + .6, .1);
     box(G, 9.4, .6, 2, '#E2D7C2', 0, 4.6, d / 2 + .6, .1); box(G, 9.4, .3, 2.4, '#D9CDB6', 0, .15, d / 2 + .8, .05); box(G, 2.2, 3.2, .2, '#5B4636', 0, 1.7, d / 2 + .02, .05);
-    signOn(G, d + 2, signTex('البنك', { bg: BRAND.ink, fg: BRAND.marker }), 4, 1, 5.6); const c = coin(G, .9, .3); c.rotation.x = Math.PI / 2; c.position.set(0, 7.4, d / 2 + .2); }
+    signOn(G, d, signTex('البنك', { bg: BRAND.ink, fg: BRAND.marker }), 4, 1, 7.0); const c = coin(G, .8, .3); c.rotation.x = Math.PI / 2; c.position.set(0, 8.35, d / 2 + .2); }
   // --- phone shop
   { const d = 5, G = bld(-9, 6.5, 7, d, '#7FC8E8', { tank: 1 }); box(G, 5.6, 3, .16, '#BFE6F7', .6, 1.8, d / 2 + .02, .05); box(G, 1.4, 3, .2, '#2B4C7E', -2.4, 1.6, d / 2 + .03, .05);
-    signOn(G, d, signTex('موبايلات', { bg: BRAND.paper, fg: BRAND.ink }), 4.6, 1.1, 4.0, '#2B4C7E');
-    T.poster = plane(G, signTex('95$', { w: 768, h: 640, bg: BRAND.marker, size: .44, sub: 'بالشهر', border: BRAND.drop }), 2.6, 2.17, .9, 1.85, d / 2 + .12);
+    signOn(G, d, signTex('موبايلات', { bg: BRAND.paper, fg: BRAND.ink }), 4.6, 1.1, 5.7, '#2B4C7E');
+    box(G, 2.6, 2.0, .1, '#2B4C7E', .9, 1.85, d / 2 + .1, .04); for (let i = 0; i < 3; i++) box(G, .5, .9, .12, i % 2 ? '#FAFAF7' : '#1B1A2E', .1 + i * .8, 1.75, d / 2 + .16, .08);
     for (let i = 0; i < 4; i++) box(G, .4, .7, .08, '#1B1A2E', -.9 + i * .55 + (i > 1 ? 2.1 : 0), .9, d / 2 + .14, .06); }
+  // --- the instalment poster on an A-frame board on the pavement (v2: low, so the shop sign stays out of the close-up).
+  // The front panel flips (T.flip.rotation.y 0 -> PI): front = «95$ بالشهر» poster, back = calculator face «1,140$».
+  { const G = T.board = new THREE.Group(); G.position.set(-7.6, .25, -3.0); sc.add(G); let front;
+    for (const sz of [-1, 1]) { const f = new THREE.Group(); f.position.set(0, 1.25, sz * .45); f.rotation.x = -sz * .18; G.add(f); box(f, 2.6, 2.7, .1, '#2B4C7E', 0, 0, 0, .05); if (sz > 0) front = f; }
+    for (const sx of [-1.2, 1.2]) box(G, .12, .5, 1.1, '#2B4C7E', sx, .25, 0, .03);
+    const F = T.flip = new THREE.Group(); F.position.set(0, .05, .09); front.add(F);
+    box(F, 2.4, 2.5, .08, '#1B1A2E', 0, 0, 0, .06);
+    T.poster = plane(F, signTex('95$', { w: 768, h: 768, bg: BRAND.marker, size: .44, sub: 'بالشهر', border: BRAND.drop }), 2.24, 2.24, 0, 0, .05);
+    const back = T.calcFace = new THREE.Group(); back.rotation.y = Math.PI; back.position.z = -.05; F.add(back);
+    box(back, 2.3, 2.4, .04, '#2B2B3D', 0, 0, 0, .05);
+    T.calcScreen = plane(back, signTex('1,140$', { w: 768, h: 300, bg: '#CDE8C8', fg: BRAND.drop, size: .6 }), 2.0, .78, 0, .66, .04);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) box(back, .38, .3, .1, c === 3 ? (r === 2 ? BRAND.marker : '#F28C28') : '#FAFAF7', -.72 + c * .48, -.02 - r * .4, .06, .06); }
   // --- shawarma
   { const d = 5, G = bld(0, 7, 6.6, d, '#F3A65A', { tank: 1, trim: '#FBE3C4' }); box(G, 5.8, 2.6, .16, '#3A2A22', 0, 1.9, d / 2 + .02, .05);
     const aw = new THREE.Mesh(new THREE.BoxGeometry(7.2, .2, 2.2), [mat('#C33'), mat('#C33'), new THREE.MeshStandardMaterial({ map: stripes('#D63A3F', '#FAFAF7') }), mat('#C33'), mat('#C33'), mat('#C33')]); aw.position.set(0, 3.6, d / 2 + 1); aw.rotation.x = .25; aw.castShadow = true; G.add(aw);
@@ -57,11 +69,17 @@ export function buildTown(sc) {
   // far hills
   for (let i = 0; i < 9; i++) { const o = mk(new THREE.ConeGeometry(14 + i % 3 * 5, 9 + i % 4 * 3, 6), mat(i % 2 ? '#C9B27E' : '#B9A06A', 1), -70 + i * 18, 4, -60 - (i % 3) * 8, sc); o.castShadow = false; }
   // street dressing
-  for (const x of [-23, -13.4, -4.6, 4.6, 13.2, 24]) palm(sc, x, -2.6, 5.2, .85 + (Math.abs(x) % 3) * .05);
+  for (const x of [-23, -11.2, -4.6, 4.6, 13.2, 24]) palm(sc, x, -2.6, 5.2, .85 + (Math.abs(x) % 3) * .05);
   for (const x of [-20, 6, 20]) lamp(sc, x, 4.4);
-  palm(sc, -10, 12, 5.5); palm(sc, 10, 12.5, 6); palm(sc, -3, 13.5, 4.6);
-  // park bench + flower beds
-  T.bench = new THREE.Group(); T.bench.position.set(2.5, .2, 10); sc.add(T.bench); box(T.bench, 4, .22, 1.2, '#A8683F', 0, 1.0, 0, .05); box(T.bench, 4, 1, .18, '#A8683F', 0, 1.7, -.55, .05); for (const sx of [-1.7, 1.7]) box(T.bench, .2, 1, 1.1, '#3A3A4A', sx, .5, 0, .03);
+  palm(sc, -10, 12, 5.5); palm(sc, 11, 12.5, 6); palm(sc, -4, 13.5, 4.6);
+  // park: hammock between two palms (v2 rule-6 gag) + flower beds
+  T.hamPalms = [palm(sc, .4, 12.5, 5.4, 1), palm(sc, 6.0, 12.5, 5.6, 1)];
+  T.hammock = new THREE.Group(); sc.add(T.hammock); T.hamA = new THREE.Vector3(.65, 3.5, 12.5); T.hamB = new THREE.Vector3(5.75, 3.5, 12.5);
+  T.hamSegs = []; for (let i = 0; i < 16; i++) { const b = box(T.hammock, .5, .1, 1.55, i % 2 ? '#F2E3C2' : '#D63A3F', 0, 0, 0, .04); T.hamSegs.push(b); }
+  T.hamRopes = [0, 1].map(() => box(T.hammock, .06, .06, 1, '#7A4A28', 0, 0, 0, .02));
+  T.hamSet = (sag, sway) => { const A = T.hamA, B = T.hamB, n = T.hamSegs.length, P = k => { const u = k / n; return new THREE.Vector3(lerp(A.x + .35, B.x - .35, u), lerp(A.y, B.y, u) - .3 - sag * 4 * u * (1 - u), A.z + sway * 4 * u * (1 - u)); };
+    T.hamSegs.forEach((b, k) => { const p = P(k + .5), q = P(k + 1), r = P(k); b.position.copy(p); b.rotation.set(sway * .3 * (1 - 2 * (k + .5) / n), 0, Math.atan2(q.y - r.y, q.x - r.x)); b.scale.x = q.distanceTo(r) / .5; });
+    [[A, P(0)], [B, P(n)]].forEach(([a, b], i) => { const r = T.hamRopes[i]; r.position.copy(a).add(b).multiplyScalar(.5); r.scale.set(1, 1, 1); r.lookAt(b); r.scale.z = a.distanceTo(b); }); return P; };
   for (let i = 0; i < 18; i++) mk(new THREE.SphereGeometry(.26, 8, 6), mat(['#D63A3F', '#FFD23F', '#FAFAF7', '#E85D9A'][i % 4], .6), -7 + i * .9, .45, 14.3, sc);
   // cars (moved by the episode)
   T.cars = [car(sc, 0, -.3, '#D63A3F'), car(sc, 0, 2.4, '#2F7DD1', Math.PI), car(sc, 0, -.3, '#FFD23F')];
