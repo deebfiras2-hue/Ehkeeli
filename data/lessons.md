@@ -2,11 +2,31 @@
 
 READ data/vision.md FIRST: it is the owner's vision for the page and every decision must serve it.
 
+## 000. STANDING ORDER (owner, 29 Dec 2026). WINS OVER EVERYTHING in this file, in vision.md, voice.json, carousel-spec.md and in your prompt where they differ
+The owner: "use this strategy, these concepts and everything we talked about, and post every day 2 reels and one carousel, don't ask more questions." They approved this style after rejecting the older ones. Safety, accuracy (2 sources), copyright and queue-format rules stay as they are.
+
+**Every day, 3 posts:** r2 reel 13:00 UTC (REEL2/), c1 carousel 16:00 UTC (CAROUSEL/), r1 reel 18:00 UTC (REEL/). This replaces the weekly slot table, "max 3 carousels a week", and "a trend every day" (a trend is optional).
+**Order of work in each run:** (1) make whatever is missing TODAY, the earliest slot first, and push after EACH finished item: r2 needs to be pushed by 12:45 UTC. (2) Then make TOMORROW's missing items, r2 first, so 13:00 is never at risk. An item already in a queue.json is finished: never change it.
+
+**Make them with tools/studio (README.md there; read it first).** Not reel-v2, not reel_render.js, not the two-friends dialogue, not drawn characters talking, not the Investor Room, not «بهالمدينة».
+1. **Shawarma-style reel**: real scenes + a 3D object + simple maths, word captions, yellow marker wipes. For one concept, or for a TRUE BUSINESS STORY (why a company won or lost, told as a story, Arab-relevant when possible).
+2. **2D reel**: mostly boards and 3D stages with a fuller step-by-step explanation, still with at least 2 real scenes.
+   Each day: one reel of each kind, never the same topic area twice in one day.
+3. **Carousel**: `python3 tools/studio/carousel.py SPEC.json OUTDIR`; example `tools/studio/examples/carousel-partnership.json`. 8-10 slides, one idea and one picture or sum per slide, something to save and use, a save slide, then the follow slide. Block types are in src/slides.jsx.
+
+**HOOK: NEVER GIVE THE ANSWER AT THE START.** Not in the first lines, not on the cover, not in the first lines of the caption. Open with a mystery about a real person, shop or company ("same 10,000$, why did one pay 12 and the other 50?"), tease a wrong guess, reveal around the middle, then one twist. The term's name comes AFTER the viewer understands it.
+**SCRIPT:** Levantine, short spoken sentences, 85-130 words, 30-55 s. Tell it like a friend telling a story. An example a shop owner, a student or an employee in any Arab country knows. No unknown American shops. End with an easy choice question, then «تابعنا للمزيد من مفاهيم عالم الأعمال.»
+**VOICE:** one lively continuous take of the whole script (the kit does it: Fadi, emotion tags, tashkeel on hard words). Never line by line. Captions spelled correctly and the same way everywhere.
+**TOPICS: NO OVERLAP.** Each topic is taught once, in one format. Take the next ones from data/plan.md; when they run out, choose what this audience needs most and has not had (check used-topics.json). The 30-day challenge from 1 Jan keeps its topics and its 18:00 slot, but in this style.
+**LOOK before verified=true:** cover, stills.jpg, contact.jpg and every slide. No text on text, nothing cut off, picture = word being said, numbers identical in voice, screen and caption, sums right. qa.json must say pass. If the kit fails for a reason you cannot fix, fall back to tools/footage/ for that reel and say so in the final notification.
+The review jobs must not change these formats back.
+
 ## 00. NO REPEATS (owner, 28 Dec 2026; overrides everything below where they differ)
 1. Teach each topic ONCE. Before choosing a topic check data/used-topics.json and this section. Already taught: revenue, profit, expenses, cost, price, pricing by area, net margin, budget, instalments, inflation, interest rates, gross/net salary, IPO, acquisition, valuation, pre/post-money, organic growth, break-even, franchise (McDonald's and rent).
-2. RESERVED, being produced with the owner: do NOT make a reel or carousel on these: cash flow, loan or partner (debt and equity), partnership agreement, Almarai vertical integration, customer acquisition cost, inventory turnover, assets and liabilities, Zara supply chain, shrinkflation, customer lifetime value.
+2. These topics of the owner plan are no longer reserved: make them in the order of data/plan.md. Already done: cash flow, loan or partner (debt and equity), partnership agreement.
 3. TUE 29 DEC: posts/2026-12-29/queue.json ALREADY HOLDS c1 (break-even carousel, owner approved, 16:00 UTC). Do not change, re-render, move or remove c1, its CAROUSEL/ files, STORY/c1.jpg or its caption. It ALSO HOLDS r2 (McDonald's reel, owner approved, 13:00 UTC): the 13:00 slot is taken, make no other r2 that day, and do not change, re-render, move or remove r2, its REEL2/ files, STORY/r2.jpg or its caption. ADD the day's other items to the same queue.json and captions.md.
 4. WED 30 DEC: posts/2026-12-30/queue.json ALREADY HOLDS r2 (cash flow reel, owner approved, 13:00 UTC). The 13:00 slot is taken: make no other r2 that day. Do not change, re-render, move or remove r2, its REEL2/ files, STORY/r2.jpg or its caption. ADD the other items to the same queue.json and captions.md.
+4b. 29 DEC r1 (loan or partner, 18:00) and 30 DEC c1 (partnership agreement, 16:00) are ALSO finished and queued: leave them as they are. 29 Dec is complete.
 5. The 30-day challenge uses the topic list in data/plan.md (same as docs/challenge.html), not any older list.
 
 ## 0. OWNER RESET, 28 Dec 2026 (OVERRIDES every section below where they differ)

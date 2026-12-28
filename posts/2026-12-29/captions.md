@@ -45,3 +45,20 @@ Invented example, marked in the caption and on slide 9: 900 + 450 + 150 = 1,500;
 #احكيلي_بزنس #امتياز #Franchise #ريادة_أعمال #بزنس
 
 Source: McDonald's 10-K FY2025, https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm : rents 10,442M, company-operated sales 9,690M, about 95% franchised. Revenue, not profit.
+
+## r1 reel: قرض ولا شريك؟ (Debt vs Equity), made with the owner
+
+نفس الـ 10,000$، ليش واحد دفع 12 والتاني 50؟ 🤯 (Debt vs Equity)
+
+سامي ورامي فتحوا محلات بنفس المبلغ. بعد 5 سنين الفرق كان 38,000$.
+السر مش بالمحل. السر بمين جابلهم المصاري 👀
+
+لو إنت مكانهم: قرض ولا شريك؟ اكتبلنا كلمة وحدة 👇
+احفظها وابعتها لصاحبك اللي بدّه يفتح مشروع 🔖
+
+مثال مبسّط بأرقام مفترضة: القرض كلفتو الكلية 2,000$، والمحل انباع بـ 200,000$. وبالقرض ممكن كمان تنطلب ضمانات.
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+
+#احكيلي_بزنس #شراكة #قرض #مشاريع_صغيرة #ريادة_الأعمال
+
+Invented example, marked on screen and in the caption. 10,000 loan, 12,000 repaid; partner puts 10,000 for 25%; shop sold for 200,000; 25% = 50,000. Voice: Fadi, one take (b2). Spec: tools/studio/examples/loan-or-partner.json

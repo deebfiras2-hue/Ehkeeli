@@ -1,0 +1,32 @@
+# Studio kit: the approved reel style (owner, 28 Dec 2026)
+One JSON spec makes one finished reel: one-take voice, real footage + real 3D + 2D boards, word-by-word captions, yellow marker wipes, sound, logo ending, cover and checks.
+Approved models to match: posts/2026-12-29/REEL2 (McDonald's story), posts/2026-12-30/REEL2 (Cash Flow, 2D). A complete working spec: `examples/loan-or-partner.json`. Copy its shape.
+
+## Use
+1. `bash tools/studio/setup.sh` (once per run). If it prints an `export REMOTION_BROWSER=...` line, run that line.
+2. Footage: `python3 tools/footage/fetch.py WORK/footage NAME "search words" --n 3`. Look at a frame of every clip first: it must show exactly what the words say, no logos, no readable foreign text, no wrong country cues.
+3. Write `WORK/spec.json` (clips sit in `WORK/footage/`).
+4. `python3 tools/studio/build.py WORK/spec.json WORK/out --voice-only` records 3 takes and prints a score against the script. All under 0.9: respell the misheard word in `say` (tashkeel), delete `WORK/out/voice`, record once more. Maximum 2 rounds.
+5. `python3 tools/studio/build.py WORK/spec.json WORK/out --stills 0.5,3,6,...` (one time inside every scene, near its end) makes `reel-cover.jpg` and `stills.jpg` in about a minute. LOOK at both, fix, repeat.
+6. `python3 tools/studio/build.py WORK/spec.json WORK/out` makes `reel.mp4`, `reel-cover.jpg`, `contact.jpg`, `qa.json`. `"pass": true` is required. LOOK at contact.jpg and compare `final.stt.txt` with the script.
+Run long renders in the background and wait for them; never kill and restart a render that is still progressing.
+
+## Spec
+- `sentences`: list of `{say, show?, gap?}`. `say` is spoken (emotion tags like [curious] [surprised] [mischievously] [confident] [friendly], tashkeel on hard words, numbers as words). `show` is the caption (correct spelling, SAME number of words). `gap` = seconds of pause before it (default 0.28; 0.4 before a turn). The last sentence is always `[friendly] تابعنا للمزيد من مفاهيم عالم الأعمال.`: the logo ending is added by itself.
+- `voice` fadi (default) or ghaida; `music` [before the reveal, after]; `legal` list of small lines on the ending; `take` to force b1/b2/b3.
+- **Cue** (used in from/at/until/valueAt/out/revealAt): `s4` = when sentence 4 starts, `s4.2` = its word number 2 (counting from 0), `s4.end`, plus an offset: `s4.2-0.1`. Every visual appears WITH its word.
+- `cover` = one scene without `from` (shown complete). `scenes`: the first has no `from`. Common fields: `from`, `lines`, `y` (top of the text, default 258), `note` (small line), `cut: true` (hard cut in place of the yellow wipe).
+- `lines`: `{t, style, at, until, size, color}`; style xl / l / m / s, `mark` (yellow box), `strike` (gets crossed out), `en`. `*word*` inside a line puts the marker on that word. Maximum 3 lines on screen. Lines shrink to fit; if one gets tiny, shorten it.
+- Scene types
+  - `footage`: `clip`, `start`, `focus` (0 left .. 1 right), `zoom` [from,to], `blur`, `gray`, `old`.
+  - `stage` (3D): `items`. Floor is y 0, x runs -2.6..2.6, colours yellow brown green red white blue ink gold grey.
+    - `{kind:"bar", x, h (0.8-4.6; use heights in true proportion), w, color, label, value, unit, at, valueAt, top (a prop), revealAt}`: with `revealAt` the bar carries a «؟» box until then.
+    - `{kind:"prop", name, x, y, scale, color, at, until, spin, float, label}`; names: question house shop person coin coins burger box phone cup truck bag paper milk shirt.
+    - `{kind:"coins", x, n, at, dur, label}` coins drop one by one. `{kind:"pie", y, r, at, parts:[{f, color, label, at, out}]}` with fractions adding to 1; `out` pulls that slice away.
+  - `board` (2D): `bg` ink / yellow / paper, `rows` `{at, l, v, color, total}` for sums and comparisons, or `cards` (in any scene) `{at, t, good, bad}`.
+  - `reveal`: full yellow, `word`, `sub`, `at`. The music stops just before it. Once per reel, for the hidden name or term, about the middle.
+
+## What makes it good
+- 30-55 s. A new picture every 2-4 s. Mix real footage and 3D/boards: never two boards in a row, never all footage.
+- Text between y 250 and y 1500. No text over a face or over the object being talked about.
+- Numbers on screen, in the voice and in the caption must be identical. Do the sums twice.

@@ -2,12 +2,14 @@
 | day | slot | series | topic | region | hook idea |
 |---|---|---|---|---|---|
 | Mon 28 | c1 16:00 / r1 18:00 | فلوسك #2 / كلمة بزنس #4 | Gross vs Net salary / Price | Gulf (UAE) | done |
-| Tue 29 | c1 16:00 نقطة التعادل Break-even (ready, owner) / r2 13:00 ماكدونالدز والإيجار Franchise (ready, owner) / r1 18:00 قصة شركة | + challenge teaser (story + caption line) | verify news first; Gulf or Levant company | Levant | teaser: «30 يوم بزنس تبدأ 1 يناير» |
-| Wed 30 | r2 13:00 التدفق النقدي Cash Flow (ready, owner) / c1 «شو ورا السعر؟» #2 / r1 كلمة بزنس #5 (الطلب) | | pan-Arab | |
-| Thu 31 | r2 trend (احزر الشركة) / r1 الصفقة: year-end recap | | needs sourced numbers | |
-| Fri 1 Jan | c1 غلط شائع / r1 تحدي 30 يوم · اليوم 1 (نموذج العمل) | | | |
-| Sat 2 Jan | r2 قصة شركة / r1 تحدي اليوم 2 (القيمة المقدّمة) | | | |
-| Sun 3 Jan | c1 quiz #2 / r1 تحدي اليوم 3 (بحث السوق) | | | |
+| Tue 29 | r2 13:00 / c1 16:00 / r1 18:00 | complete | McDonald's rent / Break-even / Loan or partner | pan-Arab | all ready |
+| Wed 30 | r2 13:00 ready / c1 16:00 ready / r1 18:00 to make | shawarma concept | customer acquisition cost (CAC) | pan-Arab | أكلك أرخص من سعره! مين دفع الباقي؟ |
+| Thu 31 | r2 | shawarma story | Almarai vertical integration (verify, 2 sources) | Gulf | ليش شركة حليب بتملك مزارع وشاحنات؟ |
+| Thu 31 | c1 | carousel | assets and liabilities | pan-Arab | شو بتملك وشو عليك؟ |
+| Thu 31 | r1 | 2D | inventory turnover | pan-Arab | ليش البضاعة عالرف مصاري نايمة؟ |
+| Fri 1 Jan | r2 / c1 / r1 | shawarma story / carousel / 2D | Zara speed (verify) / stacked discounts (50% then 20% is not 70%) / challenge day 1 | pan-Arab | كيف زارا بتسبق الموضة؟ / خصم 50% وفوقه 20%، كم دفعت؟ |
+| Sat 2 Jan | r2 / c1 / r1 | shawarma concept / carousel / 2D | shrinkflation / choose / challenge day 2 | pan-Arab | نفس السعر، وين راح الباقي؟ |
+| Sun 3 Jan | r2 / c1 / r1 | 2D / carousel / shawarma | customer lifetime value / choose / challenge day 3 | pan-Arab | ليش الزبون القديم أغلى من الجديد؟ |
 Rule: from 1 Jan the 18:00 reel is the challenge day; each ends with «اكتب ✅ يوم N وتحدّى صاحبك».
 
 ## تحدي 30 يوم بزنس: topics (also on docs/challenge.html)
