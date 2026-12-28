@@ -1,5 +1,5 @@
 // usage: node reel_render.js SPEC.js ALIGN.json OUTDIR   -> OUTDIR/silent.mp4 (video only, 1080x1920@30) + OUTDIR/cues.json (sfx times) + contact frames
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const {chromium}=require('playwright');const {check}=require('./overlap_check');const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const icon=require('./icon');
 const [specP,alignP,out]=process.argv.slice(2).map(p=>path.resolve(p));fs.mkdirSync(out,{recursive:true});
 const spec=require(specP);const al=JSON.parse(fs.readFileSync(alignP,'utf8'));
@@ -70,9 +70,13 @@ fs.writeFileSync(path.join(out,'cues.json'),JSON.stringify({sfx,end:END}));
  const fps=30,n=Math.ceil(END*fps);
  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(fps),'-c:v','mjpeg','-i','-','-c:v','libx264','-profile:v','high','-pix_fmt','yuv420p','-r','30','-crf','18','-preset','medium',path.join(out,'silent.mp4')],{stdio:['pipe','inherit','inherit']});
  const sheet=new Set([...Array(8)].map((_,i)=>Math.floor(n*(i+0.5)/8)));fs.mkdirSync(path.join(out,'frames'),{recursive:true});
- for(let f=0;f<n;f++){await p.evaluate(t=>setT(t),f/fps);const buf=await p.screenshot({type:'jpeg',quality:93});
+ const bad=[];
+ for(let f=0;f<n;f++){await p.evaluate(t=>setT(t),f/fps);if(f%3===0){for(const v of await check(p,1080,1920))bad.push({t:+(f/fps).toFixed(2),...v});}const buf=await p.screenshot({type:'jpeg',quality:93});
   if(sheet.has(f))fs.writeFileSync(path.join(out,'frames',`f${String(f).padStart(5,'0')}.jpg`),buf);
   if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));}
  if(process.argv[5])await p.evaluate(t=>setT(t),+process.argv[5]);
  ff.stdin.end();await new Promise(r=>ff.on('close',r));await b.close();console.log('frames',n,'end',END);
+ fs.writeFileSync(path.join(out,'overlap.json'),JSON.stringify(bad,null,1));
+ if(bad.length){console.error('TEXT CHECK FAILED ('+bad.length+' problems, see overlap.json). Text overlaps text or leaves the frame. Fix the layout and render again. First:',JSON.stringify(bad.slice(0,5)));process.exit(2);}
+ console.log('text check: PASS');
 })();
