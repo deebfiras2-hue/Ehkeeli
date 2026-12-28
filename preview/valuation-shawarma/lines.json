@@ -1,0 +1,13 @@
+[
+ {"id": "o1", "who": "landlord", "text": "[confident] أعطيني خمسين ألف، وخود عَشرة بالمية من المحل!"},
+ {"id": "n1", "who": "marzouq", "text": "[curious] بتوافق؟"},
+ {"id": "n2", "who": "marzouq", "text": "استنّى. احسبها معي."},
+ {"id": "n3", "who": "marzouq", "text": "[surprised] إذا العُشر بخمسين ألف، يعني المحل كلّو... بخمسمية ألف!"},
+ {"id": "n4", "who": "marzouq", "text": "[curious] بيستاهل؟ اسألو سؤال واحد: قدّيش بتربح بالسنة؟"},
+ {"id": "o2", "who": "landlord", "text": "[hesitant] عشر آلاف."},
+ {"id": "n5", "who": "marzouq", "text": "يعني حصّتك... ألف بالسنة."},
+ {"id": "n6", "who": "marzouq", "text": "[shocked] وبدّك خمسين سنة، بس لترجّع مصاريك!"},
+ {"id": "n7", "who": "marzouq", "text": "هاد اسمو تَقييم، Valuation. قدّيش صاحبو بيقول إنّو المحل بيسوى."},
+ {"id": "n8", "who": "marzouq", "text": "[confident] فقبل ما تقول موافق، اسأل عن الربح."},
+ {"id": "n9", "who": "marzouq", "text": "[friendly] تابعنا للمزيد من مفاهيم عالم الأعمال."}
+]
