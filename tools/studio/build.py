@@ -101,7 +101,17 @@ for i,s in enumerate(S[:-1]):s['a']=0 if i==0 else round(cue(s['from'])-(.08 if 
 for a,b in zip(S,S[1:]):
     a['b']=b['a']
     if b['a']-a['a']<.5:raise SystemExit(f"scene too short or out of order: {a.get('from')} -> {b.get('from')}")
-S[-1]['b']=end;KW=W+'/pub';shutil.rmtree(KW,ignore_errors=True);shutil.copytree(K+'/public',KW)
+S[-1]['b']=end
+def check(o):  # a bad cue otherwise fails only at render time, buried under a code frame
+    if isinstance(o,list):[check(v) for v in o]
+    elif isinstance(o,dict):
+        for k,v in o.items():
+            if k in('at','until','valueAt','labelAt','revealAt','out') and isinstance(v,str):
+                try:cue(v)
+                except (IndexError,ValueError):raise SystemExit(f'bad cue "{v}" ({k}): no such sentence or word')
+            else:check(v)
+check(S)
+KW=W+'/pub';shutil.rmtree(KW,ignore_errors=True);shutil.copytree(K+'/public',KW)
 def clip(j):
     s,name=j;s['key']=name;d=f'{KW}/work/{name}';os.makedirs(d);f=os.path.join(FD,s['clip']);w,h=map(int,run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0:s=x',f],capture_output=True,text=True).stdout.split()[0].split('x')[:2])
     vf=(f"crop={int(h*9/16)//2*2}:{h}:(iw-ow)*{s.get('focus',.5)}:0" if w/h>.5625 else f"crop={w}:{int(w*16/9)//2*2}:0:(ih-oh)*{s.get('focus',.5)}")+f',scale=1080:1920:flags=lanczos,setpts=PTS-STARTPTS,fps={FPS}'

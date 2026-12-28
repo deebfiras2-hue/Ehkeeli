@@ -1,0 +1,42 @@
+{
+ "take.mp4": {
+  "query": "takeaway food bag",
+  "page": "https://pixabay.com/videos/id-71127/",
+  "file": "https://cdn.pixabay.com/video/2021/04/15/71127-537986748_large.mp4",
+  "size": "4096x2160",
+  "duration": 19,
+  "tags": "French fries, potato, paper bag, food packaging, takeaway, fast food, snack, fried food, glove, hand, packing, food preparation, restaurant, kitchen, wooden table, serving, portion, golden, crispy, overhead view",
+  "license": "Pixabay Content License (https://pixabay.com/service/license-summary/) - free commercial use, no attribution required",
+  "original_download": "take.mp4"
+ },
+ "food.mp4": {
+  "query": "eating burger",
+  "page": "https://pixabay.com/videos/id-318798/",
+  "file": "https://cdn.pixabay.com/video/2025/11/29/318798_large.mp4",
+  "size": "1080x1936",
+  "duration": 9,
+  "tags": "fries, burger, food, chips, eating, hot, potato, crispy, fried, snack, golden, delicious, fast-food, steaming, oil, tempting, savory, appetizing, aromatic, tasty",
+  "license": "Pixabay Content License (https://pixabay.com/service/license-summary/) - free commercial use, no attribution required",
+  "original_download": "food.mp4"
+ },
+ "phone.mp4": {
+  "query": "woman using smartphone",
+  "page": "https://pixabay.com/videos/id-208770/",
+  "file": "https://cdn.pixabay.com/video/2024/04/20/208770_large.mp4",
+  "size": "1920x1080",
+  "duration": 9,
+  "tags": "woman, curly-hair, smartphone, texting, smile, mobile-phone, communication, technology, social-media, internet, denim-jacket, yellow-background, portrait, studio, touchscreen, digital, happy, young-woman, close-up, phone-use, personal-communication",
+  "license": "Pixabay Content License (https://pixabay.com/service/license-summary/) - free commercial use, no attribution required",
+  "original_download": "phone_1.mp4"
+ },
+ "burger.mp4": {
+  "query": "eating burger",
+  "page": "https://pixabay.com/videos/id-383258/",
+  "file": "https://cdn.pixabay.com/video/2026/10/18/383258_large.mp4",
+  "size": "1080x1920",
+  "duration": 11,
+  "tags": "burger, sandwich, eating, delicious, restaurant, carbohydrates, bread, cheese, lettuce, meal, dinner, lunch, gourmet, food, taste, fresh, seeded, brioche, savory",
+  "license": "Pixabay Content License (https://pixabay.com/service/license-summary/) - free commercial use, no attribution required",
+  "original_download": "food_1.mp4"
+ }
+}
