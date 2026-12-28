@@ -88,5 +88,18 @@
     "bpm": 100,
     "duration_s": 60.1,
     "lufs": -16
+  },
+  {
+    "file": "assets/music/bouncy-1.mp3",
+    "mood": "playful",
+    "use_for": [
+      "in-this-town",
+      "cartoon",
+      "light"
+    ],
+    "bpm": 110,
+    "duration_s": 36.0,
+    "lufs": null,
+    "note": "Eleven Music 28 Dec 2026, instrumental, for the town series"
   }
 ]
