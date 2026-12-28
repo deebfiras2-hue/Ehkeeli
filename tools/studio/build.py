@@ -126,7 +126,7 @@ if br:ex.append('--browser-executable='+br)
 run([npx,'bundle','src/index.jsx','--out-dir',W+'/bundle','--public-dir',KW,'--log=error'],cwd=K)
 def still(t,o,comp='reel'):run([npx,'still',W+'/bundle',comp,o,f'--props={W}/props.json',f'--frame={int(t*FPS)}','--image-format=jpeg','--jpeg-quality=93']+ex,cwd=K)
 if '--stills' in sys.argv:
-    L=[float(v) for v in arg('--stills').split(',')];still(0,OUT+'/reel-cover.jpg','cover')
+    L=[float(v) for v in arg('--stills').split(',')];[os.remove(f) for f in glob.glob(W+'/st*.jpg')];still(0,OUT+'/reel-cover.jpg','cover')
     with TP(2) as e:list(e.map(lambda j:still(j[1],f'{W}/st{j[0]:02d}.jpg'),enumerate(L)))
     run(['ffmpeg','-nostdin','-v','error','-y','-framerate','1','-i',W+'/st%02d.jpg','-vf',f'scale=300:-1,tile={min(8,len(L))}x{-(-len(L)//8)}','-frames:v','1',OUT+'/stills.jpg']);sys.exit()
 still(0,OUT+'/reel-cover.jpg','cover')
