@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const icon=require('./icon');
 const [specP,alignP,out]=process.argv.slice(2).map(p=>path.resolve(p));fs.mkdirSync(out,{recursive:true});
 const spec=require(specP);const al=JSON.parse(fs.readFileSync(alignP,'utf8'));
-const chars=al.alignment.characters,cs=al.alignment.character_start_times_seconds,ce=al.alignment.character_end_times_seconds;
+const chars=al.alignment.characters.map(c=>c.replace(/[\u064e\u0650]/g,"")),cs=al.alignment.character_start_times_seconds,ce=al.alignment.character_end_times_seconds;
 const full=chars.join('');const END=ce[ce.length-1]+0.5;
 // segments -> time ranges
 let pos=0;const segs=spec.segments.map(text=>{const i=full.indexOf(text,pos);if(i<0)throw new Error('segment not found: '+text);pos=i+text.length;return{text,i};});
