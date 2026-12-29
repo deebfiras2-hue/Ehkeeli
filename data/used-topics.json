@@ -109,5 +109,13 @@
   "region": "Gulf (Saudi Arabia)",
   "company": "Almarai",
   "format": "reel"
+ },
+ {
+  "date": "2026-12-31",
+  "series": "شو إلك وشو عليك؟",
+  "topic": "الأصول والالتزامات (Assets & Liabilities)",
+  "region": "pan-Arab",
+  "company": null,
+  "format": "carousel"
  }
 ]
