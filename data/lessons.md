@@ -9,7 +9,8 @@ The owner: "use this strategy, these concepts and everything we talked about, an
 **NO TRIAL REELS:** always "trial": false. Meta refuses trial reels while the page is this small, and that blocked a finished reel on 28 Dec.
 
 **Every day, 3 posts:** r2 reel 13:00 UTC (REEL2/), c1 carousel 16:00 UTC (CAROUSEL/), r1 reel 18:00 UTC (REEL/). This replaces the weekly slot table, "max 3 carousels a week", and "a trend every day" (a trend is optional).
-**Order of work in each run:** (1) make whatever is missing TODAY, the earliest slot first, and push after EACH finished item: r2 needs to be pushed by 12:45 UTC. (2) Then make TOMORROW's missing items, r2 first, so 13:00 is never at risk. An item already in a queue.json is finished: never change it.
+**WHEN A RUN IS DONE (hard rule):** a run ends only when TODAY, TOMORROW and THE DAY AFTER each have r2, c1 and r1 in posts/<date>/queue.json with files pushed. "Today is already complete" is NOT a reason to stop: go on to the next empty slot. On 29 Dec the run stopped after 1 minute because today was full, and 31 Dec stayed empty.
+**Order of work in each run:** list the 9 slots of those 3 days, then make every empty one, earliest first, and push after EACH finished item (today's r2 by 12:45 UTC). If time or voice credit runs out, the earliest slots matter most; name the empty ones in a PushNotification. An item already in a queue.json is finished: never change it.
 
 **Make them with tools/studio (README.md there; read it first).** Not reel-v2, not reel_render.js, not the two-friends dialogue, not drawn characters talking, not the Investor Room, not «بهالمدينة».
 1. **Shawarma-style reel**: real scenes + a 3D object + simple maths, word captions, yellow marker wipes. For one concept, or for a TRUE BUSINESS STORY (why a company won or lost, told as a story, Arab-relevant when possible).
