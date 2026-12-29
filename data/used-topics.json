@@ -117,5 +117,13 @@
   "region": "pan-Arab",
   "company": null,
   "format": "carousel"
+ },
+ {
+  "date": "2026-12-31",
+  "series": "كلمة بزنس",
+  "topic": "دوران المخزون (Inventory Turnover)",
+  "region": "pan-Arab",
+  "company": null,
+  "format": "reel"
  }
 ]
