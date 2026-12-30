@@ -20,3 +20,4 @@
 - 2026-12-29 18:35 UTC | first-comment | post 18115454150459842 (reel debt vs equity) | لو معك 10,000$ اليوم، بتفتح مشروع ولا بتحطهم بالبنك؟ 🤔
 2026-12-30 16:37 UTC | first-comment | 'إنتو، شريككن كان صاحبكن من قبل ولا غريب؟ 🤝' | post 18123334430616857 (partnership agreement, comment id 18124378630992123)
 2026-12-30 18:36 UTC | first-comment | 'إنتو، شو بيخليكن تنزّلوا تطبيق: الخصم، ولا شي تاني؟ 🤔' | post 18080793218595224 (reel CAC, comment id 18094978835276437)
+- 2026-12-30 22:15 UTC (owner review): checked today's 3 posts live. c1 and r1 carry only the page's own first comment (natural white Levantine, one short question, no advice, no politics). r2 (13:00 cash flow) has NO first comment again: seed 13:00 reels too. No user comments, no tags, no AI question to answer. Comments API works; DMs blocked by owner setting (#200).
