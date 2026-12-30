@@ -61,3 +61,6 @@ Checks: qa.json pass, 46.9 s, -14.1 LUFS, 12.0 MB, speech match 0.943; cover, st
 
 ## r2 remake (30 Dec, new editing)
 Same script, scenes, caption, facts and footage pages; new recording. qa.json pass, 44.3 s, -14.1 LUFS, 18.1 MB, speech match 0.987; cover and contact sheet looked at.
+
+## r1 remake (30 Dec, new editing)
+Same script, scenes, caption and time; new recording. The cardboard-rollers clip in the fast-selling scene was replaced by a checkout clip, https://pixabay.com/videos/id-292751/ (instead of id-69), text placed below the faces. qa.json pass, 45.8 s, -14.0 LUFS, 14.1 MB, speech match 0.919; cover, stills and contact sheet looked at.
