@@ -2,6 +2,22 @@
  "date": "2027-01-01",
  "items": [
   {
+   "id": "r2",
+   "type": "reel",
+   "series": "قصة شركة",
+   "time_utc": "2027-01-01T13:00:00Z",
+   "files": [
+    "posts/2027-01-01/REEL2/reel.mp4"
+   ],
+   "cover": "posts/2027-01-01/REEL2/reel-cover.jpg",
+   "caption": "ليش ماكينة الحلاقة رخيصة… وشفراتها نار؟ 🪒\nالقصة اللي بتسمعها عن جيليت ناقصها نصّها.\nوعمر بعمّان حسبها متأخّر.\n\nإنت شو بتسأل أوّل: سعر الماكينة ولا الشفرة؟ 👇\nاحفظها 🔖 وابعتها لرفيق بيشتري بلا ما يحسب ✈️\n\nأسعار عمر مثال مفترض. معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.\n\n#احكيلي_بزنس #نموذج_العمل #تسويق #مشاريع_صغيرة #ريادة_الأعمال",
+   "verified": true,
+   "status": "ready",
+   "needs_sound": false,
+   "trial": false,
+   "note": "Gillette razor and blades, flow style, replaces the withdrawn Zara reel; sound effects-only"
+  },
+  {
    "id": "c1",
    "type": "carousel",
    "series": "شو ورا السعر؟",

@@ -1,29 +1,32 @@
 # 2027-01-01 (Fri)
 
-## r2 reel: قصة شركة — سرعة زارا (Zara)
+## r2 reel: قصة شركة — جيليت: الماكينة والشفرة (Razor and Blades)
 
-نفس الموديل ما مشي… ليش واحد خسارتو 10 أضعاف التاني؟ 👕
-محلّين تياب، ونفس نسبة البيع.
-الفرق صار قبل ما يفتحوا الباب للزباين.
+ليش ماكينة الحلاقة رخيصة… وشفراتها نار؟ 🪒
+القصة اللي بتسمعها عن جيليت ناقصها نصّها.
+وعمر بعمّان حسبها متأخّر.
 
-لو المحل إلك: كمية كبيرة أرخص، ولا دفعات صغيرة أغلى؟ 👇
-احفظها 🔖 وابعتها لصاحب محل ✈️
+إنت شو بتسأل أوّل: سعر الماكينة ولا الشفرة؟ 👇
+احفظها 🔖 وابعتها لرفيق بيشتري بلا ما يحسب ✈️
 
-أرقام المحلّين مثال مبسّط مفترض. معلومة، مش نصيحة مالية.
-المصادر: دراسة حالة من هارفارد عن Zara (Ghemawat & Nueno, 2003، تعديل 2006) وصفحة الأسئلة الشائعة لشركة Inditex (2026).
-صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+أسعار عمر مثال مفترض. معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
 
-#احكيلي_بزنس #موضة #تجارة #مشاريع_صغيرة #ريادة_الأعمال
+#احكيلي_بزنس #نموذج_العمل #تسويق #مشاريع_صغيرة #ريادة_الأعمال
 
-Facts (two sources):
-- New designs reach Zara stores within 4-5 weeks, restocks in 2 weeks; small batches; stores supplied twice a week: Ghemawat & Nueno, "ZARA: Fast Fashion", HBS 9-703-497 (2003, rev. 2006): https://didierdiaz.com/wp-content/uploads/2019/10/Zara-fast-fashion-Case-study-HVR.pdf
-- Stores supplied twice a week, always with new models; 36-48 h to store: https://www.inditex.com/itxcomweb/es/en/press/frequent-questions (read 30 Dec 2026)
-- "Small batches usually cost more per piece" is a general trade-off, worded with غالباً. Shop numbers are an invented example: 1,000x10=10,000, 300x20=6,000, -4,000; 100x10=1,000, 30x20=600, -400.
-القصة: two clothes shops, same flop, very different loss. المشكلة: unsold stock. الترند: two people, one number. ليش يكمل: why is one loss 10x.
-Voice: Fadi, one take. Spec: tools/studio/examples/zara-speed.json
-Script: سامي ورامي، عندهم محلّين تياب. ونفس الموديل ما مشي عند التنين. بآخر الموسم، سامي ناقصو أربعة آلاف دولار. ورامي؟ 400 بس! شو اللي صار؟ بتقول: رامي أشطر بالبيع؟ لا! التنين باعوا 30 بالمية. سامي طلب 1000 قطعة، مرّة وحدة. القطعة بعشرة دولار، وبيبيعها بعشرين. باع 300 بس، يعني رجّع ستّة آلاف من عشرة. رامي طلب 100 قطعة، يجرّب. باع 30، ورجّع 600 من ألف. وما طلب هالموديل مرّة تانية. هاد، سرّ زارا! حسب دراسة من هارفارد، الموديل الجديد بيوصل محلاتها خلال أربع أو خمس أسابيع. مش شهور. وكل محل بيستلم دفعة جديدة مرّتين بالأسبوع. بتجرّب كمية صغيرة، واللي بيمشي بتزيدو. بس انتبه! الدفعة الصغيرة غالباً أغلى عالقطعة. لو المحل إلك: كمية كبيرة أرخص، ولا دفعات صغيرة أغلى؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
-Footage (Pixabay Content License): https://pixabay.com/videos/id-115791/, https://pixabay.com/videos/id-180618/, https://pixabay.com/videos/id-209895/, https://pixabay.com/videos/id-22602/, https://pixabay.com/videos/id-271466/
-Checks: qa.json pass, 54.7 s, -14.0 LUFS, 19.2 MB, speech match 0.957; cover, stills and contact sheet looked at.
+Hooks (8): 1) ليش ماكينة الحلاقة رخيصة، وشفراتها نار؟ 2) أشهر قصة عن شفرة الحلاقة… طلعت غلط! 3) بأوّل سنة، باع 51 ماكينة حلاقة بس! 4) وزّع الماكينة ببلاش؟ ما صارت هيك! 5) دفعت دينارين عالماكينة، وطارت ستة وثمانين! 6) شفرة صغيرة، وبتاخد منك أكتر من الماكينة! 7) رجل اخترع ماكينة، وباعها غالية. ليش رخصت؟ 8) الماكينة بدينارين. مين عم يربح منك؟
+Winner: 1. One thing you can picture, a contradiction everyone has lived, no answer given, readable on frame 0; 2, 3, 4 and 7 need the story first, 5 and 8 give the answer away.
+
+Facts (two sources each):
+- The Gillette set sold for $5 at launch, expensive: https://en.wikipedia.org/wiki/Gillette · https://www.fundinguniverse.com/company-histories/the-gillette-company-history/
+- First year (1903): 51 razors sold: same two pages.
+- Patent granted 1904, expired 1921: same two pages.
+- In 1921 the old model was sold for $1 and the redesigned one for $5: same two pages.
+- The "give away the razor" story does not describe Gillette in the patent years (worded «بيقولوا… بس بالأوّل صار العكس»): https://en.wikipedia.org/wiki/Razor_and_blades_model, which cites R. Picker, "The Razors-and-Blades Myth(s)": https://chicagounbound.uchicago.edu/cgi/viewcontent.cgi?article=2716&context=journal_articles (paper itself seen only through search summaries)
+- Omar is an invented example: 2 + 7 x 12 = 86 JD a year, 84 of it on blades.
+Voice: Fadi, one take. Spec: tools/studio/examples/gillette-razor-blades.json (pictures: examples/gillette-cut/, copy to cut/ beside the spec)
+Script: ليش ماكينة الحلاقة رخيصة، وشفراتها نار؟ عمر، بعمّان، دفع عالماكينة دينارين. وكل شهر، علبة شفرات بسبعة! يعني أربعة وتمانين دينار بالسنة. بيقولوا إنّو جيليت وزّع الماكينة ببلاش، ليبيع الشفرات. بس بالأوّل، صار العكس! ماكينتو كانت غالية، بخمس دولارات، قبل أكتر من مية سنة. وبأوّل سنة، باع واحد وخمسين ماكينة بس. بعدين أخد براءة اختراع، تحمي فكرتو. وسنة الـ 1921، خلصت الحماية. وقتها، نزّل الموديل القديم بدولار واحد! وخلّى الجديد بخمسة. هاد اسمو، Razor and Blades. يعني الماكينة رخيصة، والربح من اللي بترجع تشتريه. متل الطابعة وحبرها. قبل ما تشتري، احسب تكلفة سنة كاملة. إنت شو بتسأل أوّل: سعر الماكينة، ولا الشفرة؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
+Pictures (Pixabay Content License): https://pixabay.com/photos/men-attractive-portrait-beauty-job-9079574/, https://pixabay.com/photos/chrome-safety-razor-2202194/, https://pixabay.com/photos/wet-shavers-shaver-razor-sound-946396/, https://pixabay.com/photos/razor-blade-blade-sharp-to-cut-2132096/, https://pixabay.com/photos/ink-texture-cmyk-2d-2823603/
+Checks: qa.json pass, effects-only, 49.2 s, -14.1 LUFS, speech match 0.967; cover, stills and contact sheet looked at. Story: STORY/r2.jpg.
 
 ## c1 carousel: شو ورا السعر؟ — الخصم فوق الخصم (Stacked discounts)
 
