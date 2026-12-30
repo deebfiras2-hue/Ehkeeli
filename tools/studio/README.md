@@ -15,8 +15,8 @@ Run long renders in the background and wait for them; never kill and restart a r
 - `sentences`: list of `{say, show?, gap?}`. `say` is spoken (emotion tags like [curious] [surprised] [mischievously] [confident] [friendly], tashkeel on hard words, numbers as words). `show` is the caption (correct spelling, SAME number of words). `gap` = seconds of pause before it (default 0.28; 0.4 before a turn). The last sentence is always `[friendly] تابعنا للمزيد من مفاهيم عالم الأعمال.`: the logo ending is added by itself.
 - `voice` fadi (default) or ghaida; `music` [before the reveal, after]; `legal` list of small lines on the ending; `take` to force b1/b2/b3.
 - **Cue** (used in from/at/until/valueAt/out/revealAt): `s4` = when sentence 4 starts, `s4.2` = its word number 2 (counting from 0), `s4.end`, plus an offset: `s4.2-0.1`. Every visual appears WITH its word.
-- `cover` = one scene without `from` (shown complete). `scenes`: the first has no `from`. Common fields: `from`, `lines`, `y` (top of the text, default 258), `note` (small line), `cut: true` (hard cut in place of the yellow wipe).
-- `lines`: `{t, style, at, until, size, color}`; style xl / l / m / s, `mark` (yellow box), `strike` (gets crossed out), `en`. `*word*` inside a line puts the marker on that word. Maximum 3 lines on screen. Lines shrink to fit; if one gets tiny, shorten it.
+- `cover` = one scene without `from` (shown complete). `scenes`: the first has no `from`. Common fields: `from`, `lines`, `y` (top of the text, default 258), `note` (small line), `cut: true` (hard cut with a small punch-in), `trans` (`wipe` / `up` / `side`; without it they rotate by themselves).
+- `lines`: `{t, style, at, until, size, color}`; style xl / l / m / s, `mark` (THE key word: slams in, stretches with kashida, underlined on stages, yellow box on footage; one per scene, 1-3 words), `strike` (gets crossed out), `en`. `*word*` inside a line puts the marker on that word. Maximum 3 lines on screen. Lines shrink to fit; if one gets tiny, shorten it.
 - Scene types
   - `footage`: `clip`, `start`, `focus` (0 left .. 1 right), `zoom` [from,to], `blur`, `gray`, `old`.
   - `stage` (3D): `items`. Floor is y 0, x runs -2.6..2.6, colours yellow brown green red white blue ink gold grey.
@@ -25,6 +25,11 @@ Run long renders in the background and wait for them; never kill and restart a r
     - `{kind:"coins", x, n, at, dur, label}` coins drop one by one. `{kind:"pie", y, r, at, parts:[{f, color, label, at, out}]}` with fractions adding to 1; `out` pulls that slice away.
   - `board` (2D): `bg` ink / yellow / paper, `rows` `{at, l, v, color, total}` for sums and comparisons, or `cards` (in any scene) `{at, t, good, bad}`.
   - `reveal`: full yellow, `word`, `sub`, `at`. The music stops just before it. Once per reel, for the hidden name or term, about the middle.
+
+## Motion (owner, 30 Dec 2026: "same content, just the motions and editing better, with a narrator still")
+Automatic for every spec, nothing to switch on (src/fx.jsx): blur-to-sharp key words, kashida and underline, moving 3D camera, whip transitions with motion blur, shake, flash, dust, grid, glow, grain, riser and near silence before the reveal. Do not turn it off and do not change voice, captions, length or content because of it.
+Best use: a small `m`/`l` line, then ONE `mark` word below it; a `valueAt` on every bar; one `reveal` per reel. Stills taken within 0.3 s of a scene change or a new word look blurred: that is the motion, so check stills later in the scene.
+The render is slower than before because of the blur: run it in the background.
 
 ## What makes it good
 - 30-55 s. A new picture every 2-4 s. Mix real footage and 3D/boards: never two boards in a row, never all footage.

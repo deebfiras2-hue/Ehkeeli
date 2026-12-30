@@ -133,20 +133,23 @@ still(0,OUT+'/reel-cover.jpg','cover')
 N=round(end*FPS);J=max(1,min(3,(os.cpu_count() or 4)//4));E=[N*i//J for i in range(J+1)]
 def part(i):
     for k in range(4):
-        r=subprocess.run([npx,'render',W+'/bundle','reel',f'{W}/p{i}.mp4',f'--props={W}/props.json',f'--frames={E[i]}-{E[i+1]-1}','--muted','--codec=h264','--crf=17','--image-format=jpeg','--jpeg-quality=94','--color-space=bt709','--concurrency=3']+ex,cwd=K,capture_output=True,text=True,encoding='utf-8',errors='replace')
+        r=subprocess.run([npx,'render',W+'/bundle','reel',f'{W}/p{i}.mp4',f'--props={W}/props.json',f'--frames={E[i]}-{E[i+1]-1}','--muted','--codec=h264','--crf=21','--image-format=jpeg','--jpeg-quality=94','--color-space=bt709','--concurrency=3']+ex,cwd=K,capture_output=True,text=True,encoding='utf-8',errors='replace')
         if r.returncode==0:return
         print('retry part',i,r.stderr[-600:],flush=True)
     raise SystemExit('render failed')
 with TP(J) as e:list(e.map(part,range(J)))
 open(W+'/l.txt','w').write(''.join(f"file 'p{i}.mp4'\n" for i in range(J)));run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-i',W+'/l.txt','-c','copy',W+'/v.mp4'])
 # ---------- sound: voice, soft accents on real events, music that stops for a beat before the reveal ----------
+# same rule as transOf in src/fx.jsx
+trans=lambda s,i:s.get('trans') or ('wipe' if s['type']=='logo' else 'none' if s['type']=='reveal' else ['wipe','up','side'][i%3])
 F=[(.02,'hit',-15)];R0=None
 for i,s in enumerate(S):
     if s['type']=='reveal':R0=R0 or cue(s.get('at',s['a']));F+=[(cue(s.get('at',s['a']))-.02,'hit',-6)]
     elif s['type']=='logo':F+=[(s['a']-.15,'whoosh',-12),(s['a']+.6,'pop',-11),(s['a']+.7,'twinkle',-13)]
-    elif i and not s.get('cut'):F.append((s['a']-.15,'whoosh',-12))
+    elif i and not s.get('cut'):F.append((s['a']-.15,'whoosh',-12) if trans(s,i)=='wipe' else (s['a']-.18,'whoosh',-9))
+    elif i:F.append((s['a'],'hit',-15))
     for l in s.get('lines',[]):
-        if l.get('at','0')!='0' and l.get('style') in('mark','strike'):F.append((cue(l['at']),'chalk' if l['style']=='strike' else 'pop',-12))
+        if l.get('at','0')!='0' and l.get('style') in('mark','strike'):F+=[(cue(l['at']),'chalk' if l['style']=='strike' else 'hit',-12 if l['style']=='strike' else -13)]
     F+=[(cue(c['at']),'pop',-11) for c in s.get('cards',[])+s.get('rows',[])]
     for o in s.get('items',[]):
         at=cue(o['at']) if 'at' in o else None
@@ -169,6 +172,16 @@ for t0,f,d in G2:
 mu=spec.get('music',['curious-1','bouncy-1']);M=[(0,R0-.55,mu[0]),(R0+.1,end,mu[-1])] if R0 else [(0,end,mu[0])]
 for a,z,f in M:
     if z-a>1:x=fade(src(snd(f),-35,z-a,True,'highpass=f=120,lowpass=f=9000,').reshape(-1,2)[:int((z-a)*SR)],.1,.5 if z==end else .12);k=round(a*SR);x=x[:NS-k];b[k:k+len(x)]+=x
+def riser(d):  # generated here: rising air and tone that stops dead before the reveal
+    e=np.arange(int(d*SR))/SR;u=e/d;z=np.random.default_rng(5).normal(size=len(e));z=np.convolve(z-np.convolve(z,np.ones(24)/24,'same'),np.ones(4)/4,'same');x=(z*u**3*.5+np.sin(2*np.pi*np.cumsum(170*2**(2.1*u))/SR)*u**2*.4)*np.minimum(1,(d-e)/.015);return np.stack([x,x],1).astype(np.float32)
+def boom(d=1.1):
+    e=np.arange(int(d*SR))/SR;x=np.tanh(2*np.sin(2*np.pi*np.cumsum(44+90*np.exp(-e*26))/SR)*np.exp(-e*4))*np.minimum(1,(d-e)/.1);return np.stack([x,x],1).astype(np.float32)
+def put(x,t0,g):
+    k=max(0,round(t0*SR));x=x[:NS-k];b[k:k+len(x)]+=x*g
+if R0:
+    put(riser(1.3),R0-1.55,.085);k=round((R0-.22)*SR);e=round((R0-.03)*SR);sp=np.abs(vo[k:e]).max() if e>k else 1
+    if sp<.02:b[k:e]*=.05                                    # near silence before the biggest hit, never over the voice
+    put(boom(),R0-.02,.3)
 wav(W+'/m.wav',b*min(1,.95/np.abs(b).max()))
 def L(p):e=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,errors='replace').stderr;return float(re.findall(r'I:\s+(-?[\d.]+)',e)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',e)[-1])
 g=-14-L(W+'/m.wav')[0]

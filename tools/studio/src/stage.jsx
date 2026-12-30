@@ -8,7 +8,10 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 export const COL = {yellow: '#FFD23F', brown: '#A4571F', green: '#1C9A66', red: '#D63A3F', white: '#FAFAF7', blue: '#4C63D9', ink: '#2B2A44', gold: '#FFC52E', grey: '#8D8BA6'};
 const c3 = (c) => COL[c] || c;
 const CAM = {pos: [1.2, 7.2, 34.5], look: [0, 4.7, 0], fov: 27, up: 130};  // up: pixels the picture is lifted so captions stay under the floor line
-const pcam = new THREE.PerspectiveCamera(CAM.fov, 1080 / 1920, .1, 200); pcam.position.set(...CAM.pos); pcam.lookAt(...CAM.look); pcam.updateMatrixWorld(); pcam.updateProjectionMatrix();
+const pcam = new THREE.PerspectiveCamera(CAM.fov, 1080 / 1920, .1, 200);
+// Moving camera: swings in fast at the start of a scene, then pushes in slowly. Labels use the same camera, so they stay on their objects.
+export const setCam = (t, dur, k = 0) => { const side = k % 2 ? 1 : -1, e = 1 - Math.pow(1 - Math.min(1, Math.max(0, t / .75)), 4), u = Math.min(1, Math.max(0, t / Math.max(dur, 1))); const an = side * ((1 - e) * .5 + .055 - .1 * u), d = CAM.pos[2] * (1 + (1 - e) * .22 - .045 * u); const pos = [CAM.pos[0] + Math.sin(an) * d, CAM.pos[1] + (1 - e) * 3 - u * .5, Math.cos(an) * d]; pcam.position.set(...pos); pcam.lookAt(...CAM.look); pcam.updateMatrixWorld(); pcam.updateProjectionMatrix(); return pos; };
+setCam(1e3, 1e9);
 export const px = (x, y, z = 1) => { const v = new THREE.Vector3(x, y, z).project(pcam); return [(v.x + 1) * 540, (1 - v.y) * 960 - CAM.up]; };
 const M = ({c = 'white', r = .42, m = 0}) => <meshPhysicalMaterial color={c3(c)} roughness={r} metalness={m} clearcoat={.35} clearcoatRoughness={.3} />;
 const Box = ({s, p = [0, 0, 0], c, r = .1, rot, m, rough}) => { const g = useMemo(() => new RoundedBoxGeometry(s[0], s[1], s[2], 5, Math.min(r, ...s.map((q) => q / 2.05))), [s.join(), r]); return <mesh geometry={g} position={p} rotation={rot} castShadow receiveShadow><M c={c} m={m} r={rough} /></mesh>; };
@@ -36,14 +39,15 @@ export const PROPS = {
 };
 const Slice = ({a, b, r, h, c, off}) => { const g = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(r * Math.cos(a), r * Math.sin(a)); s.absarc(0, 0, r, a, b, false); s.closePath(); return new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 3, curveSegments: 60}); }, [a, b, r, h]); const m = (a + b) / 2; return <mesh geometry={g} position={[Math.cos(m) * off, Math.sin(m) * off, 0]} castShadow receiveShadow><M c={c} r={.35} /></mesh>; };
 const Env = () => { const {gl, scene} = useThree(); useMemo(() => { const p = new THREE.PMREMGenerator(gl); scene.environment = p.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .38; scene.background = new THREE.Color('#1B1A2E'); scene.fog = new THREE.Fog('#1B1A2E', 38, 62); }, []); return null; };
-const Aim = () => { const {camera} = useThree(); camera.position.set(...CAM.pos); camera.lookAt(...CAM.look); camera.setViewOffset(1080, 1920, 0, CAM.up, 1080, 1920); return null; };
-export const Stage3D = ({items}) => <ThreeCanvas width={1080} height={1920} shadows camera={{fov: CAM.fov, position: CAM.pos, near: .1, far: 200}} gl={{antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1}}>
-  <Env /><Aim /><hemisphereLight args={['#C9CEF2', '#2B2A44', .55]} />
+const Aim = ({pos}) => { const {camera} = useThree(); camera.position.set(...pos); camera.lookAt(...CAM.look); camera.setViewOffset(1080, 1920, 0, CAM.up, 1080, 1920); return null; };
+export const Stage3D = ({items, pos = CAM.pos, glow = 1}) => <ThreeCanvas width={1080} height={1920} shadows camera={{fov: CAM.fov, position: CAM.pos, near: .1, far: 200}} gl={{antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1}}>
+  <Env /><Aim pos={pos} /><hemisphereLight args={['#C9CEF2', '#2B2A44', .42]} />
   <directionalLight position={[6, 15, 13]} intensity={2.1} color="#FFF0D8" castShadow shadow-mapSize={[2048, 2048]} shadow-radius={7} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={12} shadow-camera-bottom={-6} shadow-bias={-.0004} />
-  <directionalLight position={[-9, 7, -4]} intensity={1.3} color="#8C8AF0" />
+  <directionalLight position={[-9, 7, -4]} intensity={1.5} color="#8C8AF0" />
+  <pointLight position={[5.5, 3, -4]} intensity={130 * glow} color="#FFD23F" /><pointLight position={[-6, 6, -5]} intensity={95 * glow} color="#6F7BFF" />
   <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[160, 160]} /><meshStandardMaterial color="#24233A" roughness={.8} /></mesh>
   {items.map((o, i) => o.kind === 'bar' ? (o.y > .02 && <group key={i} position={[o.x, 0, 0]}><Box s={[o.w || 2.5, o.y, 2]} p={[0, o.y / 2, 0]} c={o.color} r={.13} />{o.top && <group position={[0, o.y, 0]} scale={o.topScale || 1}>{React.createElement(PROPS[o.top], {c: o.topColor})}</group>}</group>)
-    : o.kind === 'prop' ? (o.s > .01 && <group key={i} position={[o.x, o.y || 0, o.z || 0]} scale={o.s} rotation={[0, o.r || 0, 0]}>{React.createElement(PROPS[o.name], {c: o.color})}</group>)
+    : o.kind === 'prop' ? (o.s > .01 && <group key={i} position={[o.x, o.y || 0, o.z || 0]} scale={o.s} rotation={[o.rx || 0, o.r || 0, 0]}>{React.createElement(PROPS[o.name], {c: o.color})}</group>)
     : o.kind === 'coins' ? <group key={i}>{o.ys.map((y, k) => y !== null && <Coin key={k} p={[o.x + .035 * Math.sin(k * 2.4), y, .035 * Math.cos(k * 3.1)]} r={o.r || .8} />)}</group>
     : o.kind === 'pie' ? (o.s > .01 && <group key={i} position={[o.x, o.y, 0]} scale={o.s} rotation={[-.72, 0, 0]}>{o.parts.map((p, k) => <Slice key={k} {...p} r={o.r} h={.8} />)}</group>) : null)}
 </ThreeCanvas>;
