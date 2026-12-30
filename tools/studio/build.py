@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One spec -> one finished reel. usage: build.py SPEC.json OUTDIR [--voice-only] [--stills t1,t2,...] [--footage DIR]
+"""One spec -> one finished reel. usage: build.py SPEC.json OUTDIR [--voice-only] [--stills t1,t2,...] [--mix-only] [--footage DIR]
 OUTDIR gets reel.mp4, reel-cover.jpg, contact.jpg, qa.json; OUTDIR/voice keeps the takes. See README.md for the spec."""
 import json,os,re,sys,subprocess,wave,shutil,difflib,unicodedata,glob
 from concurrent.futures import ThreadPoolExecutor as TP
@@ -130,14 +130,15 @@ json.dump(dict(spec=spec,T=T),open(W+'/props.json','w',encoding='utf-8'),ensure_
 print('timeline',[(s['type'],s['a']) for s in S],'end',end,flush=True)
 npx=K+'/node_modules/.bin/remotion'+('.cmd' if os.name=='nt' else '');GL=arg('--gl','angle' if os.name=='nt' else 'swangle');ex=[f'--gl={GL}','--log=error'];br=os.environ.get('REMOTION_BROWSER')
 if br:ex.append('--browser-executable='+br)
-run([npx,'bundle','src/index.jsx','--out-dir',W+'/bundle','--public-dir',KW,'--log=error'],cwd=K)
+MIX='--mix-only' in sys.argv and os.path.exists(W+'/v.mp4')   # new sound on the picture already rendered in OUTDIR/work
+if not MIX:run([npx,'bundle','src/index.jsx','--out-dir',W+'/bundle','--public-dir',KW,'--log=error'],cwd=K)
 def still(t,o,comp='reel'):run([npx,'still',W+'/bundle',comp,o,f'--props={W}/props.json',f'--frame={int(t*FPS)}','--image-format=jpeg','--jpeg-quality=93']+ex,cwd=K)
 cover=lambda:still(spec.get('coverAt',1),OUT+'/reel-cover.jpg') if FLOW else still(0,OUT+'/reel-cover.jpg','cover')
 if '--stills' in sys.argv:
     L=[float(v) for v in arg('--stills').split(',')];cover()
     with TP(2) as e:list(e.map(lambda j:still(j[1],f'{W}/st{j[0]:02d}.jpg'),enumerate(L)))
     run(['ffmpeg','-nostdin','-v','error','-y','-framerate','1','-i',W+'/st%02d.jpg','-vf',f'scale=300:-1,tile={min(8,len(L))}x{-(-len(L)//8)}','-frames:v','1',OUT+'/stills.jpg']);sys.exit()
-cover()
+if not MIX:cover()
 N=round(end*FPS);J=max(1,min(3,(os.cpu_count() or 4)//4));E=[N*i//J for i in range(J+1)]
 def part(i):
     for k in range(4):
@@ -145,12 +146,13 @@ def part(i):
         if r.returncode==0:return
         print('retry part',i,r.stderr[-600:],flush=True)
     raise SystemExit('render failed')
-with TP(J) as e:list(e.map(part,range(J)))
+if not MIX:
+    with TP(J) as e:list(e.map(part,range(J)))
 open(W+'/l.txt','w').write(''.join(f"file 'p{i}.mp4'\n" for i in range(J)));run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-i',W+'/l.txt','-c','copy',W+'/v.mp4'])
 # ---------- sound: voice, soft accents on real events, music that stops for a beat before the reveal ----------
 # same rule as transOf in src/fx.jsx
 trans=lambda s,i:s.get('trans') or ('wipe' if s['type']=='logo' else 'none' if s['type']=='reveal' else ['wipe','up','side'][i%3])
-F=[(.02,'hit',-15)];R0=None
+F=[];R0=None
 for i,s in enumerate(S):
     if s['type']=='reveal':R0=R0 or cue(s.get('at',s['a']));F+=[(cue(s.get('at',s['a']))-.02,'hit',-6)]
     elif s['type']=='logo':F+=[(s['a']-.15,'whoosh',-12),(s['a']+.6,'pop',-11),(s['a']+.7,'twinkle',-13)]
@@ -179,7 +181,16 @@ for i,s in enumerate(S):
         if o['kind']=='bar' and o.get('valueAt'):F.append((cue(o['valueAt']),'cash-register',-12))
         elif o['kind']=='coins' and at is not None:F.append((at,'coins',-10))
         elif at is not None:F.append((at,'pop',-13))
-F.sort();G2=[]
+# owner, 30 Dec 2026: "a voice like a ring is hitting too much, change it and make it less". That was the bell-like 'pop' (44 times in one reel) and 'twinkle':
+# both are gone. Key words arrive silently; objects get a dry, toneless 'tap', at most one per 1.4 s and never on top of another sound.
+F=[(a,'tap',d) if f=='pop' else (a,f,d) for a,f,d in F if f!='twinkle' and not(f=='pop' and d<=-13)]
+BIG=[a for a,f,_ in F if f!='tap'];keep=[];lt=-9
+for a,f,d in sorted(F):
+    if f=='tap':
+        if a-lt<1.4 or any(abs(a-b)<.45 for b in BIG):continue
+        lt=a
+    keep.append((a,f,d))
+F=keep;F.sort();G2=[]
 for f in F:
     if G2 and f[0]-G2[-1][0]<.14 and f[2]<=G2[-1][2]:continue
     G2.append((max(0,f[0]),f[1],f[2]))
@@ -191,13 +202,15 @@ NS=round(end*SR);v=np.zeros((NS,1),np.float32)
 for s,x in P:k=int(s*SR);x=x[:NS-k];v[k:k+len(x),0]+=x
 wav(W+'/voice.wav',v);b=src(W+'/voice.wav',-15).reshape(-1,2)[:NS].copy();b=np.vstack([b,np.zeros((NS-len(b),2),np.float32)]);vo=b[:,0].copy()
 # the owner asked for less boom (30 Dec 2026): the deep hit sits 5 dB lower with less bass, whooshes 3 dB lower
-SOFT={'hit':-5,'whoosh':-3,'whoosh-fast':-3}
+SOFT={'hit':-9,'whoosh':-6,'whoosh-fast':-6,'cash-register':-5,'coins':-4}
+def tap():  # soft fingertip on paper: filtered noise, no pitch, gone in 60 ms
+    n=int(.09*SR);e=np.arange(n)/SR;z=np.random.default_rng(7).normal(size=n);z=np.convolve(z,np.hanning(28)/14,'same');z-=np.convolve(z,np.ones(240)/240,'same');x=z*np.minimum(1,e/.004)*np.exp(-e*55);x*=.5/np.abs(x).max();return np.stack([x,x],1).astype(np.float32)
 for t0,f,d in G2:
     d+=SOFT.get(f,0)
-    x=fade(src(snd(f),-16,3,af=('highpass=f=110,' if f=='hit' else 'highpass=f=90,')+'lowpass=f=11000,').reshape(-1,2),.002,.05);k=round(t0*SR);x=x[:NS-k];b[k:k+len(x)]+=x*10**((d-6)/20)
+    x=tap() if f=='tap' else fade(src(snd(f),-16,3,af=('highpass=f=110,' if f=='hit' else 'highpass=f=90,')+'lowpass=f=11000,').reshape(-1,2),.002,.05);k=round(t0*SR);x=x[:NS-k];b[k:k+len(x)]+=x*10**((d-6)/20)
 mu=spec.get('music',['curious-1','bouncy-1']);M=[(0,R0-.55,mu[0]),(R0+.1,end,mu[-1])] if R0 else [(0,end,mu[0])]
 for a,z,f in M:
-    if z-a>1:x=fade(src(snd(f),-37,z-a,True,'highpass=f=120,lowpass=f=9000,').reshape(-1,2)[:int((z-a)*SR)],.1,.5 if z==end else .12);k=round(a*SR);x=x[:NS-k];b[k:k+len(x)]+=x
+    if z-a>1:x=fade(src(snd(f),-40,z-a,True,'highpass=f=120,lowpass=f=9000,').reshape(-1,2)[:int((z-a)*SR)],.1,.5 if z==end else .12);k=round(a*SR);x=x[:NS-k];b[k:k+len(x)]+=x
 def riser(d):  # generated here: rising air and tone that stops dead before the reveal
     e=np.arange(int(d*SR))/SR;u=e/d;z=np.random.default_rng(5).normal(size=len(e));z=np.convolve(z-np.convolve(z,np.ones(24)/24,'same'),np.ones(4)/4,'same');x=(z*u**3*.5+np.sin(2*np.pi*np.cumsum(170*2**(2.1*u))/SR)*u**2*.4)*np.minimum(1,(d-e)/.015);return np.stack([x,x],1).astype(np.float32)
 def boom(d=1.1):
@@ -207,7 +220,7 @@ def put(x,t0,g):
 if R0:
     put(riser(1.3),R0-1.55,.085);k=round((R0-.22)*SR);e=round((R0-.03)*SR);sp=np.abs(vo[k:e]).max() if e>k else 1
     if sp<.02:b[k:e]*=.05                                    # near silence before the biggest hit, never over the voice
-    put(boom(),R0-.02,.14)
+    put(boom(),R0-.02,.09)
 wav(W+'/m.wav',b*min(1,.95/np.abs(b).max()))
 def L(p):e=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,errors='replace').stderr;return float(re.findall(r'I:\s+(-?[\d.]+)',e)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',e)[-1])
 g=-14-L(W+'/m.wav')[0]
@@ -219,7 +232,7 @@ bd=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',o,'-vf','blackdetect=
 I,TPk=L(o);h=None
 if os.environ.get('ELEVENLABS_API_KEY'):
     h=stt(o);open(OUT+'/final.stt.txt','w',encoding='utf-8').write(h)
-qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end)
+qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end,sound='soft-2',effects=len(G2))
 qa['pass']=qa['frames']==N and abs(qa['video_s']-qa['audio_s'])<.06 and abs(I+14)<.6 and TPk<=-1 and not qa['black'] and qa['mb']<100 and (h is None or qa['final_speech_score']>=.85) and bool(STOP or 15<=end<=62)
 json.dump(qa,open(OUT+'/qa.json','w'),indent=1);print(json.dumps(qa))
 c=24;run(['ffmpeg','-nostdin','-v','error','-y','-i',o,'-vf',f'fps={c}/{end},scale=300:-1,tile=8x3','-frames:v','1',OUT+'/contact.jpg'])
