@@ -28,6 +28,7 @@ Run long renders in the background and wait for them; never kill and restart a r
 
 ## Motion (owner, 30 Dec 2026: "same content, just the motions and editing better, with a narrator still")
 Automatic for every spec, nothing to switch on (src/fx.jsx): blur-to-sharp key words, kashida and underline, moving 3D camera, whip transitions with motion blur, shake, flash, dust, grid, glow, grain, riser and near silence before the reveal. Do not turn it off and do not change voice, captions, length or content because of it.
+A `stage` never shows text alone: at least one prop or bar appears within 0.5 s of the scene start.
 Best use: a small `m`/`l` line, then ONE `mark` word below it; a `valueAt` on every bar; one `reveal` per reel. Stills taken within 0.3 s of a scene change or a new word look blurred: that is the motion, so check stills later in the scene.
 The render is slower than before because of the blur: run it in the background.
 
