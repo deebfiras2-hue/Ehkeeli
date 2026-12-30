@@ -7,5 +7,5 @@ Evidence: personal money-problem reels hold viewers best (26 s avg watch); news/
 - Thu: 2016 ضد 2026 - سعر الخبز/البنزين (Egypt or Jordan, sourced)
 - Fri: غلط شائع - «الخصم 50% يعني توفير» (pan-Arab; before Ramadan sales)
 - Sat: كلمة بزنس - ميزانية New Year budget (pan-Arab)
-- Sun 3 Jan: quiz #2 + تحدي 30 يوم teaser (starts 1 Jan; announce from 29 Dec per lessons.md A2)
+- Sun 3 Jan: quiz #2
 - Dates: Ramadan 2027 expected about 8 Feb (verify against an official source); New Year resolutions 1 Jan; Gulf/Egypt salary days around 25th-1st. Market/competitor search returned thin data this week (no Arabic competitor stats found): re-check next Sunday.
