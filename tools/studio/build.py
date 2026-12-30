@@ -163,6 +163,16 @@ else:
     for x in G2:
         if not keep or x[0]-keep[-1][0]>(.3 if x[1]=='bite' else 1.1):keep.append(x)
     G2=keep
+# motion layer: the sound follows the camera and the marker. Light air made here (no bass at all), moving left/right/down/in with the picture; straight cuts stay silent.
+G2=[(a,f,d) for a,f,d in G2];MO=[]
+if spec.get('motion',True):
+    for i,s in enumerate(S):
+        mv='down' if s['type']=='logo' else s.get('move','down')
+        if i and s['type'] in('flow','logo') and mv!='cut':MO.append((s['a']-(.2 if mv=='zoom' else .3),'air-'+mv+('-2' if i%2 else ''),-7))
+        for e in s.get('els',[]):
+            if e['k']=='words':MO+=[(T['s'][e['s']-1]['w'][n]-.03,'marker',-7) for n in (([e['key']] if isinstance(e.get('key'),int) else e.get('key') or [])[:1])]
+    MO=[m for m in MO if m[1][:3]=='air' or not any(abs(m[0]-g[0])<.35 for g in G2)]
+G2+=MO
 G2.sort()
 for x in G2:
     if x[1] in BAN:raise SystemExit(f'{x[1]} is a sound the owner rejected')
@@ -174,17 +184,21 @@ NS=round(end*SR);v=np.zeros((NS,1),np.float32)
 for s,x in P:k=int(s*SR);x=x[:NS-k];v[k:k+len(x),0]+=x
 wav(W+'/voice.wav',v);b=src(W+'/voice.wav',-15).reshape(-1,2)[:NS].copy();b=np.vstack([b,np.zeros((NS-len(b),2),np.float32)]);vo=b[:,0].copy();only_voice=b.copy()
 vr=np.array([np.sqrt((vo[k:k+2400]**2).mean()) for k in range(0,NS,2400)]);VR=np.sqrt((vr[vr>.02]**2).mean());used={}
+def air(name):  # a soft swish: bands of noise light up one after another, so it moves; 700 Hz and up only
+    mv=name.split('-')[1];two=name.endswith('-2');d=.42 if mv!='zoom' else .5;n=int(d*SR);e=np.arange(n)/SR/d;z=np.random.default_rng(11 if two else 4).normal(size=n);Z=np.fft.rfft(z);f=np.fft.rfftfreq(n,1/SR)
+    c=np.geomspace(1100,5200,7)*(1.18 if two else 1);c=c if mv in('zoom','right','left') else c[::-1];o=np.zeros(n)
+    for q,h in enumerate(c):o+=np.fft.irfft(Z*np.exp(-(np.log2(np.maximum(f,1)/h)/.33)**2),n)/np.sqrt(h)*np.exp(-((e-(.24+.52*q/6))/.13)**2)
+    o*=np.sin(np.pi*e)**.7;p={'right':.25+.5*e,'left':.75-.5*e}.get(mv,np.full(n,.5));return np.stack([o*np.cos(p*np.pi/2),o*np.sin(p*np.pi/2)],1).astype(np.float32)
 def one(f):  # alternate takes (name.mp3, name.b.mp3), no lows, same loudness for every sound, soft edges
     n=used[f]=used.get(f,-1)+1
-    try:q=snd(f+'.b') if n%2 else snd(f)
-    except SystemExit:q=snd(f)
-    x=pcm(q,'-af','highpass=f=170,highpass=f=170,lowpass=f=9500','-ac','2').reshape(-1,2).copy();m=np.abs(x).max(1);h=np.nonzero(m>m.max()*.06)[0];x=x[max(0,h[0]-240):h[-1]+1]
+    if f[:4]=='air-':x=air(f)
+    else:
+        try:q=snd(f+'.b') if n%2 else snd(f)
+        except SystemExit:q=snd(f)
+        x=pcm(q,'-af','highpass=f=170,highpass=f=170,lowpass=f=9500','-ac','2').reshape(-1,2).copy();m=np.abs(x).max(1);h=np.nonzero(m>m.max()*.06)[0];x=x[max(0,h[0]-240):h[-1]+1]
     r=np.sqrt(np.convolve((x**2).mean(1),np.ones(2400)/2400,'same').max());x=x*(VR*10**(-9/20)/r);x=x*min(1,.35/np.abs(x).max());return fade(x,.003,.06)
 for t0,f,d in G2:x=one(f);k=round(t0*SR);x=x[:NS-k];b[k:k+len(x)]+=x*10**(d/20)
-bed=spec.get('music') or 'bed-warm';bed=bed[0] if isinstance(bed,list) else bed
-if bed in('curious-1','bouncy-1'):bed='bed-warm'         # plucked, ringing notes: rejected
-# music: no lows, about 17 dB under the voice, 5 dB up in the pauses, never a jump
-x=fade(src(snd(bed),-32,end,True,'highpass=f=170,highpass=f=170,lowpass=f=8000,dynaudnorm=f=500:g=15:m=6,').reshape(-1,2)[:NS],.6,1.2);act=np.convolve(np.repeat(vr>.02,2400)[:NS][::480].astype(float),np.hanning(51)/np.hanning(51).sum(),'same');du=np.interp(np.arange(len(x)),np.arange(len(act))*480,10**((5-5*np.clip(act*1.4,0,1))/20));b[:len(x)]+=x*du[:,None]
+# no music: the owner wants sound effects that fit the editing, not music (30 Dec 2026). A "music" key in a spec is ignored.
 wav(W+'/background.wav',b-only_voice)               # effects + music without the narrator, to check them alone
 wav(W+'/m.wav',b*min(1,.95/np.abs(b).max()))
 def L(p):e=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,errors='replace').stderr;return float(re.findall(r'I:\s+(-?[\d.]+)',e)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',e)[-1])
@@ -197,7 +211,7 @@ bd=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',o,'-vf','blackdetect=
 I,TPk=L(o);h=None
 if os.environ.get('ELEVENLABS_API_KEY'):
     h=stt(o);open(OUT+'/final.stt.txt','w',encoding='utf-8').write(h)
-qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end,sound='designed',effects=len(G2))
+qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end,sound='effects-only',effects=len(G2))
 qa['pass']=qa['frames']==N and abs(qa['video_s']-qa['audio_s'])<.06 and abs(I+14)<.6 and TPk<=-1 and not qa['black'] and qa['mb']<100 and (h is None or qa['final_speech_score']>=.85) and bool(STOP or 15<=end<=62)
 json.dump(qa,open(OUT+'/qa.json','w'),indent=1);print(json.dumps(qa))
 c=24;run(['ffmpeg','-nostdin','-v','error','-y','-i',o,'-vf',f'fps={c}/{end},scale=300:-1,tile=8x3','-frames:v','1',OUT+'/contact.jpg'])
