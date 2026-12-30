@@ -65,3 +65,13 @@ Checks: qa.json pass, 42.3 s, -14.1 LUFS, 15.4 MB, speech match 0.964; cover, st
 
 ## r2 remake (30 Dec, new editing)
 Same script, scenes, caption, facts and footage pages; new recording. qa.json pass, 53.5 s, -14.0 LUFS, 18.3 MB, speech match 0.968; cover, stills and contact sheet looked at.
+
+## r2: remade in the flow style (30 Dec 2026)
+Same script, facts, caption and time; new recording and cover. The video no longer uses the earlier footage.
+Pictures (Pixabay Content License):
+- box: https://pixabay.com/photos/parcels-packages-delivery-box-2484036/
+- rami: https://pixabay.com/photos/smile-man-white-shirt-confidence-10581269/
+- sami: https://pixabay.com/photos/model-businessman-corporate-2911332/
+- sew: https://pixabay.com/photos/sewing-machine-vintage-iron-old-83105/
+- tee: https://pixabay.com/photos/blank-tshirt-male-fashion-top-1886008/
+Checks: qa.json pass, 54.8 s, -14.1 LUFS, speech-to-text score 0.969; cover and contact sheet looked at.
