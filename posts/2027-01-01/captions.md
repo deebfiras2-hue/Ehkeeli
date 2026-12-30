@@ -41,3 +41,24 @@ Checks: qa.json pass, 54.7 s, -14.0 LUFS, 19.2 MB, speech match 0.957; cover, st
 Invented example, marked on the slides and in the caption: 100 x 0.5 = 50; 20% of 50 = 10; 40 paid; real discount 60%. Reverse order: 80, then 40. +20% then -20%: 120, then 96.
 Spec: tools/studio/examples/carousel-discounts.json
 Checks: all 10 slides looked at; 1080x1350 JPEG.
+
+## r1 reel: تحدي 30 يوم بزنس، يوم 1 — نموذج العمل (Business Model)
+
+نفس الفلتر ونفس عدد الزباين… ليش واحد ربح أكتر من الضعف؟ 🚰
+سامي ورامي، 50 زبون لكل واحد.
+وواحد منهم باع الفلتر بسعر تكلفته!
+
+إنت مع مين: سامي ولا رامي؟ 👇
+اكتب ✅ يوم 1 وتحدّى صاحبك 💪 واحفظها 🔖
+
+تحدي 30 يوم بزنس · يوم 1. الأرقام مثال مبسّط مفترض، والربح قبل المصاريف.
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+
+#احكيلي_بزنس #تحدي_30_يوم #نموذج_العمل #ريادة_الأعمال #مشاريع_صغيرة
+
+Invented example, marked on screen and in the caption: 50 x 40 = 2,000$; 50 x 8 = 400$ a month; x 12 = 4,800$ (all 50 customers stay the whole year).
+القصة: two friends selling the same water filter. المشكلة: earning once vs every month. الترند: two people, one number. ليش يكمل: how does selling at cost win.
+Voice: Fadi, one take. Spec: tools/studio/examples/business-model.json
+Script: سامي ورامي، التنين بيبيعوا فلاتر مي. نفس الفلتر، و50 زبون لكل واحد. آخر السنة، سامي ربح ألفين دولار. ورامي؟ 4 آلاف و800! مع إنّو رامي باع الفلتر بسعر تكلفتو! شو القصة؟ بتقول: أكيد زباينو أكتر؟ لا! نفس الخمسين. سامي بيربح 40 دولار بالفلتر، مرّة وحدة. بس كل شهر، بيغيّر الشمعة للزبون. وبيربح 8 دولار. يعني 400 بالشهر. ضرب 12 شهر: 4 آلاف و800! هاد اسمو، نموذج العمل. يعني، كيف مشروعك بيعمل مصاري. بس انتبه! إذا الزبون وقّف، دخلك بيوقف معو. إنت مع مين: سامي ولا رامي؟ هاد اليوم الأول من تحدي 30 يوم بزنس. اكتب يوم 1، وتحدّى صاحبك. تابعنا للمزيد من مفاهيم عالم الأعمال.
+Footage (Pixabay Content License): https://pixabay.com/videos/id-109879/, https://pixabay.com/videos/id-172894/, https://pixabay.com/videos/id-5629/
+Checks: qa.json pass, 47.7 s, -14.0 LUFS, 14.0 MB, speech match 0.965; cover, stills and contact sheet looked at.
