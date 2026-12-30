@@ -64,3 +64,21 @@ Same script, scenes, caption, facts and footage pages; new recording. qa.json pa
 
 ## r1 remake (30 Dec, new editing)
 Same script, scenes, caption and time; new recording. The cardboard-rollers clip in the fast-selling scene was replaced by a checkout clip, https://pixabay.com/videos/id-292751/ (instead of id-69), text placed below the faces. qa.json pass, 45.8 s, -14.0 LUFS, 14.1 MB, speech match 0.919; cover, stills and contact sheet looked at.
+
+## r1 REPLACED 30 Dec: كوداك (Cannibalization). The inventory turnover reel was withdrawn by the owner
+
+مهندس اخترع أول كاميرا ديجيتال بالعالم… وشركتو ما نزّلتها عالسوق! 📷
+ليش شركة تترك اختراع متل هاد؟
+الجواب فيه درس لكل صاحب مشروع.
+
+لو إنت المدير: بتنزّل الكاميرا، ولا بتحمي الفيلم؟ 👇
+احفظها 🔖 وابعتها لشريكك ✈️
+
+للدقة: النموذج الأول كان بدائي وتقيل، والخوف على مبيعات الفيلم واحد من الأسباب. كوداك طلبت الحماية من الإفلاس بـ 1/2012 وخرجت منها بـ 9/2013، وبعدها شغّالة لليوم.
+الصور توضيحية. معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+
+#احكيلي_بزنس #قصة_شركة #كوداك #ريادة_الأعمال
+
+Sources: petapixel.com/how-steve-sasson-invented-the-digital-camera, spectrum.ieee.org/first-digital-camera-history, snopes.com/fact-check/eastman-kodak-invented-first-digital-camera (first digital camera 1975, not marketed, prototype not market-ready); abi.org and phys.org (Chapter 11 19 Jan 2012, exit 3 Sep 2013); fortune.com 28 Apr 2016 and cultofmac.com (iPhone took iPod sales).
+Photos (Pixabay Content License): https://pixabay.com/photos/portrait-people-man-sanket-person-3272294/, https://pixabay.com/photos/doctor-stethoscope-man-professional-5997500/, https://pixabay.com/photos/alejandro-vergara-blanco-jurist-872557/, https://pixabay.com/photos/mentor-gray-blazer-white-shirt-2494673/, https://pixabay.com/photos/lens-shutter-classic-retro-3114731/, https://pixabay.com/photos/camera-old-camera-agfa-camera-block-3078759/, https://pixabay.com/photos/digital-camera-camera-compact-back-551287/, https://pixabay.com/photos/celluloid-film-35mm-iso-black-1616555/, https://pixabay.com/photos/film-camera-photographing-developing-70635/, https://pixabay.com/photos/iphone-7-plus-iphone-7-iphone-1766257/, https://pixabay.com/photos/screen-telephone-electronics-3075868/, https://pixabay.com/photos/ipod-ipod-nano-apple-nano-1752963/, https://pixabay.com/photos/smartphone-phone-typing-key-in-431230/, https://pixabay.com/photos/american-bank-banknotes-bills-70980/
+Voice: Fadi, one take. Spec: tools/studio/examples/kodak-cannibalization.json

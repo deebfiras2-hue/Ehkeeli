@@ -121,7 +121,7 @@
  {
   "date": "2026-12-31",
   "series": "كلمة بزنس",
-  "topic": "دوران المخزون (Inventory Turnover)",
+  "topic": "دوران المخزون (Inventory Turnover) (reel withdrawn 30 Dec by the owner: counts as used, do not make it)",
   "region": "pan-Arab",
   "company": null,
   "format": "reel"
@@ -148,6 +148,14 @@
   "topic": "نموذج العمل (Business Model)",
   "region": "pan-Arab",
   "company": null,
+  "format": "reel"
+ },
+ {
+  "date": "2026-12-31",
+  "series": "قصة شركة",
+  "topic": "أكل المبيعات الذاتي: كوداك وآبل (Cannibalization)",
+  "region": "pan-Arab",
+  "company": "Kodak / Apple",
   "format": "reel"
  }
 ]

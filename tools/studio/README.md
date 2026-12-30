@@ -2,6 +2,17 @@
 One JSON spec makes one finished reel: one-take voice, real footage + real 3D + 2D boards, word-by-word captions, yellow marker wipes, sound, logo ending, cover and checks.
 Approved models to match: posts/2026-12-29/REEL2 (McDonald's story), posts/2026-12-30/REEL2 (Cash Flow, 2D). A complete working spec: `examples/loan-or-partner.json`. Copy its shape.
 
+## FLOW STYLE: THE STYLE OF EVERY REEL (approved by the owner, 30 Dec 2026)
+`"style":"flow"` in the spec. Bright page, one small designed scene per spoken phrase (1-3 s), every spoken word appears as it is said (these words ARE the captions), black-and-white cut-out people and objects on colour blocks, and one camera gliding over a long page. Working example: `examples/kodak-cannibalization.json` + its pictures in `examples/kodak-cut/`. Copy its shape. The older scene types below (footage, stage, board, reveal) are only for `style` left out: do not use them for new reels.
+**Steps:** 1) script + `--voice-only` as below. 2) cut-outs: `pip install "rembg[cpu]" pillow`, then `cutout.py find` / `make` (usage in its first lines); 5-8 pictures per reel, saved in `WORK/cut/`. LOOK: whole head, no leftover background, no brand logo, modest clothes. 3) spec, `--stills` with one time per scene, LOOK, fix. 4) full render, LOOK at contact.jpg.
+**Scene:** `{from, move, bg, els:[...]}`; `move` = how the camera gets there: down, up, left, right, zoom, cut (vary them; cut or zoom for the surprise). `bg` paper (most), yellow, ink. 14-18 scenes per reel, a yellow or ink one every 3-4 scenes. `coverAt` = the second used as cover picture (all words of that scene visible, never the answer).
+**Elements** (canvas 1080x1920; x = centre; words count from 0; any element may have `at` and `until`):
+- `words {s, rows:[[0,1],[2]], key:[2], y, size, big, color}`: the words of sentence s in rows; `key` = 1-2 big words on a marker block (yellow; `color` green or red). EVERY word of every sentence must be shown once. `strike:[..]`, `strikeAt`.
+- `cut {img, x, y (BOTTOM edge), w, ratio (height/width of the picture), shape:{kind:rect|circle, w, h, c}, fade:8, rot, flip, color}`; `fade` hides a cut-off waist.
+- `pill {t, x, y, c, size, rot}` label; `big {t, y, size, at, c, rot, out}` one giant word; `ring {x, y, from, to, at, dur, label, raw}` running number (`raw:1` for years); `grid {img, cols, rows, w, y, at, dur}` many copies; `fly {img, at, n}` things flying past; `shop {x, y, img}` a shop builds itself; `chomp {img, food, y, at, dur, n}` the new thing eats the old ones; `swap {y, at, old, neu, oldImg, neuImg}` one bar grows, one shrinks; `card {clip, x, y, w, h}` a framed film clip; `ribbon {y, c, flip}`; `deco {items:[{k:"dots"|"ring"|"$"|"?"|"+", x, y, s, c, r}]}` pale things at the edges, in every scene.
+**Rules:** words y 250-560, pictures y 600-1560; nothing on a face; no picture behind words. Every scene has something that moves with the meaning (counts, eats, grows, breaks), not only text; pure text scenes at most 3. No two neighbouring scenes with the same layout. Brand names as plain text only, never a logo.
+**Sound:** the owner wants LESS boom. The mix is set in build.py; do not raise hits, whooshes or music.
+
 ## Use
 1. `bash tools/studio/setup.sh` (once per run). If it prints an `export REMOTION_BROWSER=...` line, run that line.
 2. Footage: `python3 tools/footage/fetch.py WORK/footage NAME "search words" --n 3`. Look at a frame of every clip first: it must show exactly what the words say, no logos, no readable foreign text, no wrong country cues.
