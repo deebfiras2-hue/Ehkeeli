@@ -190,7 +190,12 @@ for a,f,d in sorted(F):
         if a-lt<1.4 or any(abs(a-b)<.45 for b in BIG):continue
         lt=a
     keep.append((a,f,d))
-F=keep;F.sort();G2=[]
+F=keep
+# owner, 30 Dec 2026, third time: "each time u change a frame there is a voice of boom". So: the narrator alone. No sound on scene changes, no hits, no plucked music
+# (curious-1 repeats one bell-like note 121 times in 45 s). Only a spec with "soundfx": true, which needs the owner's own yes, gets effects and music.
+VOICE_ONLY=not spec.get('soundfx')
+if VOICE_ONLY:F=[];R0=None
+F.sort();G2=[]
 for f in F:
     if G2 and f[0]-G2[-1][0]<.14 and f[2]<=G2[-1][2]:continue
     G2.append((max(0,f[0]),f[1],f[2]))
@@ -209,6 +214,7 @@ for t0,f,d in G2:
     d+=SOFT.get(f,0)
     x=tap() if f=='tap' else fade(src(snd(f),-16,3,af=('highpass=f=110,' if f=='hit' else 'highpass=f=90,')+'lowpass=f=11000,').reshape(-1,2),.002,.05);k=round(t0*SR);x=x[:NS-k];b[k:k+len(x)]+=x*10**((d-6)/20)
 mu=spec.get('music',['curious-1','bouncy-1']);M=[(0,R0-.55,mu[0]),(R0+.1,end,mu[-1])] if R0 else [(0,end,mu[0])]
+if VOICE_ONLY:M=[]
 for a,z,f in M:
     if z-a>1:x=fade(src(snd(f),-40,z-a,True,'highpass=f=120,lowpass=f=9000,').reshape(-1,2)[:int((z-a)*SR)],.1,.5 if z==end else .12);k=round(a*SR);x=x[:NS-k];b[k:k+len(x)]+=x
 def riser(d):  # generated here: rising air and tone that stops dead before the reveal
@@ -232,7 +238,7 @@ bd=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',o,'-vf','blackdetect=
 I,TPk=L(o);h=None
 if os.environ.get('ELEVENLABS_API_KEY'):
     h=stt(o);open(OUT+'/final.stt.txt','w',encoding='utf-8').write(h)
-qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end,sound='soft-2',effects=len(G2))
+qa=dict(frames=int(vs['nb_read_packets']),frames_expected=N,video_s=float(vs['duration']),audio_s=float(au['duration']),lufs=I,true_peak=TPk,black='black_start' in bd,take=best,take_score=dict((n,s) for s,n in R)[best] if not spec.get('take') or best in [n for _,n in R] else None,final_speech_score=score(h) if h else None,mb=round(os.path.getsize(o)/1e6,1),seconds=end,sound='voice-only' if VOICE_ONLY else 'soft-2',effects=len(G2))
 qa['pass']=qa['frames']==N and abs(qa['video_s']-qa['audio_s'])<.06 and abs(I+14)<.6 and TPk<=-1 and not qa['black'] and qa['mb']<100 and (h is None or qa['final_speech_score']>=.85) and bool(STOP or 15<=end<=62)
 json.dump(qa,open(OUT+'/qa.json','w'),indent=1);print(json.dumps(qa))
 c=24;run(['ffmpeg','-nostdin','-v','error','-y','-i',o,'-vf',f'fps={c}/{end},scale=300:-1,tile=8x3','-frames:v','1',OUT+'/contact.jpg'])
