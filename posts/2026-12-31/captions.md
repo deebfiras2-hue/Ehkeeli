@@ -58,3 +58,6 @@ Voice: Fadi, one take. Spec: tools/studio/examples/inventory-turnover.json
 Script: تاجر بيربح 2$ بالقميص. وجارو بيربح 5$. وآخر الشهر، تبع الدولارين ربح أكتر! كيف؟ والتنين حطّوا نفس المصاري! بتقول: أكيد محلّو أحلى؟ لا! خلّينا نحسبها. كل واحد اشترى 100 قميص، بـ 1,000$. جارو بيربح 5$ بالقطعة، بس بيبيعهم بشهر كامل. يعني 500 دولار. التاني بيربح 2$ بس، بس بضاعتو بتخلص بأسبوع. بيرجع يشتري ويبيع، 4 مرّات بالشهر! 400 قميص ضرب 2$، 800 دولار! يعني نفس الألف، اشتغلت 4 مرّات. هاد اسمو، دوران المخزون. بس انتبه! إذا فضي الرفّ، الزبون بيروح لغيرك. لو المحل إلك: ربح كبير وبيع بطيء، ولا ربح صغير وبيع سريع؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
 Footage (Pixabay Content License): https://pixabay.com/videos/id-1006/, https://pixabay.com/videos/id-148501/, https://pixabay.com/videos/id-69/, https://pixabay.com/videos/id-4730/
 Checks: qa.json pass, 46.9 s, -14.1 LUFS, 12.0 MB, speech match 0.943; cover, stills and contact sheet looked at.
+
+## r2 remake (30 Dec, new editing)
+Same script, scenes, caption, facts and footage pages; new recording. qa.json pass, 44.3 s, -14.1 LUFS, 18.1 MB, speech match 0.987; cover and contact sheet looked at.
