@@ -82,3 +82,15 @@ Same script, scenes, caption and time; new recording. The cardboard-rollers clip
 Sources: petapixel.com/how-steve-sasson-invented-the-digital-camera, spectrum.ieee.org/first-digital-camera-history, snopes.com/fact-check/eastman-kodak-invented-first-digital-camera (first digital camera 1975, not marketed, prototype not market-ready); abi.org and phys.org (Chapter 11 19 Jan 2012, exit 3 Sep 2013); fortune.com 28 Apr 2016 and cultofmac.com (iPhone took iPod sales).
 Photos (Pixabay Content License): https://pixabay.com/photos/portrait-people-man-sanket-person-3272294/, https://pixabay.com/photos/doctor-stethoscope-man-professional-5997500/, https://pixabay.com/photos/alejandro-vergara-blanco-jurist-872557/, https://pixabay.com/photos/mentor-gray-blazer-white-shirt-2494673/, https://pixabay.com/photos/lens-shutter-classic-retro-3114731/, https://pixabay.com/photos/camera-old-camera-agfa-camera-block-3078759/, https://pixabay.com/photos/digital-camera-camera-compact-back-551287/, https://pixabay.com/photos/celluloid-film-35mm-iso-black-1616555/, https://pixabay.com/photos/film-camera-photographing-developing-70635/, https://pixabay.com/photos/iphone-7-plus-iphone-7-iphone-1766257/, https://pixabay.com/photos/screen-telephone-electronics-3075868/, https://pixabay.com/photos/ipod-ipod-nano-apple-nano-1752963/, https://pixabay.com/photos/smartphone-phone-typing-key-in-431230/, https://pixabay.com/photos/american-bank-banknotes-bills-70980/
 Voice: Fadi, one take. Spec: tools/studio/examples/kodak-cannibalization.json
+
+## r2: remade in the flow style (30 Dec 2026)
+Same script, facts, caption and time; new recording and cover. The video no longer uses the earlier footage.
+Pictures (Pixabay Content License):
+- chef: https://pixabay.com/photos/cooking-cook-food-restaurant-8785749/
+- cow: https://pixabay.com/photos/cow-cattle-cowbell-sculpture-2909701/
+- hay: https://pixabay.com/photos/isolated-straw-bales-dried-grass-2534069/
+- milk: https://pixabay.com/photos/milk-bottle-milk-bottle-glass-2740848/
+- money: https://pixabay.com/photos/american-bank-banknotes-bills-70980/
+- truck: https://pixabay.com/photos/cargo-transportation-truck-4783290/
+- veg: https://pixabay.com/photos/basket-vegetables-food-diet-5409092/
+Checks: qa.json pass, 44.2 s, -14.0 LUFS, speech-to-text score 0.987; cover and contact sheet looked at.
