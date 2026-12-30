@@ -14,7 +14,8 @@
    "verified": true,
    "status": "ready",
    "needs_sound": false,
-   "trial": false
+   "trial": false,
+   "note": "remade with the new editing"
   },
   {
    "id": "c1",

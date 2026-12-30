@@ -62,3 +62,6 @@ Voice: Fadi, one take. Spec: tools/studio/examples/business-model.json
 Script: سامي ورامي، التنين بيبيعوا فلاتر مي. نفس الفلتر، و50 زبون لكل واحد. آخر السنة، سامي ربح ألفين دولار. ورامي؟ 4 آلاف و800! مع إنّو رامي باع الفلتر بسعر تكلفتو! شو القصة؟ بتقول: أكيد زباينو أكتر؟ لا! نفس الخمسين. سامي بيربح 40 دولار بالفلتر، مرّة وحدة. بس كل شهر، بيغيّر الشمعة للزبون. وبيربح 8 دولار. يعني 400 بالشهر. ضرب 12 شهر: 4 آلاف و800! هاد اسمو، نموذج العمل. يعني، كيف مشروعك بيعمل مصاري. بس انتبه! إذا الزبون وقّف، دخلك بيوقف معو. إنت مع مين: سامي ولا رامي؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
 Footage (Pixabay Content License): https://pixabay.com/videos/id-209665/, https://pixabay.com/videos/id-172894/, https://pixabay.com/videos/id-106615/, https://pixabay.com/videos/id-191217/
 Checks: qa.json pass, 42.3 s, -14.1 LUFS, 15.4 MB, speech match 0.964; cover, stills and contact sheet looked at.
+
+## r2 remake (30 Dec, new editing)
+Same script, scenes, caption, facts and footage pages; new recording. qa.json pass, 53.5 s, -14.0 LUFS, 18.3 MB, speech match 0.968; cover, stills and contact sheet looked at.
