@@ -125,5 +125,21 @@
   "region": "pan-Arab",
   "company": null,
   "format": "reel"
+ },
+ {
+  "date": "2027-01-01",
+  "series": "قصة شركة",
+  "topic": "سرعة زارا: دفعات صغيرة (Zara speed / small batches)",
+  "region": "pan-Arab",
+  "company": "Zara (Inditex)",
+  "format": "reel"
+ },
+ {
+  "date": "2027-01-01",
+  "series": "شو ورا السعر؟",
+  "topic": "الخصم فوق الخصم (Stacked discounts / percentages)",
+  "region": "pan-Arab",
+  "company": null,
+  "format": "carousel"
  }
 ]
