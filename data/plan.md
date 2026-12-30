@@ -5,7 +5,7 @@
 | Tue 29 | r2 13:00 / c1 16:00 / r1 18:00 | complete | McDonald's rent / Break-even / Loan or partner | pan-Arab | all ready |
 | Wed 30 | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | shawarma concept (r1) | customer acquisition cost (CAC) | pan-Arab | أكلك أرخص من سعره! مين دفع الباقي؟ |
 | Thu 31 | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | Almarai (r2) / assets and liabilities (c1) / inventory turnover (r1) | vertical integration · أصول والتزامات · دوران المخزون | Gulf / pan-Arab | done |
-| Fri 1 Jan | r2 and c1 ready / r1 18:00 TO MAKE AGAIN | shawarma story / carousel / 2D | Zara speed (verify) / stacked discounts (50% then 20% is not 70%) / business model (no challenge) | pan-Arab | كيف زارا بتسبق الموضة؟ / خصم 50% وفوقه 20%، كم دفعت؟ |
+| Fri 1 Jan | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | shawarma story / carousel / 2D | Zara speed (verify) / stacked discounts (50% then 20% is not 70%) / business model | pan-Arab | كيف زارا بتسبق الموضة؟ / خصم 50% وفوقه 20%، كم دفعت؟ |
 | Sat 2 Jan | r2 / c1 / r1 | shawarma concept / carousel / 2D | shrinkflation / choose / normal reel | pan-Arab | نفس السعر، وين راح الباقي؟ |
 | Sun 3 Jan | r2 / c1 / r1 | 2D / carousel / shawarma | customer lifetime value / choose / normal reel | pan-Arab | ليش الزبون القديم أغلى من الجديد؟ |
 | Mon 4 Jan | r2 / c1 / r1 | shawarma concept / carousel / normal reel | loss leader (milk at the back of the shop) / advance payment (العربون) / Target Customer | Egypt / Iraq / pan-Arab | ليش الحليب بآخر المحل؟ / دفعت عربون وبطّلت، وين راح؟ |

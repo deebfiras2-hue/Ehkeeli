@@ -70,14 +70,6 @@
    "gap": 0.25
   },
   {
-   "say": "هاد اليوم الأول من تحدي تلاتين يوم بزنس.",
-   "show": "هاد اليوم الأول من تحدي 30 يوم بزنس."
-  },
-  {
-   "say": "اكتب يوم واحد، وتحدّى صاحبك.",
-   "show": "اكتب يوم 1، وتحدّى صاحبك."
-  },
-  {
    "say": "[friendly] تابعنا للمزيد من مفاهيم عالم الأعمال."
   }
  ],
@@ -86,11 +78,11 @@
   "y": 300,
   "lines": [
    {
-    "t": "يوم 1 · نفس الفلتر",
+    "t": "نفس الفلتر",
     "style": "l"
    },
    {
-    "t": "ليش ربحو أكتر من الضعف؟",
+    "t": "ليش رامي ربح أكتر من الضعف؟",
     "style": "mark"
    }
   ],
@@ -118,14 +110,9 @@
  "scenes": [
   {
    "type": "footage",
-   "clip": "tap.mp4",
-   "start": 0,
+   "clip": "water.mp4",
+   "start": 1,
    "lines": [
-    {
-     "t": "تحدي 30 يوم · يوم 1",
-     "style": "m",
-     "until": "s2"
-    },
     {
      "t": "نفس الفلتر",
      "style": "l",
@@ -146,7 +133,8 @@
      "style": "mark",
      "at": "s2.2"
     }
-   ]
+   ],
+   "focus": 0.62
   },
   {
    "type": "stage",
@@ -207,7 +195,7 @@
   },
   {
    "type": "footage",
-   "clip": "money_1.mp4",
+   "clip": "money.mp4",
    "start": 0,
    "from": "s7",
    "lines": [
@@ -249,8 +237,8 @@
   },
   {
    "type": "footage",
-   "clip": "plumber_2.mp4",
-   "start": 0,
+   "clip": "pipes.mp4",
+   "start": 6,
    "from": "s9",
    "lines": [
     {
@@ -335,8 +323,8 @@
   },
   {
    "type": "footage",
-   "clip": "tap.mp4",
-   "start": 5,
+   "clip": "trickle.mp4",
+   "start": 1,
    "from": "s14",
    "lines": [
     {
@@ -354,7 +342,8 @@
      "style": "m",
      "at": "s14.5"
     }
-   ]
+   ],
+   "focus": 0.82
   },
   {
    "type": "board",
@@ -376,41 +365,6 @@
      "at": "s15.5",
      "l": "رامي",
      "v": "ربح كل شهر"
-    }
-   ]
-  },
-  {
-   "type": "stage",
-   "from": "s16",
-   "lines": [
-    {
-     "t": "تحدي 30 يوم بزنس",
-     "style": "l"
-    },
-    {
-     "t": "يوم 1",
-     "style": "mark",
-     "size": 180,
-     "at": "s16.2"
-    }
-   ],
-   "items": [
-    {
-     "kind": "prop",
-     "name": "person",
-     "x": -1.4,
-     "scale": 1.7,
-     "at": "s16",
-     "label": "إنت"
-    },
-    {
-     "kind": "prop",
-     "name": "person",
-     "color": "red",
-     "x": 1.4,
-     "scale": 1.7,
-     "at": "s17.2",
-     "label": "صاحبك"
     }
    ]
   }
