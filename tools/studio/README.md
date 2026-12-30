@@ -11,7 +11,7 @@ Approved models to match: posts/2026-12-29/REEL2 (McDonald's story), posts/2026-
 - `cut {img, x, y (BOTTOM edge), w, ratio (height/width of the picture), shape:{kind:rect|circle, w, h, c}, fade:8, rot, flip, color}`; `fade` hides a cut-off waist.
 - `pill {t, x, y, c, size, rot}` label; `big {t, y, size, at, c, rot, out}` one giant word; `ring {x, y, from, to, at, dur, label, raw}` running number (`raw:1` for years); `grid {img, cols, rows, w, y, at, dur}` many copies; `fly {img, at, n}` things flying past; `shop {x, y, img}` a shop builds itself; `chomp {img, food, y, at, dur, n}` the new thing eats the old ones; `swap {y, at, old, neu, oldImg, neuImg}` one bar grows, one shrinks; `card {clip, x, y, w, h}` a framed film clip; `ribbon {y, c, flip}`; `deco {items:[{k:"dots"|"ring"|"$"|"?"|"+", x, y, s, c, r}]}` pale things at the edges, in every scene.
 **Rules:** words y 250-560, pictures y 600-1560; nothing on a face; no picture behind words. Every scene has something that moves with the meaning (counts, eats, grows, breaks), not only text; pure text scenes at most 3. No two neighbouring scenes with the same layout. Brand names as plain text only, never a logo.
-**Sound:** the narrator only (owner, 30 Dec 2026): no effects, no scene-change sounds, no music. build.py does this by itself; `--mix-only` renews the sound on an already rendered picture.
+**Sound:** designed: every sound belongs to something seen, none on a scene change. Spec key "sounds":[{"at":"s1.5","f":"shutter","db":0}], "music":"bed-warm". Rules and the sound list: data/lessons.md, SOUND DESIGN. `--mix-only` renews the sound on an already rendered picture.
 
 ## Use
 1. `bash tools/studio/setup.sh` (once per run). If it prints an `export REMOTION_BROWSER=...` line, run that line.
