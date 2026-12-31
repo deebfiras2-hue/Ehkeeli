@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-02",
+ "items": [
+  {
+   "id": "r2",
+   "type": "reel",
+   "series": "حيلة المحلات",
+   "time_utc": "2027-01-02T13:00:00Z",
+   "files": [
+    "posts/2027-01-02/REEL2/reel.mp4"
+   ],
+   "cover": "posts/2027-01-02/REEL2/reel-cover.jpg",
+   "caption": "نفس الكيس، نفس السعر… ليش خلص أسرع؟ 🤔\nندى بالإسكندرية ما انتبهت لسطر صغير عالكيس.\nاحسبها معها قبل ما تشتري.\n\nصارت معك؟ أي غرض صغر عليك؟ 👇\nاحفظها 🔖 وابعتها لرفيق التسوّق ✈️\n\nأسعار ووزن الشيبس مثال مفترض. معلومة، مش نصيحة مالية.\nصوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.\nمصدر قاعدة فرنسا: service-public.gouv.fr · Euronews\n\n#احكيلي_بزنس #تسوق #أسعار #وعي_مالي",
+   "verified": true,
+   "status": "ready",
+   "needs_sound": false,
+   "trial": false,
+   "note": "Shrinkflation, flow style; sound effects-only"
+  }
+ ]
+}
