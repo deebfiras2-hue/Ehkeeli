@@ -181,5 +181,13 @@
   "region": "pan-Arab",
   "company": null,
   "format": "carousel"
+ },
+ {
+  "date": "2027-01-02",
+  "series": "قصة شركة",
+  "topic": "إيكيا: الأثاث المفكوك وقيادة التكلفة (Cost Leadership)",
+  "region": "pan-Arab",
+  "company": "IKEA",
+  "format": "reel"
  }
 ]

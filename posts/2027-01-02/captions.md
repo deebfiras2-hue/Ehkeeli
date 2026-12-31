@@ -53,3 +53,37 @@ Winner: 6. One concrete thing (a promised commission), a gap between talk and pa
 General reading checklist, no country's law is quoted; the story is marked as an invented example.
 Spec: tools/studio/examples/carousel-job-contract.json
 Checks: all 10 slides looked at; 1080x1350 JPEG.
+
+## r1 reel: قصة شركة
+
+طاولة ما فاتت بالسيارة… وغيّرت شركة كاملة! 🚗
+واللي عمله المصمّم وقتها، بتشوف أثره ببيتك.
+شو عمل؟
+
+إنت بتحب تركّب بنفسك ولا بدّك ياه جاهز؟ 👇
+احفظها 🔖 وابعتها لصاحب مشروع ✈️
+
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+المصادر: IKEA (Our heritage) · Guinness World Records
+
+#احكيلي_بزنس #ريادة_الأعمال #إيكيا #مشاريع_صغيرة
+
+Hooks (8): 1) دفعت حقّها… وإنت اللي ركّبتها! 2) قصّ رجلين الطاولة… وغيّر صناعة كاملة! 3) طاولة ما فاتت بالسيارة… غيّرت شركة كاملة! 4) شركة أثاث بتبيعك خشب مفكوك! 5) ليش بتشتري كرسي وإنت اللي بتركّبه؟ 6) بتشتغل عندهم ببلاش… ومبسوط! 7) هالشركة بتخلّيك نجّار غصب عنك! 8) الطاولة أكبر من السيارة. شو عمل؟
+Winner: 3. A small scene you can see in frame 0 with a contradiction (one table, a whole company), no answer; 1, 4, 5 and 6 give the self-assembly idea away, 2 overclaims.
+
+Facts:
+- 1956: a table's legs were taken off, which led to self-assembly and flat packing; bulky furniture was costly to send and often damaged: https://www.ikea.com/jo/en/this-is-ikea/about-us/our-heritage-pubad29a981/
+- Designer Gillis Lundgren could not fit the table in his car: https://www.guinnessworldrecords.com/world-records/107974-first-flatpack-furniture · https://www.ikea.com/ph/en/this-is-ikea/about-us/the-story-of-ikea-flatpacks-puba710ccb0/
+- IKEA popularised flat packs, it did not invent them; flat packs lowered shipping costs and prices: same IKEA flat-pack page.
+
+Voice: Fadi, one take. Spec: tools/studio/examples/ikea-flatpack.json (pictures: examples/ikea-flatpack-cut/, copy to cut/ beside the spec; the cover was taken at 2.95 s, title 30 px lower than in the video).
+Script: طاولة ما فاتت بالسيارة، غيّرت شركة كاملة! سنة الـ 1956، بالسويد. مصمّم بإيكيا، ما قدر يفوّت طاولة بسيارتو. شو عمل؟ فكّ رجليها! وانتبهوا لشي مهم. الأثاث المفكوك، بياخد محل أقل. يعني شحن أرخص، وكسر أقل. ومين بيركّبو؟ إنت! فبتوفّر الشركة، وبينزل السعر. هاد اسمو، Cost Leadership. يعني تكلفتك أقل من غيرك، فبتبيع أرخص. وما اخترعوا الأثاث المفكوك، بس شهروه. وبمشروعك، أي خطوة بتكلّفك، وما بتهمّ الزبون؟ إنت بتحب تركّب بنفسك، ولا بدّك ياه جاهز؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
+Pictures (Pixabay Content License):
+- box: https://pixabay.com/photos/parcels-packages-delivery-box-2484036/
+- car: https://pixabay.com/photos/car-white-background-ancient-4691363/
+- designer: https://pixabay.com/photos/man-glasses-black-t-shirt-10581278/
+- table: https://pixabay.com/photos/furniture-table-interior-design-8275659/
+- tool: https://pixabay.com/photos/allen-key-tool-handyman-metal-272852/
+- truck: https://pixabay.com/photos/cargo-transportation-truck-4783290/
+- you: https://pixabay.com/photos/unsure-formals-sign-adult-people-315080/
+Checks: qa.json pass, effects-only, 38.7 s, -14.1 LUFS, 7.6 MB, speech match 0.962; cover, stills and contact sheet looked at.

@@ -1,4 +1,4 @@
-# 7-day plan (updated 2026-12-30)
+# 7-day plan (updated 2026-12-31)
 | day | slot | series | topic | region | hook idea |
 |---|---|---|---|---|---|
 | Mon 28 | c1 16:00 / r1 18:00 | فلوسك #2 / كلمة بزنس #4 | Gross vs Net salary / Price | Gulf (UAE) | done |
@@ -6,13 +6,14 @@
 | Wed 30 | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | shawarma concept (r1) | customer acquisition cost (CAC) | pan-Arab | أكلك أرخص من سعره! مين دفع الباقي؟ |
 | Thu 31 | complete: r2 13:00 / c1 16:00 / r1 18:00 all ready | Almarai (r2) / assets and liabilities (c1) / inventory turnover (r1) | vertical integration · أصول والتزامات · دوران المخزون | Gulf / pan-Arab | done |
 | Fri 1 Jan | r2 ready (Gillette) / c1 ready / r1 ready | brand / shop trick / term | Gillette: razor and blades / stacked discounts / business model | pan-Arab | ليش الماكينة رخيصة، والشفرات نار؟ |
-| Sat 2 Jan | r2 / c1 / r1 | shop trick / work / brand | shrinkflation / job contract: what to read before signing / IKEA: you build it yourself | pan-Arab | نفس الكيس، نفس السعر… وشو اللي اختفى؟ / قبل ما توقّع: 7 أسطر اقراها مرتين / دفعت حقّها… وإنت اللي ركّبتها! |
+| Sat 2 Jan | complete: r2 / c1 / r1 all ready | shop trick / work / brand | shrinkflation / job contract: what to read before signing / IKEA: you build it yourself | pan-Arab | نفس الكيس، نفس السعر… وشو اللي اختفى؟ / قبل ما توقّع: 7 أسطر اقراها مرتين / دفعت حقّها… وإنت اللي ركّبتها! |
 | Sun 3 Jan | r2 / c1 / r1 | term / shop trick / brand | customer lifetime value / how a menu steers your order (anchoring) / Ferrari: scarcity | Levant / pan-Arab | اشترى بدولارين… وصاحب المحل ركض وراه! / المنيو عم يختار عنك. كيف؟ / ليش يبيعوا أقل، وهنّي قادرين على أكتر؟ |
 | Mon 4 Jan | r2 / c1 / r1 | shop trick / money / brand | loss leader / advance payment (العربون) / LEGO: focus | Egypt / Iraq / pan-Arab | ليش الحليب دايماً بآخر المحل؟ / دفعت عربون وغيّرت رأيك. وين راحت مصاريك؟ / عملوا ألعاب أكتر… وكانوا رح يسكّروا! |
 | Tue 5 Jan | r2 / c1 / r1 | brand / small business / term | Nokia: why it lost its lead / invoice vs receipt / Opportunity Cost | North Africa / Levant / pan-Arab | كان بكل جيبة… وفجأة اختفى! / معك ورقة. بس هي فاتورة ولا وصل؟ / ربح ألف دولار… وهيك خسر! |
 | Wed 6 Jan | r2 / c1 / r1 | shop trick / money / work | upselling / warranty vs return / Negotiation | Iraq / Gulf / pan-Arab | سؤال من كلمتين، بيزيد فاتورتك كل مرة! / خرب بعد يومين. بترجّعو ولا بتصلّحو؟ / سكت خمس ثواني… ونزل السعر! |
 | Thu 7 Jan | r2 / c1 / r1 | shop trick / small business / brand | dynamic pricing (plane tickets) / how to price your own work / Adidas and Puma: competition | pan-Arab | نفس الطيارة، نفس الكرسي، ودفع نص السعر! / الزبون قال «غالي». شو بتجاوبو؟ / أخين فتحوا معمل… وصاروا أكبر أعداء! |
 | Fri 8 Jan | r2 / c1 / r1 | term / money / brand | Sunk Cost / emergency fund / Toyota: just-in-time | pan-Arab | الفيلم بشع… وكمّلتو للآخر. ليش؟ / لو وقف راتبك بكرا، كم يوم بتصمد؟ / معمل سيارات… والمستودع شبه فاضي! |
+| Sat 9 Jan | r2 / c1 / r1 | shop trick / work / brand | subscription traps / asking for a raise / Netflix and Blockbuster: disruption | Gulf / Levant / pan-Arab | اشتركت بشهر… ولسّا عم تدفع! / طلب زيادة بجملة وحدة… غلط! / محل أفلام ضحك عليهم… وسكّر! |
 
 These hooks are the level to beat: write 8 new ones and keep a line above only if it is still the strongest. Verify every brand fact first; if it does not hold, change topic and hook.
 After 8 Jan fill 7 days ahead in the same mix. Pool: MVP, Brand, Economies of Scale, Network Effect, Bottleneck, Market Share, ROI, Conversion Rate, Credit Score, Collateral, Insurance, Exchange Rate, Depreciation, Diversification, KPIs, subscription traps, "free" shipping, price ending in 99, loyalty points, why shops smell and play music, first employee, partners who fight, quitting a job, asking for a raise.
