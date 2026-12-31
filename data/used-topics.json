@@ -173,5 +173,13 @@
   "region": "Egypt",
   "company": null,
   "format": "reel"
+ },
+ {
+  "date": "2027-01-02",
+  "series": "قبل ما توقّع",
+  "topic": "عقد الشغل: شو تقرا قبل ما توقّع (Job contract)",
+  "region": "pan-Arab",
+  "company": null,
+  "format": "carousel"
  }
 ]

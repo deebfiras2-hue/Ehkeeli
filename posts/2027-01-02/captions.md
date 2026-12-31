@@ -32,3 +32,24 @@ Pictures (Pixabay Content License):
 - nada2: https://pixabay.com/photos/bubble-caucasian-thought-daydream-19329/
 - scale: https://pixabay.com/photos/kitchen-scale-kitchen-scales-2442599/
 Checks: qa.json pass, effects-only, 35.8 s, -14.0 LUFS, 7.1 MB, speech match 0.976; cover, stills and contact sheet looked at.
+
+## c1 carousel: قبل ما توقّع (عقد الشغل)
+
+وعدوك بالعمولة… وين مكتوبة؟ 📝
+قبل ما توقّع عقد الشغل، في 7 أسطر اقراها مرتين.
+قلّب وشوفها وحدة وحدة.
+
+أي سطر ما كنت تقراه قبل؟ 👇
+احفظها 🔖 وابعتها لرفيق داخل على شغل جديد ✈️
+
+مثال مفترض للتوضيح. القانون بيختلف من بلد لبلد، واسأل مختص إذا في شي مش واضح.
+معلومة، مش نصيحة مالية ولا قانونية.
+
+#احكيلي_بزنس #عقد_العمل #شغل #أول_وظيفة
+
+Hooks (8): 1) توقيع بدقيقة… وندم سنة كاملة! 2) سطر بعقدك ممكن يمنعك تشتغل بعدين! 3) الراتب 1,000… بس شو مكتوب تحتو؟ 4) قبل ما توقّع: 7 أسطر اقراها مرتين 5) استقلت… وطلع عليك تدفع للشركة! 6) وعدوك بالعمولة… وين مكتوبة؟ 7) فترة التجربة: مين بيقدر يمشّي مين؟ 8) توقيعك ببلاش… والخروج مش ببلاش!
+Winner: 6. One concrete thing (a promised commission), a gap between talk and paper, no answer, readable by anyone; 5 and 2 need legal conditions to stay true, 4 is a list title.
+
+General reading checklist, no country's law is quoted; the story is marked as an invented example.
+Spec: tools/studio/examples/carousel-job-contract.json
+Checks: all 10 slides looked at; 1080x1350 JPEG.
