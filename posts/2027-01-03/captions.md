@@ -52,3 +52,39 @@ Facts:
 
 Spec: tools/studio/examples/carousel-menu-anchoring.json
 Checks: 9 slides looked at; 1080x1350 JPEG; no footage (drawn 3D objects).
+
+## r1 reel: قصة شركة — ليغو، التركيز (Focus)
+
+باعوا مدن الملاهي… كرمال ينقذوا مكعّب! 🧱
+شركة بتعرفها من طفولتك، وقرار غريب أخدته.
+شو اللي وصّلها لهون؟
+
+إنت مع مين: كل شي بمحلك، ولا كم صنف بس؟ 👇
+احفظها 🔖 وابعتها لصاحب مشروع ✈️
+
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+المصادر: LEGO Annual Report 2005 · NBC News · RTÉ · HBS Working Knowledge
+
+#احكيلي_بزنس #ليغو #ريادة_الأعمال #مشاريع_صغيرة
+
+Hooks (8): 1) باعوا مدن الملاهي، كرمال ينقذوا مكعّب! 2) عملوا أشياء أكتر، وكانوا رح يسكّروا! 3) اللعبة اللي بطفولتك كانت رح تختفي! 4) خسروا المليارات، وهنّي بيبيعوا مكعّبات! 5) شركة ألعاب ربحت لما عملت أقل! 6) كل ما زادوا قطع، زادت المشاكل! 7) مكعّب صغير، وخسارة بالمليارات! 8) ليش شركة ألعاب باعت مدن ملاهيها؟
+Winner: 1. Two things you can picture (a park, a brick), a strange decision (sell something big to save something tiny), no answer, 7 words. 2, 5 and 6 give the answer away; 8 is the same idea without the contradiction.
+
+Facts (two sources each):
+- 2004 net loss about DKK 1.9 billion: LEGO Annual Report 2005 (https://www.lego.com/cdn/cs/aboutus/assets/blt6eacf5a8b7af1359/Annual_Report_2005_ENG.pdf) · RTÉ (https://www.rte.ie/news/business/2005/0713/65393-lego-business).
+- 2005: 70% of the four LEGOLAND parks sold (to Blackstone/Merlin; LEGO Group and its owner KIRKBI kept 15% each): RTÉ (https://www.rte.ie/news/business/2005/0713/65393-lego-business) · LEGO Annual Report 2005.
+- 2005: back to profit (pre-tax DKK 702 million, including discontinued activities): Annual Report 2005 · NBC News (https://www.nbcnews.com/id/wbna11367083).
+- New chief executive in 2004, focus on core products, cost cuts: HBS Working Knowledge (https://www.library.hbs.edu/working-knowledge/hbs-cases-lego) · Irish Times (https://www.irishtimes.com/news/walls-of-legoland-shudder-as-children-go-electronic-1.429760). Fewer unique pieces and a return to the core brick: HBS · Annual Report 2005.
+- Before that: children's clothing and a books/film/TV ideas division, and the parks: HBS Working Knowledge · Annual Report (parks).
+- Other causes of the loss (competition, currency, electronic toys) are reported too; the reel tells the focus side of the turnaround.
+
+Voice: Fadi, one take. Spec: tools/studio/examples/lego-focus.json (pictures: examples/lego-focus-cut/). Brand named in plain words only; toy blocks with no readable logo; a fairground's name painted out on the wheel.
+Script: باعوا مدن الملاهي، كرمال ينقذوا مكعّب! شركة ليغو، صاحبة المكعّبات المشهورة. كانت عم تعمل تياب أطفال، وأفكار أفلام، وعندها مدن ملاهي. والعلب صار فيها قطع خاصة، أكتر وأكتر. بتقول: ممتاز، أكتر يعني أرباح أكتر! بس سنة الـ 2004، خسرت حوالي مليار وتسعمية مليون كرون دنماركي! إجا مدير جديد، ورجّع الشركة للمكعّب. قلّل القطع الخاصة، وقصّ المصاريف. وسنة الـ 2005، باعوا 70 بالمية من مدن الملاهي. وبنفس السنة، الشركة رجعت تربح! يعني عملت أقل، وربحت. هاد اسمو، التركيز، Focus. تعمل أشياء أقل، بس تعملها أحسن. ومحلك كمان، مش لازم يبيع كل شي. إنت مع مين: كل شي بمحلك، ولا كم صنف بس؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
+Pictures (Pixabay Content License):
+- blocks: https://pixabay.com/photos/bricks-play-objects-plastic-789888/
+- pile: https://pixabay.com/photos/toys-bricks-game-child-colorful-950148/
+- wheel: https://pixabay.com/photos/ferris-wheel-amusement-park-ride-2575709/
+- shirt: https://pixabay.com/photos/template-tee-shirt-mannequin-blue-2710535/
+- clapper: https://pixabay.com/photos/clapper-hollywood-cinema-board-2140602/
+- coins: https://pixabay.com/photos/coins-gold-stacked-money-currency-1839/
+Checks: qa.json pass, effects-only, 49.2 s, -14.0 LUFS, 10.5 MB, speech match 0.959; cover, stills and contact sheet looked at.

@@ -205,5 +205,13 @@
   "region": "pan-Arab",
   "company": null,
   "format": "carousel"
+ },
+ {
+  "date": "2027-01-03",
+  "series": "قصة شركة",
+  "topic": "ليغو: التركيز (Focus)",
+  "region": "pan-Arab",
+  "company": "LEGO",
+  "format": "reel"
  }
 ]
