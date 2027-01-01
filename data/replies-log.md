@@ -23,4 +23,4 @@
 - 2026-12-30 22:15 UTC (owner review): checked today's 3 posts live. c1 and r1 carry only the page's own first comment (natural white Levantine, one short question, no advice, no politics). r2 (13:00 cash flow) has NO first comment again: seed 13:00 reels too. No user comments, no tags, no AI question to answer. Comments API works; DMs blocked by owner setting (#200).
 2026-12-31 16:36 UTC | first-comment | 'بعينك، شو اللي بيفرّق محل ناجح عن محل ماشي حالو؟ 👇' | post 17996725203086003 (carousel two shops, comment id 18173457325472223)
 - 2026-12-31 18:35 UTC | first-comment | on 18142544557743329 (Kodak reel) | إنتو، آخر مرّة صوّرتو بكاميرا وحدة مش بالموبايل؟ 📷
-2027-01-01 16:35 UTC | first-comment | 17987503308170894 | "لو بدك توفّر أكتر، بتختار خصم 50
+2027-01-01 16:35 UTC | first-comment | 17987503308170894 | "لو بدك توفّر أكتر، بتختار خصم 50% لحالو ولا خصمين ورا بعض؟ 🤔"
