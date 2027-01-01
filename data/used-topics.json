@@ -189,5 +189,13 @@
   "region": "pan-Arab",
   "company": "IKEA",
   "format": "reel"
+ },
+ {
+  "date": "2027-01-03",
+  "series": "كلمة بزنس",
+  "topic": "قيمة الزبون (Customer Lifetime Value)",
+  "region": "Levant (Beirut)",
+  "company": null,
+  "format": "reel"
  }
 ]
