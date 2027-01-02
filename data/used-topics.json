@@ -221,5 +221,13 @@
   "region": "Egypt (Alexandria)",
   "company": null,
   "format": "reel"
+ },
+ {
+  "date": "2027-01-04",
+  "series": "فلوسك",
+  "topic": "العربون (Deposit)",
+  "region": "Iraq / Egypt",
+  "company": null,
+  "format": "carousel"
  }
 ]

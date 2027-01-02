@@ -30,3 +30,28 @@ Pictures (Pixabay Content License):
 - cheese: https://pixabay.com/photos/cheese-milk-food-nutrition-healthy-5179967/
 - biscuit: https://pixabay.com/photos/cookies-chocolate-chip-cookies-1264263/
 Checks: qa.json pass, effects-only, 45.6 s, -14.0 LUFS, 9.6 MB, speech match 0.976; cover, stills and contact sheet looked at.
+
+## c1 carousel: فلوسك — العربون (Deposit)
+
+نفس العربون… ببلدين، ونتيجتين! 🧾
+دفعت عربون وغيّرت رأيك: شو بيصير بمصاريك؟
+قلّب، وشوف شو لازم تكتب على الوصل.
+
+صار معك قصة عربون؟ آه ولا لا؟ 👇
+احفظها 🔖 وابعتها لرفيقك اللي رح يدفع عربون ✈️
+
+المبالغ والقصة مثال مفترض. القوانين بتختلف من بلد لبلد، اسأل مختص ببلدك.
+معلومة، مش استشارة قانونية. معلومة، مش نصيحة مالية.
+المصادر: المادة 103 مدني مصري · المادة 92 مدني عراقي
+
+#احكيلي_بزنس #عربون #وعي_مالي #العراق #مصر
+
+Hooks (8): 1) دفعت عربون وغيّرت رأيك. راحت مصاريك؟ 2) نفس العربون، ببلدين، ونتيجتين! 3) العربون مش دايماً بيرجع! 4) البايع تراجع؟ يمكن إلك ضعف العربون! 5) ورقة صغيرة بتحمي مبلغ كبير! 6) دفعت 500، ممكن يرجعولك 1000! 7) كلمة «عربون» بتخبّي سؤال! 8) قبل العربون، اسأل هالسؤال الواحد!
+Winner: 2. A contradiction, no answer, true. 1 is used under the title.
+
+Facts:
+- Egypt, Civil Code art. 103 (either side may withdraw unless agreed otherwise; payer loses it, receiver returns double): https://www.mohamah.net/law/?p=16076 · https://lawyeregypt.net/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%88%D9%86-%D9%81%D9%89-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%89-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%89-%D8%B7%D8%A8%D9%82%D8%A2/
+- Iraq, Civil Code art. 92 (binding by default, deposit is part of the price): https://www.mohamah.net/law/?p=114842 · https://uomosul.edu.iq/public/files/datafolder_3188/_20221211_085224_540.pdf
+The story and amounts are an invented example.
+Spec: tools/studio/examples/carousel-deposit.json
+Checks: 9 slides looked at; 1080x1350 JPEG; drawn 3D objects only.
