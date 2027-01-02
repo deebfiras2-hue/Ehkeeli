@@ -55,3 +55,35 @@ Facts:
 The story and amounts are an invented example.
 Spec: tools/studio/examples/carousel-deposit.json
 Checks: 9 slides looked at; 1080x1350 JPEG; drawn 3D objects only.
+
+## r1 reel: قصة شركة — فيراري، الندرة (Scarcity)
+
+فيراري باعت سيارات أقل… وربحت أكتر! 🏎️
+شركة زباينها ناطرين، وما بتستعجل.
+شو اللعبة؟
+
+إنت بتستنّى سنة كرمال شي بتحبو، ولا بتاخد غيرو؟ 👇
+احفظها 🔖 وابعتها لرفيقك اللي بيحب السيارات ✈️
+
+معلومة، مش نصيحة مالية. صوت الراوي مصنوع بمساعدة الذكاء الاصطناعي.
+المصادر: Ferrari FY2025 Results · TimesLive (Reuters) · ClubAlfa
+
+#احكيلي_بزنس #فيراري #تسويق #ريادة_الأعمال
+
+Hooks (8): 1) فيراري باعت سيارات أقل، وربحت أكتر! 2) معك المصاري؟ ما بيكفّي تشتري فيراري. 3) شركة سيارات ما بدها تبيع أكتر! 4) طلبتها اليوم؟ بتستلمها بعد سنة. 5) ليش يبيعوا أقل، وهنّي قادرين أكتر؟ 6) سيارة حمرا محجوزة قبل ما تنعمل! 7) الزبون جاهز يدفع، والمعمل بيقول استنّى! 8) كل ما قلّت السيارات، غلي الحلم!
+Winner: 1. Six words, a car you can picture, a contradiction, no answer, true for 2025 vs 2024. 8 gives the answer; 2 and 4 are claims we cannot verify.
+
+Facts:
+- Shipments 13,640 in 2025 vs 13,752 in 2024 (112 fewer); net profit EUR 1,600 million vs 1,526 million (+5%): Ferrari FY2025 results, 10 Feb 2026 https://cdn.ferrari.com/cms/network/media/pdf/2026_02_10%20-%20Ferrari%20FY%202025%20Results%20Press%20Release.pdf (read through the copy at https://www.stocktitan.net/news/RACE/strong-performance-in-2025-sets-the-foundation-for-continued-growth-31y6tykxfuix.html) · https://www.clubalfa.it/en/ferrari-increased-earnings-even-as-car-sales-fell-in-2025-32749 · https://news.dupontregistry.com/blogs/ferrari-news/ferrari-reports-strong-q4-fy-2025-financial-results
+- CEO Benedetto Vigna, Feb 2026: order book extends towards the end of 2027: https://www.timeslive.co.za/motoring/2026-02-10-ferrari-beats-q4-estimates-sees-core-profit-growth-this-year/ · https://www.motor1.com/news/803305/ferrari-sold-out-through-2027/
+- The profit also came from the model mix, personalisation and sponsorships (company statement); the reel tells the scarcity side.
+Brand named in plain words only; the car in the picture is a generic design, not a Ferrari model.
+Script: فيراري باعت سيارات أقل، وربحت أكتر! تخيّل معمل سيارات، والزباين ناطرين بالدور. أي حدا تاني بيقول: زيدوا الإنتاج! بس فيراري بتعمل العكس. سنة الـ 2025، سلّمت أقل بـ 112 سيارة. والأرباح؟ طلعت 5 بالمية! حوالي مليار و600 مليون يورو. ووقتها مديرها قال: الطلبيات واصلة لآخر سنة الـ 2027. يعني اللي بدو وحدة، لازم يستنّى. هاد اسمو، الندرة، Scarcity. يعني تخلّي العرض أقل من الطلب، عن قصد. والشي القليل، الناس مستعدة تدفع أكتر كرمالو. بس انتبه: هالشي بينفع إذا الناس أصلاً بدها ياك. إنت بتستنّى سنة كرمال شي بتحبو، ولا بتاخد غيرو؟ تابعنا للمزيد من مفاهيم عالم الأعمال.
+Spec: tools/studio/examples/ferrari-scarcity.json (pictures: examples/ferrari-scarcity-cut/).
+Pictures (Pixabay Content License):
+- car: https://pixabay.com/photos/car-vehicle-luxury-sports-auto-5725327/
+- keys: https://pixabay.com/photos/key-car-key-car-key-ring-2446180/
+- man: https://pixabay.com/photos/doubt-portrait-doubts-idea-think-2072602/
+- watch: https://pixabay.com/photos/male-model-portrait-man-face-7275449/
+- engine: https://pixabay.com/photos/wheel-rim-rim-of-wheel-wheel-tire-254714/
+Checks: qa.json pass, effects-only, 44.6 s, -14.1 LUFS, 9.3 MB, speech match 0.907; cover, stills and contact sheet looked at.
